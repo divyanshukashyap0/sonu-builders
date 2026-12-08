@@ -104,7 +104,7 @@ const ThemeSwitcher: React.FC = () => {
 
                             <div className="mt-8 pt-4 border-t border-theme-border/30">
                                 <p className="text-[10px] text-theme-muted leading-relaxed font-medium">
-                                    Atmospheric shifting enabled. Experience Sonu Enterprises in 5 premium visual modes.
+                                    Atmospheric shifting enabled. Experience Styled Spaces in 5 premium visual modes.
                                 </p>
                             </div>
                         </div>

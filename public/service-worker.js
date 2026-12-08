@@ -1,6 +1,6 @@
 const urlParams = new URL(self.location.href).searchParams;
-const VERSION = urlParams.get('v') || 'v5';
-const CACHE_NAME = `sonu-pwa-${VERSION}`;
+const VERSION = urlParams.get('v') || 'v7';
+const CACHE_NAME = `styled-spaces-pwa-${VERSION}`;
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -8,6 +8,7 @@ const CORE_ASSETS = [
   '/manifest.json',
   '/favicon.png',
   '/logo.png',
+  '/logo-mark.png',
   '/index.css'
 ];
 

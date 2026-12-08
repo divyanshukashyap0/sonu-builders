@@ -49,7 +49,7 @@ export const LeadCaptureForm: React.FC<LeadCaptureFormProps> = ({
     useEffect(() => {
         const fetchGeoData = async () => {
             try {
-                const cachedCity = localStorage.getItem('sonu_user_city');
+                const cachedCity = localStorage.getItem('styled_spaces_user_city');
                 if (cachedCity) {
                     setFormData(prev => ({ ...prev, city: cachedCity }));
                     return;
@@ -59,7 +59,7 @@ export const LeadCaptureForm: React.FC<LeadCaptureFormProps> = ({
                     const data = await response.json();
                     if (data.city) {
                         setFormData(prev => ({ ...prev, city: data.city }));
-                        localStorage.setItem('sonu_user_city', data.city);
+                        localStorage.setItem('styled_spaces_user_city', data.city);
                     }
                 }
             } catch (error) {
@@ -72,12 +72,15 @@ export const LeadCaptureForm: React.FC<LeadCaptureFormProps> = ({
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
+    const [formError, setFormError] = useState('');
     const [touched, setTouched] = useState<Record<string, boolean>>({});
     const [honeypot, setHoneypot] = useState('');
+    const mountTimeRef = React.useRef<number>(Date.now());
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (honeypot) {
+        setFormError('');
+        if (honeypot || Date.now() - mountTimeRef.current < 1500) {
             console.warn('Spam filtered via honeypot.');
             setIsSuccess(true);
             setFormData({
@@ -89,6 +92,26 @@ export const LeadCaptureForm: React.FC<LeadCaptureFormProps> = ({
                 budget: '',
                 whatsappOptIn: true
             });
+            return;
+        }
+        if (!formData.name.trim() || formData.name.trim().length < 2) {
+            setFormError('Please enter your full name.');
+            return;
+        }
+        if (formData.phone.replace(/\D/g, '').length < 10) {
+            setFormError('Please enter a valid 10-digit phone number.');
+            return;
+        }
+        if (formData.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+            setFormError('Please enter a valid email address.');
+            return;
+        }
+        if (!formData.city.trim()) {
+            setFormError('Please enter your city or locality.');
+            return;
+        }
+        if (!formData.propertyType) {
+            setFormError('Please select a project type.');
             return;
         }
         setIsSubmitting(true);
@@ -279,6 +302,12 @@ export const LeadCaptureForm: React.FC<LeadCaptureFormProps> = ({
                                         autoComplete="off"
                                     />
                                 </div>
+
+                                {formError && (
+                                    <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+                                        {formError}
+                                    </div>
+                                )}
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                                     {/* Name */}

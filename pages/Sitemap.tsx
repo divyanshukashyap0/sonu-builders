@@ -180,7 +180,7 @@ const Sitemap: React.FC = () => {
           {/* 18 Specialized Services */}
           <div className="bg-white p-8 md:p-10 rounded-2xl border border-stone-200/80 shadow-sm space-y-6">
             <h2 className="text-xl font-serif font-bold text-luxury-gold border-b border-stone-100 pb-3">
-              18 Specialized Interior Services
+              Specialized Interior Services
             </h2>
             <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {SERVICES.map((s) => (

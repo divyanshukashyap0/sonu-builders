@@ -80,8 +80,8 @@ const Login: React.FC = () => {
     return (
         <div className="min-h-screen flex items-center justify-center bg-[#FAF8F5] relative overflow-hidden pt-20">
             <SEO 
-                title={isSignUp ? "Sign Up | Sonu Enterprises" : "Sign In | Sonu Enterprises"}
-                description="Access your premium Sonu Enterprises profile to view estimates, design projects, and account details."
+                title={isSignUp ? "Sign Up | Styled Spaces" : "Sign In | Styled Spaces"}
+                description="Access your premium Styled Spaces profile to view estimates, design projects, and account details."
             />
             {/* Background Ambience */}
             <div className="absolute inset-0 z-0">
@@ -116,7 +116,7 @@ const Login: React.FC = () => {
                             {isSignUp ? 'Create Profile' : 'Portal Login'}
                         </h2>
                         <p className="text-stone-500 text-xs uppercase tracking-widest font-semibold">
-                            Sonu Enterprises & Builders
+                            Styled Spaces
                         </p>
                     </div>
 

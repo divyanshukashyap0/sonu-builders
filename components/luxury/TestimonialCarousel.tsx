@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Star, CheckCircle, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { TESTIMONIALS } from '../../constants';
+import { useTestimonials } from '../../hooks/useTestimonials';
 
 const GoogleIcon = () => (
     <svg viewBox="0 0 24 24" className="w-4 h-4" xmlns="http://www.w3.org/2000/svg">
@@ -13,41 +13,46 @@ const GoogleIcon = () => (
 );
 
 const TestimonialCarousel: React.FC = () => {
+    const { testimonials } = useTestimonials();
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
-    // Auto-rotate
     useEffect(() => {
-        if (!isAutoPlaying) return;
+        if (!isAutoPlaying || testimonials.length <= 1) return;
         const interval = setInterval(() => {
-            nextSlide();
-        }, 6000); // Slightly slower for longer real reviews
+            setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+        }, 6500);
         return () => clearInterval(interval);
-    }, [currentIndex, isAutoPlaying]);
+    }, [currentIndex, isAutoPlaying, testimonials.length]);
 
     const nextSlide = () => {
-        setCurrentIndex((prev) => (prev + 1) % TESTIMONIALS.length);
+        if (testimonials.length === 0) return;
+        setCurrentIndex((prev) => (prev + 1) % testimonials.length);
     };
 
     const prevSlide = () => {
-        setCurrentIndex((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+        if (testimonials.length === 0) return;
+        setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
     };
 
     const getVisibleTestimonials = () => {
+        if (testimonials.length === 0) return [];
+        const count = Math.min(3, testimonials.length);
         const items = [];
-        for (let i = 0; i < 3; i++) {
-            items.push(TESTIMONIALS[(currentIndex + i) % TESTIMONIALS.length]);
+        for (let i = 0; i < count; i++) {
+            items.push(testimonials[(currentIndex + i) % testimonials.length]);
         }
         return items;
     };
 
+    if (testimonials.length === 0) return null;
+
     return (
         <div
-            className="relative py-6"
+            className="relative py-4"
             onMouseEnter={() => setIsAutoPlaying(false)}
             onMouseLeave={() => setIsAutoPlaying(true)}
         >
-            {/* Controls */}
             <div className="flex justify-end gap-2 mb-6">
                 <button
                     onClick={prevSlide}
@@ -65,7 +70,6 @@ const TestimonialCarousel: React.FC = () => {
                 </button>
             </div>
 
-            {/* Carousel Track */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <AnimatePresence mode='popLayout'>
                     {getVisibleTestimonials().map((item, idx) => (
@@ -79,27 +83,23 @@ const TestimonialCarousel: React.FC = () => {
                         >
                             <div>
                                 <div className="flex items-center justify-between mb-5">
-                                    {/* Google Verified Review */}
                                     <div className="flex items-center gap-1.5 px-2.5 py-1 bg-[#FAF8F5] rounded-xs border border-stone-200/70">
                                         <GoogleIcon />
-                                        <span className="text-[10px] text-stone-600 font-semibold uppercase tracking-wider">Verified Review</span>
+                                        <span className="text-[10px] text-stone-600 font-semibold uppercase tracking-wider">Verified Client</span>
                                     </div>
 
-                                    {/* Stars */}
                                     <div className="flex gap-0.5">
                                         {[...Array(5)].map((_, i) => (
-                                            <Star key={i} className={`w-3.5 h-3.5 ${i < item.rating ? 'text-[#c5a059] fill-[#c5a059]' : 'text-stone-300'}`} />
+                                            <Star key={i} className={`w-3.5 h-3.5 ${i < item.rating ? 'text-[#C5A059] fill-[#C5A059]' : 'text-stone-300'}`} />
                                         ))}
                                     </div>
                                 </div>
 
-                                {/* Content */}
                                 <p className="text-stone-700 text-sm leading-relaxed italic mb-6">
                                     &ldquo;{item.content}&rdquo;
                                 </p>
                             </div>
 
-                            {/* Author & Project Context */}
                             <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
                                 <div>
                                     <h4
@@ -112,29 +112,33 @@ const TestimonialCarousel: React.FC = () => {
                                         {item.role}
                                     </p>
                                 </div>
-                                <Quote className="w-6 h-6 text-stone-300 group-hover:text-[#c5a059]/40 transition-colors" />
+                                <Quote className="w-6 h-6 text-stone-300 group-hover:text-[#C5A059]/40 transition-colors" />
                             </div>
                         </motion.div>
                     ))}
                 </AnimatePresence>
             </div>
 
-            {/* Mobile Indicators */}
             <div className="flex justify-center gap-1.5 mt-6 md:hidden">
-                {TESTIMONIALS.map((_, idx) => (
+                {testimonials.map((_, idx) => (
                     <button
                         key={idx}
+                        type="button"
                         onClick={() => setCurrentIndex(idx)}
-                        className={`h-1.5 rounded-full transition-all duration-300 ${idx === currentIndex ? 'bg-[#c5a059] w-6' : 'bg-stone-300 w-2'}`}
-                        aria-label={`Go to slide ${idx + 1}`}
-                    />
+                        className="indicator-dot py-2 px-0.5 flex items-center justify-center bg-transparent border-0"
+                        aria-label={`Go to review ${idx + 1}`}
+                    >
+                        <span
+                            className={`block h-1.5 rounded-full transition-all duration-300 ${idx === currentIndex ? 'bg-[#C5A059] w-6' : 'bg-stone-300 w-2'}`}
+                        />
+                    </button>
                 ))}
             </div>
 
             <div className="text-center mt-10">
-               <p className="text-[11px] text-stone-500 uppercase tracking-widest font-semibold flex items-center justify-center gap-2">
-                   Verified via <span className="text-[#171717] font-bold flex items-center gap-1.5"><GoogleIcon /> Google Business Profile</span>
-               </p>
+                <p className="text-[11px] text-stone-500 uppercase tracking-widest font-semibold flex items-center justify-center gap-2">
+                    Genuine Client Reviews &bull; <span className="text-[#171717] font-bold flex items-center gap-1.5"><GoogleIcon /> Verified Homeowners</span>
+                </p>
             </div>
         </div>
     );

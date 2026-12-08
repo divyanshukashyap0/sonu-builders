@@ -20,7 +20,7 @@ const EXPENSE_TYPES = [
 const SITE_OPTIONS = [
     'Jubilee Hills Villa',
     'Gachibowli Flat',
-    'Sonu Headquarters',
+    'Styled Spaces Studio',
     'Kallan Site',
     'Palava City Project',
     'Kalyan Commercial Wing'
@@ -71,7 +71,7 @@ export default function Expenses() {
         e.preventDefault();
         setSubmitting(true);
 
-        const email = auth.currentUser?.email || 'admin@sonu-builders.com';
+        const email = auth.currentUser?.email || 'admin@styledspaces.in';
 
         const payload = {
             date,

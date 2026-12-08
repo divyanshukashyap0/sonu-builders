@@ -182,7 +182,7 @@ export default function StaffDirectory() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h1 className="text-3xl font-serif text-grey tracking-wide">Staff Directory</h1>
-                    <p className="text-xs uppercase tracking-widest text-luxury-gold opacity-80 mt-1">Sonu Enterprises Roster</p>
+                    <p className="text-xs uppercase tracking-widest text-luxury-gold opacity-80 mt-1">Styled Spaces Roster</p>
                 </div>
                 <div className="flex gap-2">
                     <button
@@ -517,7 +517,7 @@ export default function StaffDirectory() {
                                         value={email}
                                         onChange={e => setEmail(e.target.value)}
                                         className="w-full px-4 py-2.5 bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-white/5 rounded-xl focus:border-luxury-gold/50 outline-none text-xs text-stone-900 dark:text-white transition-colors"
-                                        placeholder="staff@sonu-enterprises.com"
+                                        placeholder="staff@styledspaces.in"
                                     />
                                 </div>
                                 <div>

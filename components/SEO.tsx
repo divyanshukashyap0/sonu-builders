@@ -16,8 +16,8 @@ interface SEOProps {
 }
 
 export const SEO: React.FC<SEOProps> = ({
-    title = `${COMPANY_NAME} | Interior Construction & Design`,
-    description = `Transform your space with ${COMPANY_NAME}. Premium interior design, modular kitchens, wardrobes, and complete turnkey home solutions across Mumbai, Thane, and Kalyan-Dombivli. 15+ years experience.`,
+    title = `${COMPANY_NAME} | Premium Interior Design & Turnkey Solutions`,
+    description = `Transform your home with ${COMPANY_NAME}. Discover premium interior design, modular kitchens, bedroom designs, home renovation, and turnkey interior solutions.`,
     canonical,
     ogImage = 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80',
     ogType = 'website',
@@ -27,7 +27,6 @@ export const SEO: React.FC<SEOProps> = ({
     geoPlacename = 'Mumbai, Kalyan-Dombivli, Thane, Palava City, Navi Mumbai',
     geoPosition = '19.1726;73.0850'
 }) => {
-    // Ensure canonical always uses canonical domain https://sonu-builders.in
     let finalCanonical = canonical;
     if (!finalCanonical) {
         if (typeof window !== 'undefined') {
@@ -51,7 +50,7 @@ export const SEO: React.FC<SEOProps> = ({
             {keywords && <meta name="keywords" content={keywords} />}
             <link rel="canonical" href={finalCanonical} />
 
-            {/* Geo Location Tags for Search Engines (Google, Bing, Local SEO) */}
+            {/* Geo Location Tags for Search Engines */}
             <meta name="geo.region" content={geoRegion} />
             <meta name="geo.placename" content={geoPlacename} />
             <meta name="geo.position" content={geoPosition} />
@@ -63,7 +62,7 @@ export const SEO: React.FC<SEOProps> = ({
             <meta property="og:title" content={title} />
             <meta property="og:description" content={description} />
             <meta property="og:image" content={ogImage} />
-            <meta property="og:site_name" content="Sonu Enterprises" />
+            <meta property="og:site_name" content="Styled Spaces" />
 
             {/* Twitter */}
             <meta property="twitter:card" content="summary_large_image" />
@@ -82,16 +81,16 @@ export const SEO: React.FC<SEOProps> = ({
     );
 };
 
-// Genuine LocalBusiness / HomeAndConstructionBusiness Schema (No Fake Aggregate Ratings)
+// LocalBusiness / HomeAndConstructionBusiness Schema
 export const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     "@id": `${CANONICAL_DOMAIN}/#organization`,
-    "name": COMPANY_NAME,
-    "alternateName": "Sonu Enterprises",
+    "name": "Styled Spaces",
+    "alternateName": "Styled Spaces Interior Architecture & Turnkey Solutions",
     "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80",
     "logo": `${CANONICAL_DOMAIN}/logo.png`,
-    "description": "Premier interior design and construction firm with over 15 years of craftsmanship across Mumbai, Thane, Navi Mumbai, Palava City, and Kalyan-Dombivli.",
+    "description": "Styled Spaces is a premier interior design, architecture, home renovation, and turnkey interior solutions studio serving Mumbai, Thane, Navi Mumbai, Palava City, and Kalyan-Dombivli.",
     "address": {
         "@type": "PostalAddress",
         "streetAddress": COMPANY_ADDRESS,
@@ -132,20 +131,19 @@ export const organizationSchema = {
     ],
     "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Interior Design & Turnkey Construction Services",
+        "name": "Interior Design & Turnkey Solutions",
         "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Turnkey Residential Interior Design" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bespoke Modular Kitchen Design" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Commercial & Office Interiors" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Wardrobe & Storage Solutions" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "False Ceiling & Lighting Design" } }
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Residential Interior Design" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Modular Kitchen" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bedroom Design" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Living & Dining Spaces" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Complete Home Renovation" } }
         ]
     }
 };
 
 export const localBusinessSchema = organizationSchema;
 
-// Service Schema
 export const serviceSchema = (serviceName: string, description: string, urlSlug: string = '') => ({
     "@context": "https://schema.org",
     "@type": "Service",
@@ -154,7 +152,7 @@ export const serviceSchema = (serviceName: string, description: string, urlSlug:
     "description": description,
     "provider": {
         "@type": "HomeAndConstructionBusiness",
-        "name": COMPANY_NAME,
+        "name": "Styled Spaces",
         "telephone": COMPANY_PHONE,
         "url": `${CANONICAL_DOMAIN}/`
     },
@@ -167,7 +165,6 @@ export const serviceSchema = (serviceName: string, description: string, urlSlug:
     "url": urlSlug ? `${CANONICAL_DOMAIN}/services/${urlSlug}` : `${CANONICAL_DOMAIN}/services`
 });
 
-// Breadcrumb Schema
 export const breadcrumbSchema = (items: { name: string; url: string }[]) => ({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -179,7 +176,6 @@ export const breadcrumbSchema = (items: { name: string; url: string }[]) => ({
     }))
 });
 
-// Article Schema for Blog Posts
 export const articleSchema = (post: {
     title: string;
     description: string;
@@ -196,11 +192,11 @@ export const articleSchema = (post: {
     "image": post.image,
     "author": {
         "@type": "Organization",
-        "name": post.authorName || "Sonu Enterprises"
+        "name": post.authorName || "Styled Spaces"
     },
     "publisher": {
         "@type": "Organization",
-        "name": "Sonu Enterprises",
+        "name": "Styled Spaces",
         "logo": {
             "@type": "ImageObject",
             "url": `${CANONICAL_DOMAIN}/logo.png`
@@ -213,7 +209,6 @@ export const articleSchema = (post: {
     }
 });
 
-// FAQ Schema
 export const faqSchema = (questions: { question: string; answer: string }[]) => ({
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -227,7 +222,6 @@ export const faqSchema = (questions: { question: string; answer: string }[]) => 
     }))
 });
 
-// Location-Specific LocalBusiness / HomeAndConstructionBusiness Schema
 export const locationLocalBusinessSchema = (location: {
     name: string;
     slug: string;
@@ -256,8 +250,8 @@ export const locationLocalBusinessSchema = (location: {
         "@context": "https://schema.org",
         "@type": "HomeAndConstructionBusiness",
         "@id": `${CANONICAL_DOMAIN}/locations/${location.slug}#localbusiness`,
-        "name": `Sonu Enterprises - Interior Designer in ${location.name}`,
-        "alternateName": `${COMPANY_NAME} ${location.name}`,
+        "name": `Styled Spaces - Interior Designer in ${location.name}`,
+        "alternateName": `Styled Spaces ${location.name}`,
         "image": location.heroImage || "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80",
         "url": `${CANONICAL_DOMAIN}/locations/${location.slug}`,
         "telephone": COMPANY_PHONE,
@@ -284,13 +278,11 @@ export const locationLocalBusinessSchema = (location: {
                 { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `Turnkey Home Interiors in ${location.name}` } },
                 { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `Modular Kitchen Design in ${location.name}` } },
                 { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `Bedroom Interior Design in ${location.name}` } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `Bathroom Renovation in ${location.name}` } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `Home Temple & Mandir Design in ${location.name}` } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `Custom Wardrobes & Storage in ${location.name}` } }
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `Bathroom Design & Renovation in ${location.name}` } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `Complete Home Renovation in ${location.name}` } }
             ]
         }
     };
 };
 
 export default SEO;
-

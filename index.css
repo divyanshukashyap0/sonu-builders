@@ -495,11 +495,16 @@ a {
     transform: none;
   }
 
-  /* Increase tap targets */
-  button,
-  a {
+  /* Increase tap targets (excluding compact visual dot/bar indicators) */
+  button:not(.indicator-dot),
+  a:not(.indicator-dot) {
     min-height: 44px;
     min-width: 44px;
+  }
+
+  .indicator-dot {
+    min-height: 0 !important;
+    min-width: 0 !important;
   }
 }
 

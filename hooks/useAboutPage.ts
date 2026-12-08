@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { doc, onSnapshot, setDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
+import { normalizeBrandText } from './useCompanyData';
 
 export interface AboutContent {
     headerTitle: string;
@@ -23,18 +24,18 @@ const defaultAbout: AboutContent = {
     headerSubtitle: 'Transforming houses into beautiful homes with thoughtful design and exceptional craftsmanship.',
     mainTitle: 'Creating Dream Interiors Since 2008',
     paragraphs: [
-        'Sonu Interiors & Home Design is a trusted name in the interior design industry, specializing in residential and commercial interior solutions that blend functionality with aesthetics.',
-        'With a passion for creating beautiful living spaces, we offer complete home interior packages, modular kitchens, custom wardrobes, false ceiling designs, and much more.',
-        'From contemporary minimalist apartments to traditional Indian homes, we bring your vision to life with premium materials, expert craftsmanship, and meticulous attention to detail.'
+        'Styled Spaces is a trusted studio in the interior architecture and design industry, specializing in residential and commercial interior solutions that blend functionality with refined aesthetics.',
+        'With a passion for creating serene living environments, we offer complete home interior packages, modular kitchens, bedroom designs, complete renovations, and turnkey interior solutions.',
+        'From contemporary minimalist apartments to timeless luxury residences, we bring your vision to life with curated materials, expert craftsmanship, and meticulous attention to detail.'
     ],
     images: [
         'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400',
         'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=400'
     ],
     headerImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80',
-    founderName: 'Sonu Enterprises',
-    founderTitle: 'Architectural Design & Turnkey Studio',
-    founderBio: 'With over 15 years of experience in the construction and interior design industry in Mumbai, Sonu Enterprises was established with a vision to deliver bespoke, high-quality homes and architectural interiors. Our commitment to craftsmanship and client satisfaction has driven the firm to complete over 150+ successful projects and serve more than 140+ happy homeowners across Mumbai MMR.',
+    founderName: 'Styled Spaces',
+    founderTitle: 'Interior Architecture & Turnkey Studio',
+    founderBio: 'With over 15 years of experience in interior architecture, renovation, and turnkey execution in Mumbai MMR, Styled Spaces delivers bespoke homes and commercial interiors grounded in craft and client trust.',
     founderImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80',
     mission: {
         title: 'Our Mission',
@@ -60,7 +61,16 @@ export function useAboutPage() {
     useEffect(() => {
         const unsubscribe = onSnapshot(doc(db, 'site_content', 'about'), (docSnap) => {
             if (docSnap.exists()) {
-                setContent({ ...defaultAbout, ...docSnap.data() } as AboutContent);
+                const raw = docSnap.data() as Partial<AboutContent>;
+                setContent({
+                    ...defaultAbout,
+                    ...raw,
+                    founderName: normalizeBrandText(raw.founderName, defaultAbout.founderName),
+                    founderBio: normalizeBrandText(raw.founderBio, defaultAbout.founderBio),
+                    paragraphs: Array.isArray(raw.paragraphs)
+                        ? raw.paragraphs.map(p => normalizeBrandText(p, p))
+                        : defaultAbout.paragraphs,
+                });
             }
             setLoading(false);
         }, (error) => {

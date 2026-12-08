@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { collection, onSnapshot, query, addDoc, updateDoc, deleteDoc, doc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { Service } from '../types';
+import { normalizeBrandText } from './useCompanyData';
 
 export function useServices() {
     const [services, setServices] = useState<Service[]>([]);
@@ -10,10 +11,18 @@ export function useServices() {
     useEffect(() => {
         const q = query(collection(db, 'services'));
         const unsubscribe = onSnapshot(q, (snapshot) => {
-            const servicesData = snapshot.docs.map(doc => ({
-                id: doc.id,
-                ...doc.data()
-            })) as Service[];
+            const servicesData = snapshot.docs.map(doc => {
+                const raw = doc.data() as Service;
+                return {
+                    ...raw,
+                    id: doc.id,
+                    title: normalizeBrandText(raw.title, raw.title),
+                    description: normalizeBrandText(raw.description, raw.description),
+                    longDescription: raw.longDescription ? normalizeBrandText(raw.longDescription, raw.longDescription) : raw.longDescription,
+                    seoTitle: raw.seoTitle ? normalizeBrandText(raw.seoTitle, raw.seoTitle) : raw.seoTitle,
+                    metaDescription: raw.metaDescription ? normalizeBrandText(raw.metaDescription, raw.metaDescription) : raw.metaDescription,
+                };
+            }) as Service[];
             setServices(servicesData);
             setLoading(false);
         }, (error) => {

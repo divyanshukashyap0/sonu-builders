@@ -100,7 +100,7 @@ const AITools: React.FC = () => {
                             Book Consultation
                         </a>
                         <a
-                            href="https://wa.me/919967044479?text=Hi Sonu Enterprises, I just completed your AI design session and would like to discuss a project."
+                            href="https://wa.me/919967044479?text=Hi Styled Spaces, I just completed your AI design session and would like to discuss a project."
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-block border border-luxury-gold/40 hover:border-luxury-gold text-luxury-gold hover:text-[#171717] px-10 py-4 font-bold text-xs uppercase tracking-widest transition-all duration-300 bg-white shadow-sm rounded-lg"

@@ -35,7 +35,7 @@ const About: React.FC = () => {
   const heroY = useTransform(heroScroll, [0, 1], ['0%', '25%']);
   const heroOpacity = useTransform(heroScroll, [0, 0.8], [1, 0]);
 
-  const whatsappMessage = encodeURIComponent("Hi Sonu Enterprises, I'd like to learn more about your services.");
+  const whatsappMessage = encodeURIComponent("Hello Styled Spaces, I'd like to learn more about your interior design and turnkey services.");
 
   const values = [
     { icon: Gem, title: 'Premium Quality', desc: 'Finest materials, zero compromise.' },
@@ -64,9 +64,9 @@ const About: React.FC = () => {
   return (
     <div className="text-stone-900 min-h-screen overflow-x-hidden" style={{ background: BG }}>
       <SEO
-        title="About Us | Sonu Enterprises"
-        description="15 years of luxury interiors & architectural excellence in Maharashtra."
-        canonical="https://sonu-builders.in/about"
+        title="About Us | Styled Spaces"
+        description="Discover Styled Spaces — a luxury interior design, architecture, home renovation, and turnkey interior solutions studio."
+        canonical="https://styledspaces.in/about"
       />
 
       {/* ── 1. CINEMATIC HERO ──────────────────────────────────────────────────── */}
@@ -146,12 +146,12 @@ const About: React.FC = () => {
                 <span style={{ background: `linear-gradient(135deg,${GOLD},#9A7836)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Perfection.</span>
               </motion.h2>
               <motion.div variants={fadeUp} className="space-y-5 text-sm leading-relaxed text-stone-600">
-                <p><strong className="text-stone-900">SONU ENTERPRISES</strong> is a leading interior construction and design company based in Kalyan, Maharashtra. With over 15 years of experience, we have transformed 4500+ spaces across residential and commercial projects.</p>
-                <p>Our mission is simple — to deliver luxury interiors that reflect your personality and enhance the way you live. Every project we undertake is handled with meticulous attention to detail and a commitment to excellence.</p>
+                <p><strong className="text-stone-900">STYLED SPACES</strong> is a premier interior architecture, home renovation, and turnkey interior solutions studio based in Mumbai MMR. With over 15 years of craftsmanship heritage, we have transformed spaces across residential apartments, luxury villas, and commercial environments.</p>
+                <p>Our mission is simple — to craft serene, timeless interiors that reflect your personality and elevate how you live and work. Every project is guided with meticulous attention to detail and transparent execution.</p>
               </motion.div>
               <motion.div variants={fadeUp} className="mt-12 pt-8 border-t border-stone-200">
-                <p className="italic text-2xl" style={{ fontFamily: "'Cormorant Garamond',serif", color: GOLD }}>Sonu Enterprises</p>
-                <p className="text-[9px] uppercase tracking-[0.3em] mt-1 text-stone-500">Luxury Interior Architecture &amp; Construction</p>
+                <p className="italic text-2xl" style={{ fontFamily: "'Cormorant Garamond',serif", color: GOLD }}>Styled Spaces</p>
+                <p className="text-[9px] uppercase tracking-[0.3em] mt-1 text-stone-500">Interior Architecture &amp; Turnkey Solutions</p>
               </motion.div>
             </motion.div>
 
@@ -185,7 +185,7 @@ const About: React.FC = () => {
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-[#171717] mb-4">
               Decades of <span className="text-[#c5a059] italic">Architectural Milestones</span>
             </h2>
-            <p className="text-stone-600 text-sm max-w-xl mx-auto">Trace the evolution of Sonu Enterprises from our inception to becoming a luxury segment leader.</p>
+            <p className="text-stone-600 text-sm max-w-xl mx-auto">Trace the evolution of Styled Spaces from our founding craft roots to a full-service interior architecture studio.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
             <div className="absolute top-[28px] left-0 right-0 h-[1px] bg-[#c5a059]/30 hidden md:block" />
@@ -234,7 +234,7 @@ const About: React.FC = () => {
             initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
             viewport={{ once: true }} transition={{ delay: 0.8, duration: 0.6 }}
             className="text-[10px] uppercase tracking-[0.3em] font-bold mt-8 text-luxury-gold">
-            — Sonu Enterprises Design Philosophy
+            — Styled Spaces Design Philosophy
           </motion.p>
         </div>
       </section>

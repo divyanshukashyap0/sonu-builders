@@ -58,7 +58,7 @@ export const useSiteAllocations = () => {
                 });
                 // Ensure some default fallback active sites if empty
                 if (sites.length === 0) {
-                    sites.push("Luxury Villa, Jubilee Hills", "Skyline Apartment, Gachibowli", "Sonu Headquarters");
+                    sites.push("Luxury Villa, Jubilee Hills", "Skyline Apartment, Gachibowli", "Styled Spaces Studio");
                 }
                 setActiveSites(sites);
             } catch (err) {

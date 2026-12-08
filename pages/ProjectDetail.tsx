@@ -5,12 +5,11 @@ import {
   ChevronLeft, ChevronRight, Share2, MapPin, 
   Layout, Sparkles, Maximize, Calendar, 
   CheckCircle2, MessageCircle, ArrowRight, Home,
-  Repeat, Palette, Hammer, Lightbulb, ExternalLink,
+  Palette, Hammer, Lightbulb, ExternalLink,
   Download, Instagram, Facebook
 } from 'lucide-react';
 import { useProject, useProjects } from '../hooks/useProjects';
 import MediaRenderer from '../components/ui/MediaRenderer';
-import BeforeAfterSlider from '../components/ui/BeforeAfterSlider';
 import { getOptimizedImageUrl } from '../utils/performance';
 import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
@@ -72,7 +71,7 @@ const ProjectDetail: React.FC = () => {
     "description": project.description,
     "creator": {
       "@type": "Organization",
-      "name": "Sonu Enterprises"
+      "name": "Styled Spaces"
     },
     "artworkSurface": "Interior Design",
     "locationCreated": {
@@ -139,7 +138,7 @@ const ProjectDetail: React.FC = () => {
                 >
                     <MediaRenderer 
                     src={gallery[activeImageIndex]} 
-                    alt={`${project.title} - ${project.category} interior designed by Sonu Enterprises in ${project.location}, Mumbai (Perspective ${activeImageIndex + 1})`}
+                    alt={`${project.title} - ${project.category} interior designed by Styled Spaces in ${project.location} (Perspective ${activeImageIndex + 1})`}
                     className="w-full h-full object-cover"
                     width={1200}
                     />
@@ -172,20 +171,6 @@ const ProjectDetail: React.FC = () => {
                 ))}
             </div>
           </div>
-
-          {/* Before/After Transformation */}
-          {project.beforeImages?.[0] && project.afterImages?.[0] && (
-              <div className="space-y-12 py-12 border-t border-stone-200">
-                <div className="flex items-center gap-4">
-                    <Repeat className="text-luxury-gold" />
-                    <h2 className="text-3xl font-serif font-bold italic text-[#171717]">The Transformation</h2>
-                </div>
-                <BeforeAfterSlider 
-                    before={project.beforeImages[0]} 
-                    after={project.afterImages[0]} 
-                />
-              </div>
-          )}
 
           {/* Detailed Narrative */}
           <div className="space-y-16">

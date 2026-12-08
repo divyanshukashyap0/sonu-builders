@@ -92,7 +92,7 @@ const DesignInspirations: React.FC<DesignInspirationsProps> = ({
                     type: 'service-media',
                     image: service.image,
                     title: `${service.title} - Overview`,
-                    description: service.description || `Luxury ${service.title.toLowerCase()} execution by Sonu Enterprises.`,
+                    description: service.description || `Luxury ${service.title.toLowerCase()} execution by Styled Spaces.`,
                     category: service.title,
                     style: service.categoryGroup || 'Bespoke',
                     serviceId: service.id,

@@ -748,7 +748,7 @@ export default function BulkImport() {
         setImporting(true);
         setImportProgress(0);
 
-        let logs = `SONU ENTERPRISES ERP - BULK DATA IMPORT LOG\n`;
+        let logs = `STYLED SPACES ERP - BULK DATA IMPORT LOG\n`;
         logs += `Timestamp: ${new Date().toLocaleString()}\n`;
         logs += `Target Attendance Month: ${importMonth}\n`;
         logs += `========================================\n\n`;
@@ -1003,7 +1003,7 @@ export default function BulkImport() {
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `Sonu_ERP_Import_Log_${new Date().toISOString().split('T')[0]}.txt`;
+        link.download = `Styled_Spaces_ERP_Import_Log_${new Date().toISOString().split('T')[0]}.txt`;
         link.click();
     };
 

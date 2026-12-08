@@ -16,6 +16,9 @@ import Gallery from './pages/DesignInspirationsPage';
 
 // Lazy Load Pages (Lower priority/Utility)
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const Projects = lazy(() => import('./pages/Projects'));
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
+const BookConsultation = lazy(() => import('./pages/BookConsultation'));
 const Estimate = lazy(() => import('./pages/Estimate'));
 const AITools = lazy(() => import('./pages/AITools'));
 const CaseStudy = lazy(() => import('./pages/CaseStudy'));
@@ -65,9 +68,10 @@ import ProtectedRoute from './components/ProtectedRoute';
 import CustomCursor from './components/luxury/CustomCursor';
 import PremiumLoader from './components/luxury/PremiumLoader';
 import MobileStickyCTA from './components/luxury/MobileStickyCTA';
+import FloatingWhatsApp from './components/luxury/FloatingWhatsApp';
 
 import { COMPANY_NAME } from './constants';
-import { useCompanyData } from './hooks/useCompanyData';
+import { useCompanyData, normalizeBrandText } from './hooks/useCompanyData';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SmoothScroll, useLenis } from './components/luxury/SmoothScroll';
 import GlobalScrollEffects from './components/luxury/GlobalScrollEffects';
@@ -75,7 +79,8 @@ import CinematicOverlay from './components/luxury/CinematicOverlay';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { PerformanceProvider } from './context/PerformanceContext';
 import { ToastProvider } from './context/ToastContext';
-import { db } from './lib/firebase';
+import { db, analytics } from './lib/firebase';
+import { logEvent } from 'firebase/analytics';
 import { doc, onSnapshot } from 'firebase/firestore';
 
 
@@ -155,8 +160,7 @@ const AppContent: React.FC = () => {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
   const [isInitialLoading, setIsInitialLoading] = useState(() => {
-    // Check if this is the first time the user is visiting in this session
-    return !sessionStorage.getItem('sonu_builders_loaded');
+    return !sessionStorage.getItem('styled_spaces_loaded');
   });
   const { name } = useCompanyData();
  
@@ -170,18 +174,29 @@ const AppContent: React.FC = () => {
 
   const handleLoadingComplete = () => {
     setIsInitialLoading(false);
-    sessionStorage.setItem('sonu_builders_loaded', 'true');
+    sessionStorage.setItem('styled_spaces_loaded', 'true');
   };
 
   useEffect(() => {
     const unsub = onSnapshot(doc(db, 'settings', 'master'), (docSnap) => {
       if (docSnap.exists()) {
         const data = docSnap.data();
-        if (data.siteTitle) document.title = data.siteTitle;
+        if (data.siteTitle) document.title = normalizeBrandText(data.siteTitle, 'Styled Spaces');
       }
     });
     return () => unsub();
   }, []);
+
+  useEffect(() => {
+    if (analytics && !isAdminRoute) {
+      try {
+        logEvent(analytics, 'page_view', {
+          page_path: location.pathname + location.search,
+          page_title: document.title,
+        });
+      } catch {}
+    }
+  }, [location.pathname, location.search, isAdminRoute]);
 
   // Track the last opened service page so the image viewer back button always returns to it
   useEffect(() => {
@@ -213,8 +228,11 @@ const AppContent: React.FC = () => {
               <Route path="/about" element={<About />} />
               <Route path="/services" element={<Services />} />
               <Route path="/services/:id" element={<ServiceDetail />} />
-              <Route path="/projects" element={<Navigate to="/services" replace />} />
-              <Route path="/projects/:id" element={<Navigate to="/services" replace />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/:id" element={<ProjectDetail />} />
+              <Route path="/portfolio" element={<Navigate to="/projects" replace />} />
+              <Route path="/book-consultation" element={<BookConsultation />} />
+              <Route path="/consultation" element={<Navigate to="/book-consultation" replace />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/gallery/:category" element={<Gallery />} />
               <Route path="/gallery/item/:itemId" element={<InspirationDetail />} />
@@ -229,7 +247,9 @@ const AppContent: React.FC = () => {
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/terms" element={<Terms />} />
+              <Route path="/terms-and-conditions" element={<Navigate to="/terms" replace />} />
               <Route path="/privacy-policy" element={<Privacy />} />
+              <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
               <Route path="/sitemap" element={<Sitemap />} />
               <Route path="/login" element={<Login />} />
               <Route path="/account" element={<Account />} />
@@ -285,6 +305,7 @@ const AppContent: React.FC = () => {
       </main>
       {!isAdminRoute && <Footer />}
       {!isAdminRoute && !location.pathname.startsWith('/gallery/item') && !location.pathname.startsWith('/gallery/media') && <MobileStickyCTA />}
+      {!isAdminRoute && <FloatingWhatsApp />}
     </div>
     </>
   );

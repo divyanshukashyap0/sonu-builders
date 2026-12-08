@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Phone, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Phone, MapPin, Maximize } from 'lucide-react';
 import { useCompanyData } from '../hooks/useCompanyData';
 import { useServices } from '../hooks/useServices';
 import { useImages } from '../hooks/useImages';
@@ -11,19 +11,102 @@ import CinematicHero, { HeroSlideItem } from '../components/luxury/CinematicHero
 import TrustMetrics from '../components/luxury/TrustMetrics';
 import FounderOverview from '../components/luxury/FounderOverview';
 import WhyChooseUs from '../components/luxury/WhyChooseUs';
-import { SERVICES, REAL_ADMIN_SERVICES } from '../constants';
+import { SERVICES, REAL_ADMIN_SERVICES, PROJECTS as FALLBACK_PROJECTS } from '../constants';
 import { getOptimizedImageUrl } from '../utils/performance';
 import { useProjects } from '../hooks/useProjects';
 import { useDesignInspirations } from '../hooks/useDesignInspirations';
 import { imageLoadQueue } from '../utils/imageLoadQueue';
-import { motion, AnimatePresence } from 'framer-motion';
 
-const processSteps = [
-  { num: '01', title: 'Consultation', desc: 'Understanding your architectural vision, lifestyle needs, and spatial priorities.' },
-  { num: '02', title: 'Concept & Design', desc: 'Developing bespoke 3D photorealistic visualisations, material boards, and floorplans.' },
-  { num: '03', title: 'Planning & Selection', desc: 'Curating premium materials, German hardware, and custom millwork specifications.' },
-  { num: '04', title: 'Turnkey Execution', desc: 'Disciplined civil execution, master carpentry, MEP coordination, and site supervision.' },
-  { num: '05', title: 'Final Handover', desc: 'Exacting 120-point quality audits, flawless architectural detailing, and on-time site handover.' },
+const CORE_TEN_SERVICES = [
+  {
+    slug: 'residential-interior-design',
+    label: 'Residential Interior Design',
+    tag: '01',
+    desc: 'Bespoke flats, villas, and penthouses shaped around comfort, light, and refined living.',
+    image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900&q=80',
+  },
+  {
+    slug: 'modular-kitchen-design',
+    label: 'Modular Kitchen',
+    tag: '02',
+    desc: 'Moisture-proof IS:710 BWP marine ply kitchens with German soft-close hardware and quartz counters.',
+    image: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=900&q=80',
+  },
+  {
+    slug: 'bedroom-interior-design',
+    label: 'Bedroom Design',
+    tag: '03',
+    desc: 'Restful master and guest sanctuaries with upholstered headboards, acoustic walls, and custom wardrobes.',
+    image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80',
+  },
+  {
+    slug: 'living-room-interior-design',
+    label: 'Living & Dining Spaces',
+    tag: '04',
+    desc: 'Architectural lounges, custom marble dining zones, floating media consoles, and layered lighting.',
+    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80',
+  },
+  {
+    slug: 'bathroom-interior-design',
+    label: 'Bathroom Design',
+    tag: '05',
+    desc: 'Spa-inspired wet and dry zones with 4-layer waterproofing, glass enclosures, and floating vanities.',
+    image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=900&q=80',
+  },
+  {
+    slug: 'false-ceiling-design',
+    label: 'False Ceiling',
+    tag: '06',
+    desc: 'Crack-resistant Gyproc architectural ceilings with perimeter warm coves and magnetic track lighting.',
+    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=900&q=80',
+  },
+  {
+    slug: 'flooring-design',
+    label: 'Flooring Solutions',
+    tag: '07',
+    desc: 'Bookmatched Italian marble, engineered hardwood, and seamless large-format vitrified surfaces.',
+    image: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=900&q=80',
+  },
+  {
+    slug: 'complete-home-renovation',
+    label: 'Complete Home Renovation',
+    tag: '08',
+    desc: 'Full civil, electrical, plumbing, and aesthetic remodeling to revitalize existing residences.',
+    image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=900&q=80',
+  },
+];
+
+const workingProcess = [
+  {
+    num: '01',
+    title: 'Initial Consultation',
+    desc: 'Understanding your lifestyle, spatial priorities, site architecture, and investment comfort.',
+  },
+  {
+    num: '02',
+    title: 'Design Planning',
+    desc: 'Developing functional floorplans, circulation zoning, electrical layouts, and storage architecture.',
+  },
+  {
+    num: '03',
+    title: '3D Visualization',
+    desc: 'Crafting photorealistic 3D perspectives so you experience every proportion and light angle early.',
+  },
+  {
+    num: '04',
+    title: 'Material Selection',
+    desc: 'Curating tactile boards of natural stone, veneers, laminates, fabrics, and German hardware.',
+  },
+  {
+    num: '05',
+    title: 'Execution',
+    desc: 'Disciplined civil works, factory-finished joinery, MEP coordination, and dedicated site supervision.',
+  },
+  {
+    num: '06',
+    title: 'Final Handover',
+    desc: '120-point quality inspection, deep studio cleaning, and seamless move-in ready handover.',
+  },
 ];
 
 const SectionLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -31,7 +114,7 @@ const SectionLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => 
     className="text-[11px] font-bold tracking-[0.25em] uppercase mb-3 flex items-center gap-2.5 text-[#8C6D23]"
     style={{ fontFamily: "'Inter', sans-serif" }}
   >
-    <span className="w-6 h-[1.5px] inline-block bg-[#c5a059]" />
+    <span className="w-6 h-[1.5px] inline-block bg-[#C5A059]" />
     {children}
   </p>
 );
@@ -47,14 +130,14 @@ const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 
 const Home: React.FC = () => {
   const { images } = useImages();
-  const { name, phone } = useCompanyData();
+  const { phone } = useCompanyData();
   const { services: hookServices } = useServices();
   const { settings } = useSiteSettings();
   const { projects } = useProjects();
   const { inspirations } = useDesignInspirations();
   const [heroIndex, setHeroIndex] = useState(0);
+  const [projectFilter, setProjectFilter] = useState<'All' | 'Residential' | 'Commercial'>('All');
 
-  // Link images from database: Curate exclusively Full Home Interior & Living Room designs
   const heroSlides = useMemo<HeroSlideItem[]>(() => {
     const list: HeroSlideItem[] = [];
     const addedUrls = new Set<string>();
@@ -65,95 +148,61 @@ const Home: React.FC = () => {
       list.push({ url, category, title });
     };
 
-    // 1. Database: Appearance Hero Slideshow (from Firestore settings/appearance)
     if (settings?.heroSlideshow && Array.isArray(settings.heroSlideshow) && settings.heroSlideshow.length > 0) {
       settings.heroSlideshow.forEach((url, i) => {
-        addSlide(url, i % 2 === 0 ? 'Full Home Interior' : 'Living Room', `Turnkey Showcase ${i + 1}`);
+        addSlide(url, i % 2 === 0 ? 'Residential Architecture' : 'Living & Dining', `Styled Spaces Showcase ${i + 1}`);
       });
     }
 
-    // 2. Database: Services (from Firestore 'services' collection and REAL_ADMIN_SERVICES)
     const combinedServices = hookServices && hookServices.length > 0 ? hookServices : REAL_ADMIN_SERVICES;
     combinedServices.forEach((s) => {
       const titleLower = (s.title || '').toLowerCase();
-      const isFullHome = titleLower.includes('full home') || titleLower.includes('turnkey') || titleLower.includes('residential');
-      const isLiving = titleLower.includes('living') || titleLower.includes('hall') || titleLower.includes('lounge');
-
-      if (isFullHome) {
-        addSlide(s.image, 'Full Home Interior', s.title);
-        if (s.gallery && Array.isArray(s.gallery)) {
-          s.gallery.forEach((gUrl, idx) => addSlide(gUrl, 'Full Home Interior', `${s.title} Perspective ${idx + 1}`));
-        }
-      } else if (isLiving) {
-        addSlide(s.image, 'Living Room', s.title);
-        if (s.gallery && Array.isArray(s.gallery)) {
-          s.gallery.forEach((gUrl, idx) => addSlide(gUrl, 'Living Room', `${s.title} Perspective ${idx + 1}`));
-        }
+      if (titleLower.includes('full home') || titleLower.includes('living') || titleLower.includes('residential')) {
+        addSlide(s.image, s.title, s.title);
       }
     });
 
-    // 3. Database: Projects (from Firestore 'projects' collection)
     if (projects && projects.length > 0) {
       projects.forEach((p) => {
-        const titleLower = (p.title || '').toLowerCase();
-        const catLower = (p.category || '').toLowerCase();
-        if (titleLower.includes('living') || titleLower.includes('hall') || titleLower.includes('lounge')) {
-          addSlide(p.image, 'Living Room', p.title);
-        } else if (catLower.includes('residential') || titleLower.includes('home') || titleLower.includes('flat') || titleLower.includes('villa')) {
-          addSlide(p.image, 'Full Home Interior', p.title);
-        }
+        addSlide(p.heroImage || p.image, p.category || 'Interior Design', p.title);
       });
     }
 
-    // 4. Database: Design Inspirations (from Firestore 'inspirations' collection)
     if (inspirations && inspirations.length > 0) {
-      inspirations.forEach((insp) => {
-        const catLower = (insp.category || '').toLowerCase();
-        const titleLower = (insp.title || '').toLowerCase();
-        if (catLower.includes('living') || titleLower.includes('living')) {
-          addSlide(insp.image, 'Living Room', insp.title);
-        } else if (catLower.includes('home') || titleLower.includes('home') || catLower.includes('full')) {
-          addSlide(insp.image, 'Full Home Interior', insp.title);
-        }
+      inspirations.slice(0, 3).forEach((insp) => {
+        addSlide(insp.image, insp.category || 'Interior Inspiration', insp.title);
       });
     }
 
-    // 5. Database: Specific home hero from settings/images
     if (images.homeHero) {
-      addSlide(images.homeHero, 'Full Home Interior', 'Sonu Signature Living');
+      addSlide(images.homeHero, 'Signature Living', 'Styled Spaces Residence');
     }
 
-    // 6. Verified fallback collection of ultra-luxury Full Home Interior & Living Room designs
     if (list.length < 4) {
-      addSlide('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920&q=80', 'Full Home Interior', 'Turnkey 3BHK Master Luxury Residence');
-      addSlide('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80', 'Living Room', 'Bespoke Italian Marble Living Lounge');
-      addSlide('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920&q=80', 'Full Home Interior', 'Architectural Modern Home Transformation');
-      addSlide('https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=1920&q=80', 'Living Room', 'Warm Minimalist Living Room & TV Media Wall');
-      addSlide('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80', 'Full Home Interior', 'Open Plan Turnkey Living & Dining Space');
-      addSlide('https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=1920&q=80', 'Living Room', 'Modern High-Ceiling Living Sanctuary');
+      addSlide('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920&q=80', 'Turnkey Residence', 'Architectural Living Lounge');
+      addSlide('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80', 'Living & Dining', 'Warm Minimalist Interior');
+      addSlide('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920&q=80', 'Residential Design', 'Modern Studio Craftsmanship');
+      addSlide('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80', 'Luxury Home', 'Open Plan Spatial Design');
     }
 
-    return list.slice(0, 8);
+    return list.slice(0, 6);
   }, [settings, hookServices, projects, inspirations, images.homeHero]);
 
   const heroImages = useMemo(() => heroSlides.map(s => s.url), [heroSlides]);
 
-  // Automatically change after exactly 1 minute (60,000 ms) with 10s preloading buffer
   useEffect(() => {
     if (heroSlides.length <= 1) return;
 
-    // Preload next image 10 seconds before the 1-minute slide change
     const preloadTimer = setTimeout(() => {
       const nextIdx = (heroIndex + 1) % heroSlides.length;
       if (heroSlides[nextIdx]?.url) {
-        const nextUrl = getOptimizedImageUrl(heroSlides[nextIdx].url, 1920);
-        imageLoadQueue.enqueue(nextUrl, 100);
+        imageLoadQueue.enqueue(getOptimizedImageUrl(heroSlides[nextIdx].url, 1920), 100);
       }
-    }, 50000); // at 50 seconds
+    }, 10000);
 
     const intervalTimer = setInterval(() => {
       setHeroIndex((prev) => (prev + 1) % heroSlides.length);
-    }, 60000); // 1 minute (60,000 ms)
+    }, 14000);
 
     return () => {
       clearTimeout(preloadTimer);
@@ -161,34 +210,61 @@ const Home: React.FC = () => {
     };
   }, [heroIndex, heroSlides]);
 
-  // Curate the 6 genuine core services actually offered
+  // Resolve 10 core services, preserving any admin-updated images/descriptions when matching
   const displayServices = useMemo(() => {
-    const coreSlugs = [
-      'residential-interior-design',
-      'commercial-interior-design',
-      'modular-kitchen-design',
-      'wardrobe-storage-design',
-      'bathroom-renovation-design',
-      'living-room-design'
-    ];
-    const sourceServices = hookServices && hookServices.length >= 6 ? hookServices : SERVICES;
-    const filtered = sourceServices.filter(s => coreSlugs.includes(s.slug || s.id));
-    if (filtered.length >= 6) {
-      return filtered.slice(0, 6);
-    }
-    return sourceServices.slice(0, 6);
+    const pool = [...(hookServices || []), ...SERVICES, ...REAL_ADMIN_SERVICES];
+    return CORE_TEN_SERVICES.map((core) => {
+      const match = pool.find(
+        (s) =>
+          s.slug === core.slug ||
+          s.id === core.slug ||
+          s.title?.toLowerCase().includes(core.label.toLowerCase().split(' ')[0])
+      );
+      return {
+        slug: core.slug,
+        tag: core.tag,
+        title: core.label,
+        description: match?.description || core.desc,
+        image: match?.image || core.image,
+      };
+    });
   }, [hookServices]);
+
+  // Resolve projects for Featured Projects gallery
+  const allProjects = useMemo(() => {
+    return projects && projects.length > 0 ? projects : FALLBACK_PROJECTS;
+  }, [projects]);
+
+  const filteredProjects = useMemo(() => {
+    if (projectFilter === 'All') return allProjects.slice(0, 6);
+    if (projectFilter === 'Commercial') {
+      return allProjects
+        .filter((p) => {
+          const cat = (p.category || '').toLowerCase();
+          const type = (p.type || '').toLowerCase();
+          return cat.includes('commercial') || cat.includes('office') || type.includes('office') || type.includes('retail');
+        })
+        .slice(0, 6);
+    }
+    return allProjects
+      .filter((p) => {
+        const cat = (p.category || '').toLowerCase();
+        const type = (p.type || '').toLowerCase();
+        return !cat.includes('commercial') && !cat.includes('office') && !type.includes('office') && !type.includes('retail');
+      })
+      .slice(0, 6);
+  }, [allProjects, projectFilter]);
 
   return (
     <div className="bg-[#FAF8F5] text-[#171717] min-h-screen font-sans overflow-x-hidden selection:bg-[#8C6D23] selection:text-white">
       <SEO
-        title="Luxury Interior Design & Construction Company in Mumbai | Sonu Enterprises"
-        description="Sonu Enterprises is an established luxury interior design and turnkey construction studio in Mumbai. Bespoke residential, commercial, modular kitchens, and architectural execution since 2009."
-        canonical="https://sonu-builders.in/"
+        title="Styled Spaces | Premium Interior Design & Turnkey Solutions"
+        description="Transform your home with Styled Spaces. Discover premium interior design, modular kitchens, bedroom designs, home renovation, and turnkey interior solutions."
+        canonical="https://styledspaces.in/"
         schema={organizationSchema}
       />
 
-      {/* 1. HERO SECTION */}
+      {/* A. CINEMATIC HERO SECTION */}
       <CinematicHero
         heroImages={heroImages}
         heroSlides={heroSlides}
@@ -197,23 +273,23 @@ const Home: React.FC = () => {
         onSelectSlide={setHeroIndex}
       />
 
-      {/* 2. STATISTICS */}
+      {/* STUDIO TRUST METRICS */}
       <TrustMetrics />
 
-      {/* 3. ABOUT SONU ENTERPRISES */}
+      {/* B. INTRODUCTION */}
       <FounderOverview />
 
-      {/* 4. SERVICES */}
+      {/* C. OUR SERVICES (10 Core Disciplines) */}
       <section className="relative py-16 md:py-24 bg-[#F4F0E8] border-b border-stone-200/60 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 lg:mb-16">
             <div>
-              <SectionLabel>Our Core Expertise</SectionLabel>
+              <SectionLabel>Our Services</SectionLabel>
               <SectionTitle>
-                Bespoke Interior &amp; <span className="text-[#8C6D23] italic">Architectural Services</span>
+                Curated Interior &amp; <span className="text-[#8C6D23] italic font-normal">Renovation Services</span>
               </SectionTitle>
               <p className="text-stone-600 text-sm md:text-base max-w-xl leading-relaxed">
-                Comprehensive design and turnkey construction services executed with architectural precision across Mumbai.
+                From bespoke residences and modular kitchens to complete home renovations, explore our specialized interior disciplines.
               </p>
             </div>
             <div className="mt-6 md:mt-0">
@@ -221,145 +297,221 @@ const Home: React.FC = () => {
                 to="/services"
                 className="group inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-[#8C6D23] hover:text-[#171717] transition-colors"
               >
-                <span>Explore All 18 Services</span>
+                <span>View Full Service Directory</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
 
-          {/* Services Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {displayServices.map((service, idx) => (
+          {/* 8 Service Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {displayServices.map((service) => (
               <Link
-                key={service.id || idx}
-                to={`/services/${service.slug || service.id}`}
+                key={service.slug}
+                to={`/services/${service.slug}`}
                 className="group relative bg-white border border-stone-200/80 rounded-xs overflow-hidden shadow-2xs hover:shadow-md transition-all duration-400 flex flex-col h-full"
               >
-                {/* Service Image / Aspect Ratio */}
-                <div className="aspect-[16/10] overflow-hidden relative bg-stone-100">
+                <div className="aspect-[4/3] overflow-hidden relative bg-stone-100">
                   <img
-                    src={getOptimizedImageUrl(service.image || service.symbolUrl || 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80', 700)}
-                    alt={service.title}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-104"
+                    src={getOptimizedImageUrl(service.image, 650)}
+                    alt={`${service.title} by Styled Spaces`}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-                  <span className="absolute bottom-3 left-4 text-[10px] font-bold tracking-widest uppercase text-white/95 bg-black/45 backdrop-blur-2xs px-2.5 py-1 rounded-xs border border-white/20">
-                    Sonu Enterprises
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                  <span className="absolute top-3 left-3 text-[10px] font-bold tracking-widest uppercase text-white bg-[#171717]/75 backdrop-blur-2xs px-2 py-0.5 rounded-xs">
+                    {service.tag}
                   </span>
                 </div>
 
-                {/* Service Details */}
-                <div className="p-6 md:p-7 flex flex-col flex-grow justify-between">
+                <div className="p-5 flex flex-col flex-grow justify-between">
                   <div>
                     <h3
-                      className="text-xl md:text-2xl font-bold text-[#171717] mb-2.5 group-hover:text-[#8C6D23] transition-colors"
+                      className="text-xl font-bold text-[#171717] mb-2 group-hover:text-[#8C6D23] transition-colors leading-snug"
                       style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     >
                       {service.title}
                     </h3>
-                    <p className="text-stone-600 text-xs md:text-sm leading-relaxed mb-6 line-clamp-2">
+                    <p className="text-stone-600 text-xs leading-relaxed mb-5 line-clamp-3">
                       {service.description}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-stone-100 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#8C6D23] group-hover:text-[#171717] transition-colors">
-                    <span>Explore Service</span>
+                  <div className="pt-3 border-t border-stone-100 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#8C6D23] group-hover:text-[#171717] transition-colors">
+                    <span>Explore</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </div>
                 </div>
 
-                {/* Top gold accent bar on hover */}
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#c5a059] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#C5A059] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* D. FEATURED PROJECTS & BEFORE-AFTER TRANSFORMATIONS */}
+      <section className="relative py-16 md:py-24 bg-[#FAF8F5] border-b border-stone-200/60 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <SectionLabel>Featured Projects</SectionLabel>
+              <SectionTitle>
+                Spaces Crafted <span className="text-[#8C6D23] italic font-normal">with Intent</span>
+              </SectionTitle>
+              <p className="text-stone-600 text-sm md:text-base max-w-xl leading-relaxed">
+                Explore a curated selection of residential sanctuaries and commercial interiors delivered by Styled Spaces.
+              </p>
+            </div>
+
+            {/* Category Filters */}
+            <div className="flex items-center gap-2 flex-wrap">
+              {(['All', 'Residential', 'Commercial'] as const).map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setProjectFilter(cat)}
+                  className={`px-5 py-2.5 rounded-xs text-[11px] font-bold uppercase tracking-widest transition-all ${
+                    projectFilter === cat
+                      ? 'bg-[#171717] text-[#FAF8F5] shadow-xs'
+                      : 'bg-white text-stone-700 border border-stone-200 hover:border-[#8C6D23]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Large Architectural Project Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-16">
+            {filteredProjects.map((project) => (
+              <Link
+                key={project.id}
+                to={`/projects/${project.slug || project.id}`}
+                className="group bg-white border border-stone-200/80 rounded-xs overflow-hidden shadow-2xs hover:shadow-md transition-all duration-400 flex flex-col"
+              >
+                <div className="aspect-[16/11] overflow-hidden relative bg-stone-100">
+                  <img
+                    src={getOptimizedImageUrl(project.image, 900)}
+                    alt={`${project.title} - ${project.category} interior by Styled Spaces`}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-70" />
+                  <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-xs bg-white/95 text-[#171717]">
+                      {project.category}
+                    </span>
+                  </div>
+                  <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white/95 text-xs">
+                    <span className="flex items-center gap-1.5 font-medium">
+                      <MapPin className="w-3.5 h-3.5 text-[#C5A059]" />
+                      {project.location}
+                    </span>
+                    {project.area && (
+                      <span className="flex items-center gap-1 text-[11px] text-white/90">
+                        <Maximize className="w-3 h-3 text-[#C5A059]" />
+                        {project.area}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="p-6 flex flex-col flex-grow justify-between">
+                  <div>
+                    <h3
+                      className="text-2xl font-bold text-[#171717] mb-2 group-hover:text-[#8C6D23] transition-colors"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    >
+                      {project.title}
+                    </h3>
+                    <p className="text-stone-600 text-xs md:text-sm leading-relaxed line-clamp-2 mb-5">
+                      {project.shortDescription || project.description}
+                    </p>
+                  </div>
+                  <div className="pt-3.5 border-t border-stone-100 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#8C6D23] group-hover:text-[#171717] transition-colors">
+                    <span>View Case Study</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                  </div>
+                </div>
               </Link>
             ))}
           </div>
 
           <div className="text-center mt-12">
             <Link
-              to="/services"
-              className="inline-flex items-center gap-2.5 px-7 py-3 rounded-xs text-xs font-bold uppercase tracking-widest text-[#171717] bg-white border border-stone-300 hover:border-[#8C6D23] hover:text-[#8C6D23] transition-colors shadow-2xs"
+              to="/projects"
+              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-xs text-xs font-bold uppercase tracking-widest text-[#FAF8F5] bg-[#171717] hover:bg-[#8C6D23] transition-colors shadow-xs"
             >
-              <span>Explore All Services</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#8C6D23]" />
+              <span>Explore Full Portfolio</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
       </section>
 
-
-      {/* 6. WHY SONU ENTERPRISES / EXCELLENCE */}
+      {/* E. WHY CHOOSE STYLED SPACES */}
       <WhyChooseUs />
 
-      {/* 7. ARCHITECTURAL PROCESS — PREMIUM TIMELINE */}
+      {/* F. OUR WORKING PROCESS (6 Architectural Stages) */}
       <section className="relative py-16 md:py-24 bg-[#FAF8F5] border-b border-stone-200/60 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-14">
             <div className="inline-block">
-              <SectionLabel>Our Methodology</SectionLabel>
+              <SectionLabel>Our Working Process</SectionLabel>
             </div>
             <SectionTitle>
-              A Seamless, <span className="text-[#8C6D23] italic">Transparent Process</span>
+              Six Disciplined Steps from <span className="text-[#8C6D23] italic font-normal">Concept to Handover</span>
             </SectionTitle>
             <p className="text-stone-600 text-sm md:text-base leading-relaxed">
-              From initial conceptualization to final turnkey handover, our structured workflow ensures quality, budget discipline, and zero surprises.
+              Every project follows a structured studio roadmap designed to protect quality, schedule certainty, and budget clarity.
             </p>
           </div>
 
-          {/* Premium Architectural Timeline */}
-          <div className="relative">
-            {/* Desktop connecting hairline */}
-            <div
-              className="hidden lg:block absolute top-[28px] left-[10%] right-[10%] h-[1px] pointer-events-none z-0"
-              style={{ background: 'linear-gradient(90deg, rgba(197,160,89,0.2), rgba(197,160,89,0.6), rgba(197,160,89,0.2))' }}
-            />
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 relative z-10 items-stretch">
-              {processSteps.map((step, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white border border-stone-200/80 p-5 sm:p-6 rounded-lg shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col h-full min-h-[280px] group"
-                >
-                  <div className="flex-1">
-                    {/* Step Number Circle */}
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="w-10 h-10 rounded-full bg-[#FAF8F5] border border-[#c5a059]/50 flex items-center justify-center text-[#8C6D23] font-bold text-base font-serif group-hover:bg-[#171717] group-hover:text-[#FAF8F5] group-hover:border-[#171717] transition-colors duration-300">
-                        {step.num}
-                      </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500">
-                        Phase {step.num}
-                      </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {workingProcess.map((step) => (
+              <div
+                key={step.num}
+                className="bg-white border border-stone-200/80 p-6 sm:p-7 rounded-xs shadow-2xs hover:border-[#C5A059]/60 hover:shadow-sm transition-all duration-300 flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="w-10 h-10 rounded-full bg-[#FAF8F5] border border-[#C5A059]/50 flex items-center justify-center text-[#8C6D23] font-bold text-base font-serif group-hover:bg-[#171717] group-hover:text-[#FAF8F5] group-hover:border-[#171717] transition-colors duration-300">
+                      {step.num}
                     </div>
-
-                    <h4
-                      className="text-[#171717] font-bold mb-2.5 leading-snug"
-                      style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.25rem', lineHeight: 1.25 }}
-                    >
-                      {step.title}
-                    </h4>
-                    <p className="text-stone-600 text-xs sm:text-[13px] leading-relaxed">
-                      {step.desc}
-                    </p>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-stone-400">
+                      Stage {step.num}
+                    </span>
                   </div>
+
+                  <h3
+                    className="text-2xl font-bold text-[#171717] mb-2.5"
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  >
+                    {step.title}
+                  </h3>
+                  <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">
+                    {step.desc}
+                  </p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 8. CLIENT TESTIMONIALS */}
+      {/* G. TESTIMONIALS */}
       <section className="relative py-16 md:py-24 bg-[#F4F0E8] border-b border-stone-200/60 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <div className="inline-block">
-              <SectionLabel>Client Experiences</SectionLabel>
+              <SectionLabel>Client Stories</SectionLabel>
             </div>
             <SectionTitle>
-              Words of <span className="text-[#8C6D23] italic">Appreciation</span>
+              Words from Our <span className="text-[#8C6D23] italic font-normal">Homeowners</span>
             </SectionTitle>
             <p className="text-stone-600 text-sm md:text-base leading-relaxed">
-              Authentic reviews from homeowners and commercial clients who entrusted us with their spaces.
+              Genuine verified reviews from clients whose homes and spaces we have transformed.
             </p>
           </div>
 
@@ -367,21 +519,18 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 9. FINAL CONVERSION CTA — EXPENSIVE & ATMOSPHERIC */}
+      {/* H. CALL TO ACTION */}
       <section className="relative py-20 md:py-28 lg:py-32 overflow-hidden bg-[#171717]">
-        {/* Background Real Project Photograph */}
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000"
-            alt="Sonu Enterprises Luxury Living"
-            className="w-full h-full object-cover opacity-35"
+            alt="Styled Spaces Architectural Living Room"
+            className="w-full h-full object-cover opacity-30"
             loading="lazy"
           />
-          {/* Subtle dark gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#171717]/85 to-[#171717]/90" />
         </div>
 
-        {/* Decorative gold top hairline */}
         <div
           className="absolute top-0 left-0 right-0 h-[1.5px] pointer-events-none z-10"
           style={{ background: 'linear-gradient(90deg, transparent, rgba(197,160,89,0.5), transparent)' }}
@@ -389,10 +538,10 @@ const Home: React.FC = () => {
 
         <div className="relative z-10 max-w-4xl mx-auto px-6 sm:px-8 text-center">
           <div className="inline-block mb-3">
-            <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-[#c5a059] flex items-center justify-center gap-2.5">
-              <span className="w-5 h-[1.5px] bg-[#c5a059]" />
-              Start Your Journey
-              <span className="w-5 h-[1.5px] bg-[#c5a059]" />
+            <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-[#C5A059] flex items-center justify-center gap-2.5">
+              <span className="w-5 h-[1.5px] bg-[#C5A059]" />
+              Styled Spaces Studio
+              <span className="w-5 h-[1.5px] bg-[#C5A059]" />
             </p>
           </div>
 
@@ -400,36 +549,28 @@ const Home: React.FC = () => {
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#FAF8F5] mb-5 leading-tight tracking-tight"
             style={{ fontFamily: "'Cormorant Garamond', 'Playfair Display', serif", letterSpacing: '-0.02em' }}
           >
-            Let&apos;s Create a Space <br className="hidden sm:block" />
-            <span className="text-[#c5a059] italic font-normal">Worth Coming Home To.</span>
+            Let&apos;s Create a Space{' '}
+            <span className="text-[#C5A059] italic font-normal">You&apos;ll Love.</span>
           </h2>
 
           <p className="text-stone-300 text-sm sm:text-base md:text-lg mb-10 max-w-xl mx-auto leading-relaxed font-light">
-            Tell us about your home and let&apos;s explore how we can bring your vision to life with architectural precision and enduring craftsmanship.
+            Share your floorplan, timeline, and aspirations with our design studio for a tailored consultation and transparent project roadmap.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            {/* Primary CTA */}
             <Link
-              to="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 text-xs uppercase tracking-widest font-bold px-8 py-4 rounded-xs shadow-lg transition-all duration-300"
-              style={{
-                background: 'linear-gradient(135deg, #c5a059, #b08d42)',
-                color: '#FFFFFF',
-              }}
-              onMouseEnter={e => (e.currentTarget.style.opacity = '0.92')}
-              onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
+              to="/book-consultation"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 text-xs uppercase tracking-widest font-bold px-9 py-4 rounded-xs shadow-lg transition-all duration-300 bg-[#B08D42] hover:bg-[#C5A059] text-white"
             >
-              <span>Book a Consultation</span>
+              <span>Start Your Project</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
 
-            {/* Secondary CTA */}
             <Link
               to="/contact"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-xs uppercase tracking-widest font-semibold px-8 py-4 rounded-xs border border-white/30 text-white hover:bg-white/10 hover:border-white transition-colors"
             >
-              <span>Contact Us</span>
+              <span>Contact Studio</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -437,21 +578,15 @@ const Home: React.FC = () => {
           <div className="mt-8 flex items-center justify-center gap-6 text-stone-400 text-xs">
             <a
               href={`tel:${phone?.replace(/\s/g, '') || '+919967044479'}`}
-              className="flex items-center gap-2 hover:text-[#c5a059] transition-colors"
+              className="flex items-center gap-2 hover:text-[#C5A059] transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-[#c5a059]" />
+              <Phone className="w-3.5 h-3.5 text-[#C5A059]" />
               <span>Direct: {phone || '+91 99670 44479'}</span>
             </a>
             <span className="text-stone-600">&bull;</span>
-            <span className="text-stone-400">Mumbai MMR</span>
+            <span className="text-stone-400">styledspaces.in</span>
           </div>
         </div>
-
-        {/* Decorative gold bottom hairline */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-[1.5px] pointer-events-none z-10"
-          style={{ background: 'linear-gradient(90deg, transparent, rgba(197,160,89,0.3), transparent)' }}
-        />
       </section>
     </div>
   );

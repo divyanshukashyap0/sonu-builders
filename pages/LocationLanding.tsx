@@ -252,7 +252,7 @@ const LocationLanding: React.FC = () => {
                 </div>
                 <div className="flex items-start gap-3 pt-3 border-t border-stone-100">
                   <span className="text-emerald-700 font-bold text-xs uppercase tracking-wider px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200">
-                    Sonu Solution
+                    Styled Spaces Solution
                   </span>
                   <p className="text-stone-600 text-xs leading-relaxed pt-0.5">{item.solution}</p>
                 </div>

@@ -98,7 +98,7 @@ const Login: React.FC = () => {
                             Command Center
                         </h2>
                         <p className="text-stone-500 text-sm uppercase tracking-widest font-medium">
-                            Sonu Enterprises Admin
+                            Styled Spaces Admin
                         </p>
                     </div>
 
@@ -124,7 +124,7 @@ const Login: React.FC = () => {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     className="w-full bg-stone-50 border border-stone-200 rounded-xl py-4 pl-12 pr-4 text-stone-900 placeholder-stone-400 focus:outline-none focus:border-luxury-gold focus:bg-white transition-all font-sans text-sm"
-                                    placeholder="admin@sonu-builders.in"
+                                    placeholder="admin@styledspaces.in"
                                 />
                             </div>
                         </div>

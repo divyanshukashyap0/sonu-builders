@@ -40,26 +40,36 @@ const ServiceDetail: React.FC = () => {
     if (!id) return '';
     const clean = id.toLowerCase();
     if (clean === 'full-home-interiors' || clean === 'interior' || clean === 'interiors' || clean === 'home-interior' || clean === 'home-interiors') return 'residential-interior-design';
-    if (clean === 'modular-kitchens' || clean === 'kitchen' || clean === 'kitchens' || clean === 'modular-kitchen') return 'modular-kitchen-design';
-    if (clean === 'living-room-design' || clean === 'living-room' || clean === 'living') return 'living-room-interior-design';
+    if (clean === 'modular-kitchens' || clean === 'modular-kitchen' || clean === 'kitchen' || clean === 'kitchens') return 'modular-kitchen-design';
+    if (clean === 'living-room-design' || clean === 'living-dining-spaces' || clean === 'living-room' || clean === 'living') return 'living-room-interior-design';
     if (clean === 'bedroom' || clean === 'bedrooms' || clean === 'bedroom-design' || clean === 'master-bedroom') return 'bedroom-interior-design';
     if (clean === 'bathroom-design' || clean === 'bathroom' || clean === 'bathrooms') return 'bathroom-interior-design';
     if (clean === 'temple' || clean === 'mandir' || clean === 'pooja-room' || clean === 'home-temple' || clean === 'pooja') return 'pooja-room-design';
     if (clean === 'wardrobe' || clean === 'wardrobes' || clean === 'storage') return 'wardrobe-design';
     if (clean === 'ceiling' || clean === 'false-ceiling' || clean === 'ceilings') return 'false-ceiling-design';
+    if (clean === 'flooring-solutions' || clean === 'flooring') return 'flooring-design';
+    if (clean === 'home-renovation' || clean === 'renovation') return 'complete-home-renovation';
     return clean;
   }, [id]);
 
+  const REMOVED_SERVICE_SLUGS = new Set([
+    'turnkey-interior-solutions',
+    'turnkey-solutions',
+    'turnkey',
+    'commercial-interior-design',
+  ]);
+
   // Find service from Firestore first, then fallback to real admin services, then constants
   const service = useMemo(() => {
+    const rawId = (id || '').toLowerCase();
+    if (REMOVED_SERVICE_SLUGS.has(rawId) || REMOVED_SERVICE_SLUGS.has(normalizedId)) {
+      return null;
+    }
     const fromHook = services.find(s => s.id === id || s.slug === id || s.id === normalizedId || s.slug === normalizedId);
     if (fromHook) return fromHook;
     const fromReal = REAL_ADMIN_SERVICES.find(s => s.id === id || s.slug === id || s.id === normalizedId || s.slug === normalizedId);
     if (fromReal) return fromReal;
-    return (
-      SERVICES.find(s => s.id === id || s.slug === id || s.id === normalizedId || s.slug === normalizedId) ||
-      REAL_ADMIN_SERVICES[0]
-    );
+    return SERVICES.find(s => s.id === id || s.slug === id || s.id === normalizedId || s.slug === normalizedId) || null;
   }, [services, id, normalizedId]);
 
   useEffect(() => {
@@ -75,9 +85,17 @@ const ServiceDetail: React.FC = () => {
 
   if (!service) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#060606] text-white">
-        <h2 className="text-3xl font-serif mb-4">Service Not Found</h2>
-        <Link to="/services" className="text-luxury-gold hover:underline">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAF8F5] text-[#171717] px-6 text-center">
+        <SEO title="Page Not Found | Styled Spaces" description="This service page is no longer available." />
+        <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#8C6D23] mb-3">404</p>
+        <h1 className="text-3xl md:text-5xl font-serif font-bold mb-4">Service Not Found</h1>
+        <p className="text-stone-600 text-sm max-w-md mb-8">
+          The service page you requested is unavailable or has been removed. Explore our active interior design services below.
+        </p>
+        <Link
+          to="/services"
+          className="px-7 py-3.5 bg-[#171717] text-[#FAF8F5] text-xs font-bold uppercase tracking-widest rounded-xs hover:bg-[#8C6D23] transition-colors"
+        >
           Return to All Services
         </Link>
       </div>
@@ -115,7 +133,7 @@ const ServiceDetail: React.FC = () => {
   return (
     <div className="bg-[#FAF8F5] min-h-screen text-stone-900 selection:bg-luxury-gold selection:text-white">
       <SEO
-        title={service.seoTitle || `${service.title} in Mumbai | Sonu Enterprises`}
+        title={service.seoTitle || `${service.title} | Styled Spaces`}
         description={service.metaDescription || service.description}
         canonical={`${CANONICAL_DOMAIN}/services/${service.slug || service.id}`}
         ogImage={service.image}
@@ -153,7 +171,7 @@ const ServiceDetail: React.FC = () => {
                 {service.longDescription || service.description}
               </p>
               <p>
-                At Sonu Enterprises, every project is supervised by our principal contractor and executed by our in-house master carpenters, electricians, and tilers. We reject fragile commercial boards, building strictly with calibrated IS:710 boiling waterproof marine plywood.
+                At Styled Spaces, every project is supervised by our architectural lead and executed by our in-house master carpenters, electricians, and stone artisans. We reject fragile commercial boards, building strictly with calibrated IS:710 boiling waterproof marine plywood.
               </p>
             </div>
 
@@ -425,7 +443,7 @@ const ServiceDetail: React.FC = () => {
           <LeadCaptureForm 
             title={`Consultation for ${service.title}`}
             subtitle="Get an Itemized Estimate"
-            description={`Connect directly with Sonu Enterprises. We provide accurate on-site measurements, 3D renderings, and transparent itemized pricing for your ${service.title} project in Mumbai.`}
+            description={`Connect directly with Styled Spaces. We provide accurate on-site measurements, 3D renderings, and transparent itemized pricing for your ${service.title} project.`}
           />
         </div>
       </div>

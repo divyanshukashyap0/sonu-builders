@@ -21,7 +21,7 @@ const Account: React.FC = () => {
 
     useEffect(() => {
         // Look up saved projects in localStorage if they exist
-        const saved = localStorage.getItem('sonu_saved_projects');
+        const saved = localStorage.getItem('styled_spaces_saved_projects');
         if (saved) {
             try {
                 const parsed = JSON.parse(saved);
@@ -47,8 +47,8 @@ const Account: React.FC = () => {
     return (
         <div className="min-h-screen bg-[#FAF8F5] text-[#171717] pt-28 pb-20 relative overflow-hidden">
             <SEO 
-                title="My Account | Sonu Enterprises"
-                description="Your premium Sonu Enterprises client profile dashboard."
+                title="My Account | Styled Spaces"
+                description="Your premium Styled Spaces client profile dashboard."
             />
 
             {/* Aesthetic Background Accents */}

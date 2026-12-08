@@ -17,7 +17,7 @@ const GalleryMediaDetail: React.FC = () => {
 
     const url = searchParams.get('url');
     const title = searchParams.get('title') || 'Luxury Design Showcase';
-    const description = searchParams.get('desc') || 'Experience the pinnacle of luxury with Sonu Enterprises.';
+    const description = searchParams.get('desc') || 'Experience the pinnacle of luxury with Styled Spaces.';
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -115,7 +115,7 @@ const GalleryMediaDetail: React.FC = () => {
     return (
         <div className="bg-[#0a0a0a] min-h-screen text-stone-100 flex flex-col justify-between">
             <SEO
-                title={`${title} - Full Screen Showcase | Sonu Enterprises`}
+                title={`${title} - Full Screen Showcase | Styled Spaces`}
                 description={description}
                 canonical={window.location.href}
                 ogImage={url}

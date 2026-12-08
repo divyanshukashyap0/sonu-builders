@@ -3,10 +3,10 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <url>
-    <loc>https://sonu-builders.in/</loc>
+    <loc>https://styledspaces.in/</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&amp;q=80</image:loc>
-      <image:title>Sonu Enterprises - Premier Interior Designer &amp; Turnkey Contractor Mumbai</image:title>
+      <image:title>Styled Spaces - Premier Interior Designer &amp; Turnkey Contractor Mumbai</image:title>
       <image:caption>Over 15 years of master craftsmanship delivering luxury turnkey interiors across Mumbai, Thane, and Kalyan-Dombivli.</image:caption>
       <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
@@ -18,7 +18,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/interior-designer-mumbai</loc>
+    <loc>https://styledspaces.in/interior-designer-mumbai</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&amp;q=80</image:loc>
       <image:title>Best Interior Designer in Mumbai - Turnkey Home Renovation</image:title>
@@ -27,43 +27,52 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/about</loc>
+    <loc>https://styledspaces.in/about</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&amp;q=80</image:loc>
-      <image:title>About Sonu Enterprises - 15+ Years of Interior Craftsmanship</image:title>
+      <image:title>About Styled Spaces - 15+ Years of Interior Craftsmanship</image:title>
       <image:caption>Our journey, in-house factory, master carpenters, and commitment to transparency and quality.</image:caption>
       <image:geo_location>Kalyan-Dombivli, Maharashtra, India</image:geo_location>
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services</loc>
+    <loc>https://styledspaces.in/projects</loc>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1600&amp;q=80</image:loc>
+      <image:title>Featured Interior Design Projects Portfolio - Styled Spaces</image:title>
+      <image:caption>Curated residential and commercial turnkey interior projects delivered by Styled Spaces.</image:caption>
+      <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://styledspaces.in/services</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&amp;q=80</image:loc>
-      <image:title>Full Directory of Interior Design Services Mumbai - Sonu Enterprises</image:title>
+      <image:title>Full Directory of Interior Design Services Mumbai - Styled Spaces</image:title>
       <image:caption>Explore our 18 specialized interior services: Full home interiors, modular kitchens, bedrooms, bathrooms, and home temples.</image:caption>
       <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/contact</loc>
+    <loc>https://styledspaces.in/contact</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&amp;q=80</image:loc>
-      <image:title>Contact Sonu Enterprises Interior Designers Mumbai</image:title>
+      <image:title>Contact Styled Spaces Interior Designers Mumbai</image:title>
       <image:caption>Book a free consultation and site measurement at our Kalyan-Dombivli / Palava City office.</image:caption>
       <image:geo_location>Palava City, Dombivli, Maharashtra, India</image:geo_location>
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/ai-tools</loc>
+    <loc>https://styledspaces.in/ai-tools</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&amp;q=80</image:loc>
-      <image:title>AI Interior Design &amp; Cost Estimator Tools - Sonu Enterprises</image:title>
+      <image:title>AI Interior Design &amp; Cost Estimator Tools - Styled Spaces</image:title>
       <image:caption>Instant accurate interior cost calculation for 1BHK, 2BHK, and 3BHK flats in Mumbai.</image:caption>
       <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/blog</loc>
+    <loc>https://styledspaces.in/blog</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&amp;q=80</image:loc>
       <image:title>Interior Design Blog &amp; Mumbai Apartment Guides</image:title>
@@ -72,10 +81,10 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/residential-interior-design</loc>
+    <loc>https://styledspaces.in/services/residential-interior-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&amp;q=80</image:loc>
-      <image:title>Turnkey Luxury Home Interior Design in Mumbai - Sonu Enterprises</image:title>
+      <image:title>Turnkey Luxury Home Interior Design in Mumbai - Styled Spaces</image:title>
       <image:caption>Complete residential flat interior design with Italian marble flooring, bespoke false ceiling, and luxury carpentry in Mumbai, Thane, and Kalyan.</image:caption>
       <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
@@ -93,13 +102,22 @@
     </image:image>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&amp;q=80</image:loc>
-      <image:title>Luxury Home Interior Styling Sonu Enterprises Mumbai</image:title>
+      <image:title>Luxury Home Interior Styling Styled Spaces Mumbai</image:title>
       <image:caption>Contemporary interior design with minimalist furniture, veneer panelling, and luxury chandeliers.</image:caption>
       <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/bedroom-interior-design</loc>
+    <loc>https://styledspaces.in/services/complete-home-renovation</loc>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1600&amp;q=80</image:loc>
+      <image:title>Complete Home Renovation - Styled Spaces</image:title>
+      <image:caption>Full civil, MEP, waterproofing, and interior remodeling by Styled Spaces.</image:caption>
+      <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://styledspaces.in/services/bedroom-interior-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1600&amp;q=80</image:loc>
       <image:title>Luxury Master Bedroom Interior Design Mumbai</image:title>
@@ -126,7 +144,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/modular-kitchen-design</loc>
+    <loc>https://styledspaces.in/services/modular-kitchen-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1600&amp;q=80</image:loc>
       <image:title>Modern Modular Kitchen Design in Mumbai</image:title>
@@ -153,7 +171,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/bathroom-interior-design</loc>
+    <loc>https://styledspaces.in/services/bathroom-interior-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1600&amp;q=80</image:loc>
       <image:title>Luxury Bathroom Interior Design and Renovation Mumbai</image:title>
@@ -174,7 +192,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/pooja-room-design</loc>
+    <loc>https://styledspaces.in/services/pooja-room-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1615529328331-f8917597711f?w=1600&amp;q=80</image:loc>
       <image:title>Sacred Home Mandir and Pooja Room Interior Design Mumbai</image:title>
@@ -189,13 +207,13 @@
     </image:image>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1567449303078-57ad995bd301?w=1600&amp;q=80</image:loc>
-      <image:title>Compact Alcove Temple Unit for Mumbai Flats - Sonu Enterprises</image:title>
+      <image:title>Compact Alcove Temple Unit for Mumbai Flats - Styled Spaces</image:title>
       <image:caption>Space-efficient wall-hung wooden temple with gold leafing, fire-proof diya surface, and warm golden halo backlighting.</image:caption>
       <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/living-room-interior-design</loc>
+    <loc>https://styledspaces.in/services/living-room-interior-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&amp;q=80</image:loc>
       <image:title>Modern Living Room Interior Design in Mumbai</image:title>
@@ -216,7 +234,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/wardrobe-design</loc>
+    <loc>https://styledspaces.in/services/wardrobe-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1558997519-83ea9252def8?w=1600&amp;q=80</image:loc>
       <image:title>Custom Built-In Wardrobes and Walk-in Closets Mumbai</image:title>
@@ -231,7 +249,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/false-ceiling-design</loc>
+    <loc>https://styledspaces.in/services/false-ceiling-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1600&amp;q=80</image:loc>
       <image:title>Modern False Ceiling Design and Cove Lighting Mumbai</image:title>
@@ -246,7 +264,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/tv-unit-design</loc>
+    <loc>https://styledspaces.in/services/tv-unit-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&amp;q=80</image:loc>
       <image:title>Modern TV Unit Design and Floating Media Console Mumbai</image:title>
@@ -255,7 +273,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/dining-room-design</loc>
+    <loc>https://styledspaces.in/services/dining-room-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1617806118233-18e1de247200?w=1600&amp;q=80</image:loc>
       <image:title>Luxury Dining Room Interior and Marble Table Mumbai</image:title>
@@ -264,7 +282,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/balcony-design</loc>
+    <loc>https://styledspaces.in/services/balcony-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&amp;q=80</image:loc>
       <image:title>Balcony Makeover and Weatherproof Composite Decking Mumbai</image:title>
@@ -273,7 +291,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/home-office-design</loc>
+    <loc>https://styledspaces.in/services/home-office-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=1600&amp;q=80</image:loc>
       <image:title>Ergonomic Study Table and Home Office Interior Mumbai</image:title>
@@ -282,16 +300,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/commercial-interior-design</loc>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1600&amp;q=80</image:loc>
-      <image:title>Commercial Office Interior Design and Corporate Fit-Outs Mumbai</image:title>
-      <image:caption>Modern commercial office interior in Mumbai with acoustic glass meeting pods, ergonomic workstations, and executive reception.</image:caption>
-      <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sonu-builders.in/services/staircase-design</loc>
+    <loc>https://styledspaces.in/services/staircase-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&amp;q=80</image:loc>
       <image:title>Architectural Duplex Staircase and Glass Railing Design Mumbai</image:title>
@@ -300,7 +309,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/crockery-unit-design</loc>
+    <loc>https://styledspaces.in/services/crockery-unit-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1617806118233-18e1de247200?w=1600&amp;q=80</image:loc>
       <image:title>Designer Crockery Unit with Warm Vitrine Lighting Mumbai</image:title>
@@ -309,7 +318,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/home-bar-design</loc>
+    <loc>https://styledspaces.in/services/home-bar-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&amp;q=80</image:loc>
       <image:title>Modern Home Bar Counter and Lounge Interior Mumbai</image:title>
@@ -318,7 +327,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/flooring-design</loc>
+    <loc>https://styledspaces.in/services/flooring-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&amp;q=80</image:loc>
       <image:title>Italian Marble and Wooden Flooring Installation Mumbai</image:title>
@@ -327,19 +336,19 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/services/wallpaper-design</loc>
+    <loc>https://styledspaces.in/services/wallpaper-design</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&amp;q=80</image:loc>
       <image:title>Luxury Textured Wallpapers and Fluted Panelling Mumbai</image:title>
-      <image:caption>High-end imported wall coverings, metallic foil accents, and acoustic fluted wall panelling by Sonu Enterprises.</image:caption>
+      <image:caption>High-end imported wall coverings, metallic foil accents, and acoustic fluted wall panelling by Styled Spaces.</image:caption>
       <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/locations/kalyan-dombivli</loc>
+    <loc>https://styledspaces.in/locations/kalyan-dombivli</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&amp;q=80</image:loc>
-      <image:title>Interior Designers in Kalyan &amp; Dombivli - Sonu Enterprises</image:title>
+      <image:title>Interior Designers in Kalyan &amp; Dombivli - Styled Spaces</image:title>
       <image:caption>Headquarters and turnkey interior execution across Khadakpada, Tilak Nagar, Dombivli East, Dombivli West, and Gandhinagar.</image:caption>
       <image:geo_location>Kalyan-Dombivli, Maharashtra, India</image:geo_location>
     </image:image>
@@ -363,7 +372,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/locations/palava-city</loc>
+    <loc>https://styledspaces.in/locations/palava-city</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1600&amp;q=80</image:loc>
       <image:title>Interior Designers in Palava City Dombivli - Lodha Apartments Specialist</image:title>
@@ -390,7 +399,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/locations/thane</loc>
+    <loc>https://styledspaces.in/locations/thane</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=1600&amp;q=80</image:loc>
       <image:title>Luxury Interior Designers in Thane - Hiranandani Estate &amp; Majiwada</image:title>
@@ -417,7 +426,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/locations/navi-mumbai</loc>
+    <loc>https://styledspaces.in/locations/navi-mumbai</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&amp;q=80</image:loc>
       <image:title>Turnkey Interior Designers in Navi Mumbai - Vashi, Palm Beach, Kharghar</image:title>
@@ -438,7 +447,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/locations/bandra</loc>
+    <loc>https://styledspaces.in/locations/bandra</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&amp;q=80</image:loc>
       <image:title>Luxury Interior Designers in Bandra West &amp; Pali Hill Mumbai</image:title>
@@ -453,7 +462,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/locations/andheri</loc>
+    <loc>https://styledspaces.in/locations/andheri</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&amp;q=80</image:loc>
       <image:title>Interior Designers in Andheri West &amp; Lokhandwala Complex Mumbai</image:title>
@@ -468,7 +477,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/locations/powai</loc>
+    <loc>https://styledspaces.in/locations/powai</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&amp;q=80</image:loc>
       <image:title>Interior Designers in Powai &amp; Hiranandani Gardens Mumbai</image:title>
@@ -483,7 +492,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/blog/how-to-choose-interior-designer-mumbai</loc>
+    <loc>https://styledspaces.in/blog/how-to-choose-interior-designer-mumbai</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&amp;q=80</image:loc>
       <image:title>How to Choose an Interior Designer in Mumbai Guide</image:title>
@@ -492,7 +501,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/blog/modern-flat-interior-design-ideas-mumbai</loc>
+    <loc>https://styledspaces.in/blog/modern-flat-interior-design-ideas-mumbai</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&amp;q=80</image:loc>
       <image:title>Modern Flat Interior Design Ideas Mumbai Apartments</image:title>
@@ -501,7 +510,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/blog/modular-kitchen-design-ideas-mumbai-apartments</loc>
+    <loc>https://styledspaces.in/blog/modular-kitchen-design-ideas-mumbai-apartments</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1200&amp;q=80</image:loc>
       <image:title>Modular Kitchen Design Ideas for Mumbai Apartments</image:title>
@@ -510,7 +519,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/blog/space-saving-interior-ideas-mumbai-1bhk-2bhk</loc>
+    <loc>https://styledspaces.in/blog/space-saving-interior-ideas-mumbai-1bhk-2bhk</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&amp;q=80</image:loc>
       <image:title>Space Saving Interior Ideas for Mumbai 1BHK and 2BHK Homes</image:title>
@@ -519,7 +528,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/blog/2bhk-interior-design-guide-mumbai-homeowners</loc>
+    <loc>https://styledspaces.in/blog/2bhk-interior-design-guide-mumbai-homeowners</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&amp;q=80</image:loc>
       <image:title>2BHK Interior Design Complete Cost and Timeline Guide Mumbai</image:title>
@@ -528,7 +537,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/blog/interior-design-checklist-new-mumbai-flat</loc>
+    <loc>https://styledspaces.in/blog/interior-design-checklist-new-mumbai-flat</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&amp;q=80</image:loc>
       <image:title>Interior Design Checklist for New Mumbai Flat Handover</image:title>
@@ -537,7 +546,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/gallery</loc>
+    <loc>https://styledspaces.in/gallery</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&amp;q=80</image:loc>
       <image:title>Luxury Interior Design Gallery &amp; Inspirations Mumbai</image:title>
@@ -546,16 +555,16 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/gallery/Kitchens</loc>
+    <loc>https://styledspaces.in/gallery/Kitchens</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1600&amp;q=80</image:loc>
-      <image:title>Modular Kitchen Photo Gallery Sonu Enterprises Mumbai</image:title>
+      <image:title>Modular Kitchen Photo Gallery Styled Spaces Mumbai</image:title>
       <image:caption>Inspirations for modern acrylic, PU, and quartz modular kitchens in Mumbai, Thane, and Kalyan residences.</image:caption>
       <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/gallery/Bedrooms</loc>
+    <loc>https://styledspaces.in/gallery/Bedrooms</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1600&amp;q=80</image:loc>
       <image:title>Luxury Bedroom Design Photo Gallery Mumbai</image:title>
@@ -564,7 +573,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/gallery/Living%20&amp;%20Dining</loc>
+    <loc>https://styledspaces.in/gallery/Living%20&amp;%20Dining</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&amp;q=80</image:loc>
       <image:title>Living and Dining Room Interior Design Gallery Mumbai</image:title>
@@ -573,7 +582,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/gallery/Wardrobes</loc>
+    <loc>https://styledspaces.in/gallery/Wardrobes</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1558997519-83ea9252def8?w=1600&amp;q=80</image:loc>
       <image:title>Custom Modular Wardrobes and Closets Gallery Mumbai</image:title>
@@ -582,7 +591,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://sonu-builders.in/gallery/Ceilings%20&amp;%20Bathrooms</loc>
+    <loc>https://styledspaces.in/gallery/Ceilings%20&amp;%20Bathrooms</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1600&amp;q=80</image:loc>
       <image:title>Luxury Ceilings and Bathrooms Photo Gallery Mumbai</image:title>

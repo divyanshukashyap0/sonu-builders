@@ -7,7 +7,7 @@ const NotFound: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-stone-900 flex flex-col items-center justify-center p-6 text-center">
       <SEO
-        title="Page Not Found | Sonu Enterprises"
+        title="Page Not Found | Styled Spaces"
         description="The page you are looking for does not exist. Explore our interior design services in Mumbai."
       />
       <span className="text-7xl md:text-9xl font-serif font-bold text-luxury-gold/50 mb-4">

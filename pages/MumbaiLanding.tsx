@@ -56,7 +56,7 @@ const MUMBAI_FAQS = [
     answer: 'A standard 2BHK or 3BHK turnkey interior takes between 45 to 60 working days. We utilize parallel workflows: while on-site civil and false ceiling work proceeds, modular carcasses are pre-fabricated under clean factory conditions.'
   },
   {
-    question: 'Which areas in Mumbai does Sonu Enterprises actively serve?',
+    question: 'Which areas in Mumbai does Styled Spaces actively serve?',
     answer: 'Our operational headquarters and factory are situated at Nilje, Palava City, allowing immediate coverage across Kalyan-Dombivli, Palava City, Thane, Navi Mumbai (Vashi, Kharghar, Nerul), Bandra, Andheri, and Powai.'
   }
 ];
@@ -76,9 +76,9 @@ const MumbaiLanding: React.FC = () => {
   return (
     <div className="bg-[#FAF8F5] text-stone-900 min-h-screen font-sans overflow-x-hidden selection:bg-luxury-gold selection:text-white">
       <SEO
-        title="Interior Designer in Mumbai | Turnkey Home Interiors | Sonu Enterprises"
+        title="Interior Designer in Mumbai | Turnkey Home Interiors | Styled Spaces"
         description="Premier interior designer in Mumbai. Turnkey residential & commercial interiors across Thane, Navi Mumbai, Palava City & Kalyan-Dombivli. 15+ years experience, BWP marine ply & 3D designs."
-        canonical="https://sonu-builders.in/interior-designer-mumbai"
+        canonical="https://styledspaces.in/interior-designer-mumbai"
         schema={[
           organizationSchema,
           faqSchema(MUMBAI_FAQS),
@@ -171,7 +171,7 @@ const MumbaiLanding: React.FC = () => {
         </div>
       </section>
 
-      {/* ── 2. WHY CHOOSE SONU ENTERPRISES IN MUMBAI ────────────────────────── */}
+      {/* ── 2. WHY CHOOSE STYLED SPACES IN MUMBAI ────────────────────────── */}
       <section className="py-24 relative border-t border-luxury-gold/20 bg-[#F4F0E8]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">

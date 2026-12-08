@@ -39,7 +39,7 @@ const PageHero: React.FC<PageHeroProps> = ({ title, subtitle, backgroundImage })
                     <div className="flex items-center gap-3 mb-4">
                         <span className="h-[1px] w-12 bg-luxury-gold"></span>
                         <span className="text-luxury-gold font-bold tracking-[0.3em] uppercase text-xs">
-                            Sonu Interiors
+                            Styled Spaces
                         </span>
                     </div>
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-4 drop-shadow-lg leading-tight">

@@ -48,21 +48,29 @@ const Services: React.FC = () => {
   const { headers } = usePageHeaders();
   const [activeCategory, setActiveCategory] = useState<string>('All Services');
 
-  // Combine or fallback to real admin feeded services
+  // Combine or fallback to real admin feeded services, excluding removed pages
+  const REMOVED_SLUGS = new Set(['turnkey-interior-solutions', 'commercial-interior-design']);
   const allServices = useMemo(() => {
     if (hookServices && hookServices.length > 0) {
-      return hookServices.map(hs => {
-        const fallback = REAL_ADMIN_SERVICES.find(r => r.id === hs.id || r.title?.toLowerCase() === hs.title?.toLowerCase());
-        return {
-          ...fallback,
-          ...hs,
-          categoryGroup: hs.categoryGroup || fallback?.categoryGroup || 'Room Interior',
-          image: hs.image || fallback?.image || 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80',
-          description: hs.description || fallback?.description || ''
-        };
-      });
+      const merged = hookServices
+        .filter(hs => !REMOVED_SLUGS.has((hs.slug || hs.id || '').toLowerCase()))
+        .map(hs => {
+          const fallback = REAL_ADMIN_SERVICES.find(r => r.id === hs.id || r.title?.toLowerCase() === hs.title?.toLowerCase());
+          return {
+            ...fallback,
+            ...hs,
+            categoryGroup: hs.categoryGroup || fallback?.categoryGroup || 'Room Interior',
+            image: hs.image || fallback?.image || 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80',
+            description: hs.description || fallback?.description || ''
+          };
+        });
+      const extras = SERVICES.filter(s =>
+        s.id === 'complete-home-renovation' &&
+        !merged.some(m => m.id === s.id || m.slug === s.slug)
+      );
+      return [...merged, ...extras];
     }
-    return REAL_ADMIN_SERVICES;
+    return SERVICES.filter(s => !REMOVED_SLUGS.has((s.slug || s.id || '').toLowerCase()));
   }, [hookServices]);
 
   const filteredServices = useMemo(() => {
@@ -95,8 +103,8 @@ const Services: React.FC = () => {
   return (
     <div className="text-stone-900 min-h-screen overflow-x-hidden selection:bg-luxury-gold selection:text-white" style={{ background: '#FAF8F5' }}>
       <SEO
-        title="Interior Design Services Mumbai | Turnkey, Kitchens, Wardrobes | Sonu Enterprises"
-        description="Explore 18 specialized interior design and turnkey construction services in Mumbai. Residential, commercial, modular kitchens, luxury wardrobes, false ceilings & marble flooring."
+        title="Our Services | Styled Spaces"
+        description="Explore Styled Spaces interior design services: residential interiors, modular kitchens, bedroom designs, living & dining, complete home renovation, turnkey solutions, and commercial spaces."
         canonical={`${CANONICAL_DOMAIN}/services`}
         ogImage={bgImage}
         schema={[
@@ -121,7 +129,7 @@ const Services: React.FC = () => {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
           <motion.div initial="hidden" animate="show" variants={stagger} className="max-w-3xl">
-            <motion.div variants={fadeUp}><Label>18 Specialized Disciplines</Label></motion.div>
+            <motion.div variants={fadeUp}><Label>Studio Disciplines</Label></motion.div>
             <motion.h1
               variants={fadeUp}
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight mb-4 text-[#171717]"

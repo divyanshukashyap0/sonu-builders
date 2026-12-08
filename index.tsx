@@ -8,7 +8,7 @@ import App from './App';
 const APP_VERSION = (process.env.APP_VERSION as string) || 'dev';
 
 const checkVersionAndReset = async () => {
-  const lastVersion = localStorage.getItem('sonu_app_version');
+  const lastVersion = localStorage.getItem('styled_spaces_app_version');
   
   // Only trigger reset if we have a stored version and it's different from current
   if (lastVersion && lastVersion !== APP_VERSION && APP_VERSION !== 'dev') {
@@ -32,7 +32,7 @@ const checkVersionAndReset = async () => {
       sessionStorage.clear();
       
       // 4. Set new version and force reload
-      localStorage.setItem('sonu_app_version', APP_VERSION);
+      localStorage.setItem('styled_spaces_app_version', APP_VERSION);
       window.location.replace(window.location.origin + window.location.pathname);
       return;
     } catch (error) {
@@ -41,7 +41,7 @@ const checkVersionAndReset = async () => {
   }
   
   // Store current version if none exists or it matches
-  localStorage.setItem('sonu_app_version', APP_VERSION);
+  localStorage.setItem('styled_spaces_app_version', APP_VERSION);
 };
 
 // Execute reset check immediately

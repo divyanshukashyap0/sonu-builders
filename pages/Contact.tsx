@@ -80,6 +80,8 @@ const Contact: React.FC = () => {
     searchParams.get('sent') === '1' ? 'success' : 'idle'
   );
   const [honeypot, setHoneypot] = useState('');
+  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
+  const mountTimeRef = React.useRef<number>(Date.now());
 
   React.useEffect(() => {
     if (searchParams.get('sent') === '1') {
@@ -88,7 +90,7 @@ const Contact: React.FC = () => {
     }
     const fetchGeo = async () => {
       try {
-        const cachedCity = localStorage.getItem('sonu_user_city');
+        const cachedCity = localStorage.getItem('styled_spaces_user_city');
         if (cachedCity) {
           setFormData(prev => ({ ...prev, city: cachedCity }));
           return;
@@ -98,7 +100,7 @@ const Contact: React.FC = () => {
           const d = await r.json();
           if (d.city) {
             setFormData(prev => ({ ...prev, city: d.city }));
-            localStorage.setItem('sonu_user_city', d.city);
+            localStorage.setItem('styled_spaces_user_city', d.city);
           }
         }
       } catch {}
@@ -106,17 +108,32 @@ const Contact: React.FC = () => {
     fetchGeo();
   }, []);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    if (formErrors[e.target.name]) setFormErrors(prev => ({ ...prev, [e.target.name]: '' }));
+  };
+
+  const validateForm = () => {
+    const errs: Record<string, string> = {};
+    if (!formData.name.trim() || formData.name.trim().length < 2) errs.name = 'Please enter your name.';
+    if (formData.phone.replace(/\D/g, '').length < 10) errs.phone = 'Please enter a valid 10-digit phone number.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) errs.email = 'Please enter a valid email address.';
+    if (!formData.city.trim()) errs.city = 'Please enter your city.';
+    if (!formData.projectType) errs.projectType = 'Please select a project type.';
+    if (!formData.notes.trim() || formData.notes.trim().length < 5) errs.notes = 'Please share a few details about your project.';
+    setFormErrors(errs);
+    return Object.keys(errs).length === 0;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (honeypot) {
+    if (honeypot || Date.now() - mountTimeRef.current < 1500) {
       console.warn('Spam submission filtered via honeypot.');
       setStatus('success');
       setFormData({ name: '', email: '', phone: '', city: '', projectType: '', budget: '', notes: '' });
       return;
     }
+    if (!validateForm()) return;
     setStatus('submitting');
     try {
       const subject = searchParams.get('subject');
@@ -132,7 +149,7 @@ const Contact: React.FC = () => {
         referredDesign: projectContext?.title || subject || 'None',
         referredDesignId: projectContext?.id || designId || null,
         source: projectContext ? `Project Showcase: ${projectContext.title}` : 'Direct Contact Form',
-        _subject: projectContext ? `Booking: ${projectContext.title}` : (subject ? `Inquiry for ${subject}` : 'Inquiry from Sonu Enterprises'),
+        _subject: projectContext ? `Booking: ${projectContext.title}` : (subject ? `Inquiry for ${subject}` : 'Inquiry from Styled Spaces'),
         _captcha: 'false'
       };
 
@@ -178,9 +195,9 @@ const Contact: React.FC = () => {
   return (
     <div className="text-stone-900 min-h-screen overflow-x-hidden" style={{ background: '#FAF8F5' }}>
       <SEO
-        title="Contact Us | Sonu Enterprises"
-        description="Get in touch for a free consultation. Luxury interior design services in Kalyan, Maharashtra."
-        canonical="https://sonu-builders.in/contact"
+        title="Contact Us | Styled Spaces"
+        description="Get in touch with Styled Spaces for a design consultation, home renovation, or turnkey interior project."
+        canonical="https://styledspaces.in/contact"
       />
 
       {/* ── CINEMATIC HERO ─────────────────────────────────────────────────────── */}
@@ -237,7 +254,7 @@ const Contact: React.FC = () => {
                 {[
                   { icon: Phone, label: 'Phone', value: contactInfo.phone, sub: 'Mon–Sat · 9am–6pm', href: `tel:${contactInfo.phone?.replace(/\s/g, '')}` },
                   { icon: Mail, label: 'Email', value: contactInfo.email, href: `mailto:${contactInfo.email}` },
-                  { icon: MapPin, label: 'Office', value: contactInfo.address, sub: null, href: 'https://www.google.com/maps/dir//Sonu+Enterprises+and+building+developers' },
+                  { icon: MapPin, label: 'Office', value: contactInfo.address, sub: null, href: 'https://maps.google.com/?q=Shop+no.+22+Chandresh+Godavari+Kalyan+Shilphata+Rd+Nilje+station+Dombivli+East+Palava+City' },
                 ].map((info, i) => (
                   <motion.a
                     key={i} href={info.href} target={i > 0 ? '_blank' : undefined} rel="noopener noreferrer"
@@ -260,7 +277,7 @@ const Contact: React.FC = () => {
                 className="relative overflow-hidden rounded-lg shadow-sm"
                 style={{ height: '280px', border: '1px solid rgba(197,160,89,0.3)' }}>
                 <iframe
-                  title="Sonu Enterprises Map"
+                  title="Styled Spaces Studio Location Map"
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120605.25598410501!2d72.93404914335936!3d19.1552305!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7bfb4b94582cd%3A0xc0e9efc260246a09!2sSonu%20Enterprises%20and%20building%20developers!5e0!3m2!1sen!2sus!4v1776269945283!5m2!1sen!2sus"
                   width="100%" height="100%"
                   style={{ border: 0 }}
@@ -323,10 +340,20 @@ const Contact: React.FC = () => {
                             autoComplete="off"
                           />
                         </div>
+                        {Object.values(formErrors).some(Boolean) && (
+                          <div className="p-3 rounded-xs bg-red-50 border border-red-200 text-xs text-red-700">
+                            {Object.values(formErrors).find(Boolean)}
+                          </div>
+                        )}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                           <LuxInput label="Full Name" id="name" name="name" value={formData.name} onChange={handleChange} placeholder="John Doe" required />
                           <LuxInput label="Phone Number" id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="+91 ..." required />
                         </div>
+                        {Object.values(formErrors).some(Boolean) && (
+                          <div className="p-3 rounded-xs bg-red-50 border border-red-200 text-xs text-red-700">
+                            {Object.values(formErrors).find(Boolean)}
+                          </div>
+                        )}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                           <LuxInput label="Email Address" id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="john@example.com" required />
                           <div>
@@ -342,6 +369,11 @@ const Contact: React.FC = () => {
                             </datalist>
                           </div>
                         </div>
+                        {Object.values(formErrors).some(Boolean) && (
+                          <div className="p-3 rounded-xs bg-red-50 border border-red-200 text-xs text-red-700">
+                            {Object.values(formErrors).find(Boolean)}
+                          </div>
+                        )}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                           <LuxSelect label="Project Type" id="projectType" name="projectType" value={formData.projectType} onChange={handleChange} required>
                             <option value="">Select an option...</option>

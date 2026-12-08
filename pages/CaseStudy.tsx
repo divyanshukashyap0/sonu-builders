@@ -53,7 +53,7 @@ const CaseStudy: React.FC = () => {
             <SEO
                 title={data.title}
                 description={data.challenge}
-                canonical={`https://sonu-builders.in/case-study/${data.id}`}
+                canonical={`https://styledspaces.in/case-study/${data.id}`}
                 ogImage={data.heroImage}
                 ogType="article"
             />

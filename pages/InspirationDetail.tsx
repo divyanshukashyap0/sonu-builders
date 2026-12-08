@@ -76,7 +76,7 @@ const InspirationDetail: React.FC = () => {
     return (
         <div className="bg-[#0a0a0a] min-h-screen text-stone-100 flex flex-col justify-between">
             <SEO
-                title={`${inspiration.title} - Full Screen Showcase | Sonu Enterprises`}
+                title={`${inspiration.title} - Full Screen Showcase | Styled Spaces`}
                 description={inspiration.description}
                 canonical={window.location.href}
                 ogImage={inspiration.image}

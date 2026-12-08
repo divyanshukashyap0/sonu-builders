@@ -101,7 +101,7 @@ export const generateEstimatePDF = async (data: EstimateData) => {
         doc.setFont('times', 'bold');
         doc.setFontSize(10);
         doc.setTextColor(charcoal[0], charcoal[1], charcoal[2]);
-        doc.text('SONU ENTERPRISES & BUILDING DEVELOPERS', 40, 12);
+        doc.text('STYLED SPACES', 40, 12);
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(7);
         doc.setTextColor(copper[0], copper[1], copper[2]);
@@ -135,11 +135,11 @@ export const generateEstimatePDF = async (data: EstimateData) => {
     doc.setTextColor(charcoal[0], charcoal[1], charcoal[2]);
     doc.setFont('times', 'bold');
     doc.setFontSize(24);
-    doc.text('SONU ENTERPRISES', 60, 35);
+    doc.text('STYLED SPACES', 60, 35);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     doc.setTextColor(copper[0], copper[1], copper[2]);
-    doc.text('& BUILDING DEVELOPERS', 60, 41);
+    doc.text('INTERIOR ARCHITECTURE & TURNKEY', 60, 41);
 
     doc.setTextColor(charcoal[0], charcoal[1], charcoal[2]);
     doc.setFont('times', 'bold');
@@ -196,7 +196,7 @@ export const generateEstimatePDF = async (data: EstimateData) => {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10.5);
     doc.setTextColor(80, 80, 80);
-    const overviewText = `Thank you for choosing Sonu Enterprises & Building Developers. We are committed to transforming your vision into a living masterpiece. This proposal outlines the comprehensive cost architecture for your property, utilizing premium grade materials and expert craftsmanship. Every selection has been curated to reflect the highest standards of modern luxury and functional elegance.`;
+    const overviewText = `Thank you for choosing Styled Spaces. We are committed to transforming your vision into a living masterpiece. This proposal outlines the comprehensive cost architecture for your property, utilizing premium grade materials and expert craftsmanship. Every selection has been curated to reflect the highest standards of modern luxury and functional elegance.`;
     doc.text(overviewText, 20, 65, { maxWidth: 170, lineHeightFactor: 1.6 });
 
     autoTable(doc, {
@@ -377,7 +377,7 @@ export const generateEstimatePDF = async (data: EstimateData) => {
     doc.setFontSize(14);
     doc.setTextColor(gold[0], gold[1], gold[2]);
     doc.text('+91 9967044479', 105, infoY + 35, { align: 'center' });
-    doc.text('sonu-builders.in', 105, infoY + 45, { align: 'center' });
+    doc.text('styledspaces.in', 105, infoY + 45, { align: 'center' });
 
     doc.save(`${data.clientDetails.name.replace(/\s/g, '_')}_Interior_Quotation.pdf`);
 };

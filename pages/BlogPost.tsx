@@ -200,7 +200,7 @@ const BlogPost: React.FC = () => {
                 Planning an Interior Project in Mumbai?
               </h3>
               <p className="text-stone-600 text-sm leading-relaxed">
-                Sonu Enterprises delivers turnkey design and build solutions across Thane, Navi Mumbai, and Kalyan-Dombivli. Explore our specialized services or request a complimentary on-site measurement.
+                Styled Spaces delivers turnkey design and build solutions across Thane, Navi Mumbai, and Kalyan-Dombivli. Explore our specialized services or request a complimentary on-site measurement.
               </p>
               <div className="flex flex-wrap gap-4 pt-2">
                 <Link
@@ -332,7 +332,7 @@ const BlogPost: React.FC = () => {
         <LeadCaptureForm 
           title="Schedule Your Free Consultation"
           subtitle="Start Your Project"
-          description="Discuss your architectural and interior design aspirations with Sonu Enterprises. Transparent estimates, bespoke concepts, and flawless execution."
+          description="Discuss your architectural and interior design aspirations with Styled Spaces. Transparent estimates, bespoke concepts, and flawless execution."
         />
       </div>
     </div>

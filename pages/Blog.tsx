@@ -34,7 +34,7 @@ const Blog: React.FC = () => {
   return (
     <div className="bg-[#FAF8F5] text-stone-900 min-h-screen font-sans selection:bg-luxury-gold selection:text-white">
       <SEO
-        title="Mumbai Interior Design Blog & Expert Guides | Sonu Enterprises"
+        title="Mumbai Interior Design Blog & Expert Guides | Styled Spaces"
         description="Comprehensive guides for Mumbai homeowners: choosing an interior designer, modular kitchen planning, 2BHK flat design costs, timelines & space-saving checklists."
         canonical={`${CANONICAL_DOMAIN}/blog`}
         schema={[organizationSchema, breadcrumbSchema(breadcrumbs)]}
@@ -70,7 +70,7 @@ const Blog: React.FC = () => {
           </h1>
 
           <p className="text-stone-600 text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-10 font-normal">
-            Real-world guides, cost breakdowns, society guideline checklists, and architectural tips from Sonu Enterprises' 15+ years of Mumbai contracting.
+            Real-world guides, cost breakdowns, society guideline checklists, and architectural tips from Styled Spaces' 15+ years of Mumbai contracting.
           </p>
 
           {/* Search bar */}

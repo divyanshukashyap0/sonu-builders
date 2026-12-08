@@ -98,13 +98,13 @@ export default function Salary() {
         doc.setTextColor(212, 175, 55); // Gold Accent
         doc.setFont('times', 'bold');
         doc.setFontSize(22);
-        doc.text("SONU ENTERPRISES", 45, 20);
+        doc.text("STYLED SPACES", 45, 20);
 
         doc.setFontSize(8);
         doc.setTextColor(150, 150, 150);
         doc.setFont('helvetica', 'normal');
         doc.text("LUXURY INTERIOR DESIGN & CONSTRUCTION", 45, 26);
-        doc.text("Email: sonu15enterprises@gmail.com | Tel: +91 9967044479", 45, 31);
+        doc.text("Email: teamstyled.spaces@gmail.com | Tel: +91 9967044479", 45, 31);
 
         doc.setTextColor(212, 175, 55);
         doc.setFontSize(14);
@@ -183,7 +183,7 @@ export default function Salary() {
 
         doc.setFontSize(7);
         doc.setTextColor(150, 150, 150);
-        doc.text("This is an electronically generated slip for Sonu Enterprises. No signature required.", 14, 280);
+        doc.text("This is an electronically generated slip for Styled Spaces. No signature required.", 14, 280);
 
         doc.save(`Payslip_${record.fullName.replace(/\s+/g, '_')}_${monthId}.pdf`);
     };
@@ -207,7 +207,7 @@ export default function Salary() {
         const ws = XLSX.utils.json_to_sheet(data);
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, "Payroll Ledger");
-        XLSX.writeFile(wb, `Sonu_Builders_Payroll_${monthId}.xlsx`);
+        XLSX.writeFile(wb, `Styled_Spaces_Payroll_${monthId}.xlsx`);
     };
 
     return (

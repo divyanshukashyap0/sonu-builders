@@ -7,7 +7,7 @@ const DesignInspirationsPage: React.FC = () => {
         <div className="page-transition">
             <SEO 
                 title="Interior Design Inspirations"
-                description="Explore ultra-premium interior design concepts by Sonu Enterprises. World-class modular kitchens, master bedrooms, and luxury living spaces."
+                description="Explore ultra-premium interior design concepts by Styled Spaces. World-class modular kitchens, master bedrooms, and luxury living spaces."
             />
             <DesignInspirations />
         </div>

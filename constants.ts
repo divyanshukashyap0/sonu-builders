@@ -21,21 +21,20 @@ import {
 } from 'lucide-react';
 import { Project, ProjectCategory, Service, Testimonial, NavLink, MumbaiLocation, BlogPost } from './types';
 
-export const COMPANY_NAME = "Sonu Enterprises – Interior Construction & Design";
-export const COMPANY_SHORT_NAME = "Sonu Enterprises";
+export const COMPANY_NAME = "Styled Spaces";
+export const COMPANY_SHORT_NAME = "Styled Spaces";
 export const COMPANY_PHONE = "+91 9967044479";
-export const COMPANY_EMAIL = "sonu15enterprises@gmail.com";
+export const COMPANY_EMAIL = "teamstyled.spaces@gmail.com";
 export const COMPANY_ADDRESS = "Shop no. 22, Chandresh Godavari, Kalyan - Shilphata Rd, near nilje station, Dombivali East, Palava City, Kalyan, Maharashtra 421204";
 export const COMPANY_FOUNDING_YEAR = 2009;
 export const COMPANY_EXPERIENCE_YEARS = 15;
-export const CANONICAL_DOMAIN = "https://sonu-builders.in";
+export const CANONICAL_DOMAIN = "https://styledspaces.in";
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'Home', path: '/' },
-  { label: 'Mumbai Interior', path: '/interior-designer-mumbai' },
-  { label: 'Services', path: '/services' },
-  { label: 'Blog', path: '/blog' },
   { label: 'About', path: '/about' },
+  { label: 'Services', path: '/services' },
+  { label: 'Projects', path: '/projects' },
   { label: 'Contact', path: '/contact' },
 ];
 
@@ -48,7 +47,7 @@ export const REAL_ADMIN_SERVICES: Service[] = [
     slug: 'nkA8BfdEByG4cMtEEmjd',
     title: 'Full Home Interiors',
     h1: 'Full Home Interiors & Turnkey Fit-Outs in Mumbai',
-    seoTitle: 'Full Home Interior Designers in Mumbai | Turnkey Flats & Villas | Sonu Enterprises',
+    seoTitle: 'Full Home Interior Designers in Mumbai | Turnkey Flats & Villas | Styled Spaces',
     metaDescription: 'Complete turnkey interior solutions for your luxury home. Bespoke 1BHK, 2BHK, 3BHK flats and penthouses across Mumbai MMR with 10-year warranty.',
     categoryGroup: 'Primary',
     description: 'Complete turnkey interior solutions for your luxury home.',
@@ -68,7 +67,7 @@ export const REAL_ADMIN_SERVICES: Service[] = [
     slug: 'xeaiaNnqaTi5VubgdH6p',
     title: 'Living Room',
     h1: 'Modern Luxury Living Room Interior Design in Mumbai',
-    seoTitle: 'Living Room Interior Designers Mumbai | Modern Lounges & TV Units | Sonu Enterprises',
+    seoTitle: 'Living Room Interior Designers Mumbai | Modern Lounges & TV Units | Styled Spaces',
     metaDescription: 'Modern, elegant, and functional living room solutions designed with premium materials, smart layouts, and timeless aesthetics for comfortable everyday living.',
     categoryGroup: 'Room Interior',
     description: 'Modern, elegant, and functional living room solutions designed with premium materials, smart layouts, and timeless aesthetics for comfortable everyday living.',
@@ -88,7 +87,7 @@ export const REAL_ADMIN_SERVICES: Service[] = [
     slug: 'Ac8MqotINXRfHOswA5Fi',
     title: 'Modular Kitchens',
     h1: 'Luxury Modular Kitchen Design & Manufacturing in Mumbai',
-    seoTitle: 'Modular Kitchen Manufacturers Mumbai | German Hardware & BWP Ply | Sonu Enterprises',
+    seoTitle: 'Modular Kitchen Manufacturers Mumbai | German Hardware & BWP Ply | Styled Spaces',
     metaDescription: 'Ergonomic and stylish modular kitchen designs. Precision factory joinery with 100% BWP Marine Ply, Blum & Hettich fittings, and seamless quartz countertops.',
     categoryGroup: 'Primary',
     description: 'Ergonomic and stylish modular kitchen designs.',
@@ -108,7 +107,7 @@ export const REAL_ADMIN_SERVICES: Service[] = [
     slug: '4kPKePlWMuK7ldC6FRvg',
     title: 'Bedroom',
     h1: 'Master & Guest Bedroom Interior Design in Mumbai',
-    seoTitle: 'Bedroom Interior Designers Mumbai | Luxury Master Suites | Sonu Enterprises',
+    seoTitle: 'Bedroom Interior Designers Mumbai | Luxury Master Suites | Styled Spaces',
     metaDescription: 'Comfortable and stylish bedroom design for relaxation and privacy. Custom upholstered headboards, acoustic walls, and warm ambient lighting.',
     categoryGroup: 'Room Interior',
     description: 'Comfortable and stylish bedroom design for relaxation and privacy.',
@@ -128,7 +127,7 @@ export const REAL_ADMIN_SERVICES: Service[] = [
     slug: 'C1hqFPJvYJErbRrCWSP2',
     title: 'Wardrobe & Storage',
     h1: 'Custom Wardrobes & Walk-In Closets in Mumbai',
-    seoTitle: 'Custom Wardrobes & Walk-in Closets Mumbai | Modular Storage | Sonu Enterprises',
+    seoTitle: 'Custom Wardrobes & Walk-in Closets Mumbai | Modular Storage | Styled Spaces',
     metaDescription: 'Custom storage solutions and walk-in closets. Floor-to-ceiling wardrobes, sliding mirror doors, and modular organizers designed for Mumbai homes.',
     categoryGroup: 'Joinery & Architectural',
     description: 'Custom storage solutions and walk-in closets.',
@@ -147,7 +146,7 @@ export const REAL_ADMIN_SERVICES: Service[] = [
     slug: '7A1pI6VlZnFXcUjepOQh',
     title: 'TV Unit',
     h1: 'Designer TV Units & Entertainment Consoles in Mumbai',
-    seoTitle: 'Modern TV Unit Designers Mumbai | Floating Wall Consoles | Sonu Enterprises',
+    seoTitle: 'Modern TV Unit Designers Mumbai | Floating Wall Consoles | Styled Spaces',
     metaDescription: 'Stylish and functional TV unit design with smart storage. Fluted wooden louvers, backlit marble slabs, and concealed wire raceways.',
     categoryGroup: 'Joinery & Architectural',
     description: 'Stylish and functional TV unit design with smart storage.',
@@ -166,7 +165,7 @@ export const REAL_ADMIN_SERVICES: Service[] = [
     slug: 'MtDfVzfvhKaW6LKt6hRO',
     title: 'Dining Area',
     h1: 'Luxury Dining Room Interior Design in Mumbai',
-    seoTitle: 'Dining Area Interior Designers Mumbai | Marble Dining Tables & Bars | Sonu Enterprises',
+    seoTitle: 'Dining Area Interior Designers Mumbai | Marble Dining Tables & Bars | Styled Spaces',
     metaDescription: 'Well-planned dining area for comfortable family meals. Custom marble tables, designer crockery cabinets, and ambient statement lighting.',
     categoryGroup: 'Room Interior',
     description: 'Well-planned dining area for comfortable family meals.',
@@ -185,7 +184,7 @@ export const REAL_ADMIN_SERVICES: Service[] = [
     slug: 'RN0yIGxqConWtyN0b4ub',
     title: 'False Ceiling',
     h1: 'False Ceiling & Architectural Lighting in Mumbai',
-    seoTitle: 'False Ceiling Contractors Mumbai | Gyproc Cove Lighting | Sonu Enterprises',
+    seoTitle: 'False Ceiling Contractors Mumbai | Gyproc Cove Lighting | Styled Spaces',
     metaDescription: 'Premium false ceiling and specialized lighting. Gyproc Saint-Gobain certified cove perimeter lighting and magnetic track lights.',
     categoryGroup: 'Joinery & Architectural',
     description: 'Premium false ceiling and specialized lighting.',
@@ -204,7 +203,7 @@ export const REAL_ADMIN_SERVICES: Service[] = [
     slug: 'gTWiloDHy4uWBTYOfkIZ',
     title: 'Bathroom Interiors',
     h1: 'Luxury Bathroom Renovation & Interiors in Mumbai',
-    seoTitle: 'Bathroom Interior Designers Mumbai | Modern Renovation & Vanities | Sonu Enterprises',
+    seoTitle: 'Bathroom Interior Designers Mumbai | Modern Renovation & Vanities | Styled Spaces',
     metaDescription: 'Modern and functional bathroom renovations. Large format anti-skid porcelain tiles, glass shower enclosures, and Grohe/Kohler fixtures.',
     categoryGroup: 'Room Interior',
     description: 'Modern and functional bathroom renovations.',
@@ -223,7 +222,7 @@ export const REAL_ADMIN_SERVICES: Service[] = [
     slug: 'OHpbY2sSrenghqq6noCl',
     title: 'Study Table',
     h1: 'Ergonomic Study Tables & Home Office Design in Mumbai',
-    seoTitle: 'Study Table & Home Office Designers Mumbai | Work from Home | Sonu Enterprises',
+    seoTitle: 'Study Table & Home Office Designers Mumbai | Work from Home | Styled Spaces',
     metaDescription: 'Smart study table design for productivity and organization. Ergonomic desks, floating bookshelves, and integrated cable raceways.',
     categoryGroup: 'Joinery & Architectural',
     description: 'Smart study table design for productivity and organization.',
@@ -242,7 +241,7 @@ export const REAL_ADMIN_SERVICES: Service[] = [
     slug: 'YeBmKWsqzqlZaldUzSCN',
     title: 'Balcony',
     h1: 'Balcony Makeovers & Outdoor Lounge Design in Mumbai',
-    seoTitle: 'Balcony Interior Designers Mumbai | Composite Decking & Green Walls | Sonu Enterprises',
+    seoTitle: 'Balcony Interior Designers Mumbai | Composite Decking & Green Walls | Styled Spaces',
     metaDescription: 'Relaxing balcony setup for comfort and fresh ambiance. Weatherproof composite decking, vertical garden walls, and outdoor ambient lighting.',
     categoryGroup: 'Room Interior',
     description: 'Relaxing balcony setup for comfort and fresh ambiance.',
@@ -261,7 +260,7 @@ export const REAL_ADMIN_SERVICES: Service[] = [
     slug: 'mx4QtVSG09wOe79cxT4s',
     title: 'Temple',
     h1: 'Sacred Home Mandir & Pooja Room Design in Mumbai',
-    seoTitle: 'Home Temple & Mandir Designers Mumbai | CNC Jali & Brass Details | Sonu Enterprises',
+    seoTitle: 'Home Temple & Mandir Designers Mumbai | CNC Jali & Brass Details | Styled Spaces',
     metaDescription: 'Peaceful and beautifully designed home temple area. CNC lattice work, brass accents, backlit Corian, and Vastu-compliant layouts.',
     categoryGroup: 'Joinery & Architectural',
     description: 'Peaceful and beautifully designed home temple area.',
@@ -284,7 +283,7 @@ export const SERVICES: Service[] = [
     slug: 'residential-interior-design',
     title: 'Residential Interior Design',
     h1: 'Turnkey Residential Interior Design in Mumbai',
-    seoTitle: 'Residential Interior Designer in Mumbai | Turnkey Flats & Villas | Sonu Enterprises',
+    seoTitle: 'Residential Interior Designer in Mumbai | Turnkey Flats & Villas | Styled Spaces',
     metaDescription: 'Complete residential interior design for 1BHK, 2BHK, 3BHK flats and penthouses across Mumbai, Thane, and Kalyan-Dombivli. 3D visuals, guaranteed timelines & premium finishes.',
     categoryGroup: 'Primary',
     description: 'Turnkey residential interiors tailored for modern Mumbai high-rises, boutique apartments, and sprawling villas.',
@@ -330,63 +329,13 @@ export const SERVICES: Service[] = [
     ]
   },
 
-  // 2. Commercial Interior Design
-  {
-    id: 'commercial-interior-design',
-    slug: 'commercial-interior-design',
-    title: 'Commercial Interior Design',
-    h1: 'Commercial & Office Interior Design in Mumbai',
-    seoTitle: 'Commercial Interior Designers Mumbai | Corporate Offices & Retail | Sonu Enterprises',
-    metaDescription: 'High-performance commercial interior design in Mumbai & Navi Mumbai. Modern corporate offices, executive suites, retail showrooms & boutique clinics designed for productivity.',
-    categoryGroup: 'Primary',
-    description: 'Strategic commercial interiors designed for employee productivity, brand authority, and optimal footfall.',
-    longDescription: 'In Mumbai commercial hubs like BKC, Lower Parel, Andheri East, and Navi Mumbai, corporate spaces must balance brand prestige with stringent functional ergonomics. Sonu Enterprises delivers end-to-end commercial fit-outs, including acoustic glass partitioning, HVAC zoning, fire-compliant materials, structured network cabling, and biophilic executive boardrooms. We adhere strictly to commercial lease guidelines and fast-track delivery milestones to minimize business downtime.',
-    icon: Building2,
-    image: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&q=80',
-    features: [
-      'Fire-rated drywall partitions & acoustic glass meeting pods',
-      'HVAC distribution & commercial electrical load balancing',
-      'Custom reception counters & brand signature feature walls',
-      'Ergonomic workstation setups with concealed cable raceways',
-      'Adherence to National Building Code (NBC) safety guidelines'
-    ],
-    suggestions: [
-      'Adopt flexible modular desking to facilitate future organizational expansion without civil re-work.',
-      'Deploy double-glazed acoustic partitions around conference rooms to preserve privacy.',
-      'Use 4000K neutral white lighting in working zones to minimize eye strain and boost alertness.'
-    ],
-    gallery: [
-      'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&q=80',
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80',
-      'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1200&q=80'
-    ],
-    layouts: [
-      { name: 'Agile Open Plan', description: 'Hot-desking zones paired with focus booths and breakout collaboration lounges.' },
-      { name: 'Executive Suite & Boardroom', description: 'Sound-insulated cabins with leatherette wall panels and integrated video-conferencing joinery.' },
-      { name: 'Retail & Experience Center', description: 'Customer flow-optimized merchandise displays with directional spotlighting and billing pods.' }
-    ],
-    materials: ['Saint-Gobain Acoustic Glass', 'Armstrong Mineral Fiber Ceiling Tiles', 'Commercial Grade Carpet Tiles', 'Fire-Retardant MDF / Plywood'],
-    finishes: ['Powder-coated aluminum profiles', 'Textured acoustic felt', 'Industrial concrete laminate', 'Brushed steel'],
-    hardwareAndLighting: ['Dorma glass door patch fittings', 'DALI dimmable LED commercial troffers', 'Linear architectural pendant extrusions'],
-    processSteps: [
-      { step: '01', title: 'Workplace Density Analysis', desc: 'Analyzing headcount, departmental workflow, server room requirements, and fire exit paths.' },
-      { step: '02', title: 'MEP & Structural Engineering', desc: 'Coordinated drawings for HVAC ducts, sprinkler lines, electrical conduits, and server racks.' },
-      { step: '03', title: 'Fast-Track Fit-Out Execution', desc: 'Parallel execution of glass partitions, ceiling grid, flooring, and joinery under strict safety protocols.' },
-      { step: '04', title: 'Testing, Commissioning & Handover', desc: 'Network continuity testing, lux level verification, fire safety sign-off, and facility handover.' }
-    ],
-    faqs: [
-      { question: 'Do you execute commercial projects during nights or weekends to avoid business disruption?', answer: 'Yes. In commercial office complexes and malls across Mumbai, our crews are deployed for overnight shifts and weekend installations to comply with building management policies.' },
-      { question: 'Are materials used in commercial interiors certified for fire safety?', answer: 'We use fire-rated glass partitions, Class-1 fire retardant ceiling panels, and low-smoke zero-halogen (FRLS) wiring as required by Mumbai fire safety norms.' }
-    ]
-  },
-
-  // 3. Modular Kitchen Design
+  // 2. Modular Kitchen Design
   {
     id: 'modular-kitchen-design',
     slug: 'modular-kitchen-design',
     title: 'Modular Kitchen Design',
     h1: 'Bespoke Modular Kitchens in Mumbai & Kalyan-Dombivli',
-    seoTitle: 'Modular Kitchen Design Mumbai | Waterproof BWP Cabinets & Quartz Tops | Sonu Enterprises',
+    seoTitle: 'Modular Kitchen Design Mumbai | Waterproof BWP Cabinets & Quartz Tops | Styled Spaces',
     metaDescription: 'Custom modular kitchens engineered for Indian cooking in Mumbai apartments. BWP marine ply, quartz countertops, Blum soft-close fittings & anti-pest sealing. Book a consultation.',
     categoryGroup: 'Primary',
     description: 'Ergonomic, moisture-proof modular kitchens engineered for intense Indian cooking and compact Mumbai spaces.',
@@ -438,7 +387,7 @@ export const SERVICES: Service[] = [
     slug: 'living-room-interior-design',
     title: 'Living Room Interior Design',
     h1: 'Luxury Living Room Interior Design in Mumbai',
-    seoTitle: 'Living Room Interior Designers Mumbai | Modern Lounges & TV Units | Sonu Enterprises',
+    seoTitle: 'Living Room Interior Designers Mumbai | Modern Lounges & TV Units | Styled Spaces',
     metaDescription: 'Transform your living room into an opulent retreat. Bespoke TV units, Italian marble accents, architectural lighting & custom seating for Mumbai homes. Explore our portfolio.',
     categoryGroup: 'Room Interior',
     description: 'Statement living rooms featuring bespoke TV consoles, acoustic panelling, and luxurious layered lighting.',
@@ -489,11 +438,11 @@ export const SERVICES: Service[] = [
     slug: 'bedroom-interior-design',
     title: 'Bedroom Interior Design',
     h1: 'Master & Guest Bedroom Interior Design in Mumbai',
-    seoTitle: 'Bedroom Interior Designers Mumbai | Master Suites & Smart Storage | Sonu Enterprises',
+    seoTitle: 'Bedroom Interior Designers Mumbai | Master Suites & Smart Storage | Styled Spaces',
     metaDescription: 'Custom bedroom interiors in Mumbai. Floor-to-ceiling wardrobes, upholstered headboard walls, ambient night lighting & space-saving hydraulic beds. Get a quote.',
     categoryGroup: 'Room Interior',
     description: 'Serene, hotel-grade bedroom suites designed for rest, featuring customized wardrobes and acoustic headboards.',
-    longDescription: 'In high-density Mumbai living, the bedroom is your private sanctuary away from urban noise. Sonu Enterprises designs bedroom retreats with an emphasis on restorative acoustics, ergonomic mattresses, floor-to-ceiling storage, and warm lighting. From grand master suites with walk-in closets and dressing tables to space-optimized guest rooms and vibrant kids study bedrooms, our designs maximize every cubic foot.',
+    longDescription: 'In high-density Mumbai living, the bedroom is your private sanctuary away from urban noise. Styled Spaces designs bedroom retreats with an emphasis on restorative acoustics, ergonomic mattresses, floor-to-ceiling storage, and warm lighting. From grand master suites with walk-in closets and dressing tables to space-optimized guest rooms and vibrant kids study bedrooms, our designs maximize every cubic foot.',
     icon: Bed,
     image: 'https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?w=1200&q=80',
     features: [
@@ -539,11 +488,11 @@ export const SERVICES: Service[] = [
     slug: 'wardrobe-design',
     title: 'Wardrobe & Storage Design',
     h1: 'Custom Wardrobes & Walk-in Closets in Mumbai',
-    seoTitle: 'Custom Wardrobe Designers Mumbai | Sliding & Walk-in Closets | Sonu Enterprises',
+    seoTitle: 'Custom Wardrobe Designers Mumbai | Sliding & Walk-in Closets | Styled Spaces',
     metaDescription: 'Bespoke wardrobes in Mumbai: floor-to-ceiling sliding closets, walk-in wardrobes, lacquered glass doors & German soft-close fittings. Custom internal storage planning.',
     categoryGroup: 'Room Interior',
     description: 'Precision-engineered sliding, hinged, and walk-in wardrobe solutions built to maximize vertical volume.',
-    longDescription: 'Wardrobes are the ultimate storage backbone of urban homes. Sonu Enterprises designs customized wardrobe systems engineered around your exact lifestyle—incorporating designated sections for Indian ethnic wear, western formals, accessories, watches, handbags, and travel luggage. We build floor-to-ceiling installations with zero wasted space, utilizing German sliding mechanisms, sensor-activated interior illumination, and moisture-resistant marine ply carcasses.',
+    longDescription: 'Wardrobes are the ultimate storage backbone of urban homes. Styled Spaces designs customized wardrobe systems engineered around your exact lifestyle—incorporating designated sections for Indian ethnic wear, western formals, accessories, watches, handbags, and travel luggage. We build floor-to-ceiling installations with zero wasted space, utilizing German sliding mechanisms, sensor-activated interior illumination, and moisture-resistant marine ply carcasses.',
     icon: Ruler,
     image: 'https://images.unsplash.com/photo-1558882224-cca162730191?w=1200&q=80',
     features: [
@@ -589,11 +538,11 @@ export const SERVICES: Service[] = [
     slug: 'bathroom-interior-design',
     title: 'Bathroom Interior & Renovation',
     h1: 'Luxury Bathroom Interior Design & Renovation in Mumbai',
-    seoTitle: 'Luxury Bathroom Renovation Mumbai | Wet/Dry Zoning & Waterproofing | Sonu Enterprises',
+    seoTitle: 'Luxury Bathroom Renovation Mumbai | Wet/Dry Zoning & Waterproofing | Styled Spaces',
     metaDescription: 'Turnkey luxury bathroom renovations in Mumbai. Comprehensive waterproofing, wet/dry zoning, wall-hung vanities, premium sanitary fittings & rain showers. Request a quote.',
     categoryGroup: 'Room Interior',
     description: 'Spa-inspired bathroom makeovers with multi-layer waterproofing, wet/dry zoning, and designer vanities.',
-    longDescription: 'A luxury bathroom must combine sensory indulgence with uncompromising structural waterproofing. In high-rise Mumbai buildings where bathroom leaks cause severe disputes with lower-floor neighbors, Sonu Enterprises implements a foolproof 4-stage elastomeric waterproofing process before laying a single tile. We install wet and dry zone glass partitions, concealed diverters, floating storage vanities, backlit mirrors, and large-format porcelain slabs for grout-free hygiene.',
+    longDescription: 'A luxury bathroom must combine sensory indulgence with uncompromising structural waterproofing. In high-rise Mumbai buildings where bathroom leaks cause severe disputes with lower-floor neighbors, Styled Spaces implements a foolproof 4-stage elastomeric waterproofing process before laying a single tile. We install wet and dry zone glass partitions, concealed diverters, floating storage vanities, backlit mirrors, and large-format porcelain slabs for grout-free hygiene.',
     icon: HardHat,
     image: 'https://images.unsplash.com/photo-1620626011761-9963d7521477?w=1200&q=80',
     features: [
@@ -640,11 +589,11 @@ export const SERVICES: Service[] = [
     slug: 'false-ceiling-design',
     title: 'False Ceiling & Architectural Lighting',
     h1: 'False Ceiling Design & Architectural Lighting in Mumbai',
-    seoTitle: 'False Ceiling Designers Mumbai | Gypsum Ceilings & Magnetic Tracks | Sonu Enterprises',
+    seoTitle: 'False Ceiling Designers Mumbai | Gypsum Ceilings & Magnetic Tracks | Styled Spaces',
     metaDescription: 'Modern false ceiling design in Mumbai. Saint-Gobain Gyproc ceilings, perimeter cove lighting, magnetic track lights & acoustic baffles. Elevate your interior ambiance.',
     categoryGroup: 'Joinery & Architectural',
     description: 'Architectural ceilings crafted with genuine Saint-Gobain Gyproc, cove accents, and magnetic track systems.',
-    longDescription: 'Ceilings are the fifth wall of your home. A thoughtfully engineered false ceiling conceals electrical conduits, AC copper piping, and structural beams while sculpting the ambiance of each room. Sonu Enterprises uses genuine Saint-Gobain Gyproc boards and heavy-gauge galvanized GI channels to guarantee crack-free ceilings that never sag over time. We integrate layered lighting schemes—combining soft perimeter coves, glare-free architectural downlights, and magnetic tracks.',
+    longDescription: 'Ceilings are the fifth wall of your home. A thoughtfully engineered false ceiling conceals electrical conduits, AC copper piping, and structural beams while sculpting the ambiance of each room. Styled Spaces uses genuine Saint-Gobain Gyproc boards and heavy-gauge galvanized GI channels to guarantee crack-free ceilings that never sag over time. We integrate layered lighting schemes—combining soft perimeter coves, glare-free architectural downlights, and magnetic tracks.',
     icon: Key,
     image: 'https://images.unsplash.com/photo-1534073828943-f801091bb18c?w=1200&q=80',
     features: [
@@ -691,11 +640,11 @@ export const SERVICES: Service[] = [
     slug: 'tv-unit-design',
     title: 'TV Unit & Media Console Design',
     h1: 'Designer TV Units & Entertainment Consoles in Mumbai',
-    seoTitle: 'TV Unit Interior Designers Mumbai | Floating Media Consoles | Sonu Enterprises',
+    seoTitle: 'TV Unit Interior Designers Mumbai | Floating Media Consoles | Styled Spaces',
     metaDescription: 'Custom TV unit designs for Mumbai homes. Floating consoles, marble & fluted panel backdrops, concealed wire management & integrated display lighting. Get a design quote.',
     categoryGroup: 'Joinery & Architectural',
     description: 'Floating entertainment centers with concealed cabling, acoustic slat walls, and integrated display vitrines.',
-    longDescription: 'The modern TV unit is no longer just a table for an appliance; it is the focal anchor of the living room. Sonu Enterprises designs bespoke TV walls featuring fluted wooden louvers, Italian marble or quartz backdrops, tinted glass curio cabinets, and floating consoles with acoustic fabric grilles for soundbars. Every cable, set-top box, gaming console, and adapter is completely concealed within ventilated, push-to-open compartments.',
+    longDescription: 'The modern TV unit is no longer just a table for an appliance; it is the focal anchor of the living room. Styled Spaces designs bespoke TV walls featuring fluted wooden louvers, Italian marble or quartz backdrops, tinted glass curio cabinets, and floating consoles with acoustic fabric grilles for soundbars. Every cable, set-top box, gaming console, and adapter is completely concealed within ventilated, push-to-open compartments.',
     icon: Tv,
     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80',
     features: [
@@ -739,11 +688,11 @@ export const SERVICES: Service[] = [
     slug: 'balcony-design',
     title: 'Balcony & Deck Living Design',
     h1: 'Balcony Transformation & Deck Design in Mumbai',
-    seoTitle: 'Balcony Interior Designers Mumbai | Weatherproof Decks & Vertical Gardens | Sonu Enterprises',
+    seoTitle: 'Balcony Interior Designers Mumbai | Weatherproof Decks & Vertical Gardens | Styled Spaces',
     metaDescription: 'Transform your Mumbai balcony into a private oasis. Weatherproof WPC decking, vertical gardens, glass railings & outdoor bar ledges. Built for Mumbai monsoons.',
     categoryGroup: 'Room Interior',
     description: 'Weatherproof balcony retreats with composite decking, vertical green walls, and cozy bar ledges.',
-    longDescription: 'In Mumbai apartments, a balcony is your invaluable connection to fresh air and sky. However, harsh monsoons and intense summer heat often leave balconies underutilized. Sonu Enterprises transforms balconies into lush private retreats engineered to endure coastal weather. We install weatherproof Wood-Polymer Composite (WPC) decking, vertical hydroponic green walls, weather-resistant outdoor bar counters, and ambient waterproof lighting.',
+    longDescription: 'In Mumbai apartments, a balcony is your invaluable connection to fresh air and sky. However, harsh monsoons and intense summer heat often leave balconies underutilized. Styled Spaces transforms balconies into lush private retreats engineered to endure coastal weather. We install weatherproof Wood-Polymer Composite (WPC) decking, vertical hydroponic green walls, weather-resistant outdoor bar counters, and ambient waterproof lighting.',
     icon: Sun,
     image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1200&q=80',
     features: [
@@ -787,11 +736,11 @@ export const SERVICES: Service[] = [
     slug: 'pooja-room-design',
     title: 'Mandir & Pooja Room Design',
     h1: 'Vastu-Compliant Mandir & Pooja Room Design in Mumbai',
-    seoTitle: 'Pooja Room Interior Designers Mumbai | Vastu Mandirs & Jali Units | Sonu Enterprises',
+    seoTitle: 'Pooja Room Interior Designers Mumbai | Vastu Mandirs & Jali Units | Styled Spaces',
     metaDescription: 'Sacred, Vastu-compliant Mandir and Pooja room designs for Mumbai apartments. CNC brass jali screens, backlit onyx stone, marble altars & smart incense ventilation.',
     categoryGroup: 'Room Interior',
     description: 'Sacred, peaceful prayer spaces harmonizing Vastu Shastra principles with contemporary luxury craftsmanship.',
-    longDescription: 'In Indian homes, the Mandir is the spiritual epicenter. Designing a sacred sanctuary within modern Mumbai apartment floor plans requires deep reverence for Vastu Shastra paired with refined design. Sonu Enterprises crafts bespoke pooja rooms and standalone temple units featuring intricate CNC-cut jali partitions, backlit translucent onyx or Corian stone, bell-embedded wooden shutters, dedicated brassware drawers, and fire-safe incense ventilation.',
+    longDescription: 'In Indian homes, the Mandir is the spiritual epicenter. Designing a sacred sanctuary within modern Mumbai apartment floor plans requires deep reverence for Vastu Shastra paired with refined design. Styled Spaces crafts bespoke pooja rooms and standalone temple units featuring intricate CNC-cut jali partitions, backlit translucent onyx or Corian stone, bell-embedded wooden shutters, dedicated brassware drawers, and fire-safe incense ventilation.',
     icon: Flame,
     image: 'https://images.unsplash.com/photo-1615529328331-f8917597711f?w=1200&q=80',
     features: [
@@ -835,11 +784,11 @@ export const SERVICES: Service[] = [
     slug: 'dining-room-design',
     title: 'Dining Room & Bar Units',
     h1: 'Elegant Dining Room & Bar Counter Design in Mumbai',
-    seoTitle: 'Dining Room Interior Designers Mumbai | Marble Dining & Crockery | Sonu Enterprises',
+    seoTitle: 'Dining Room Interior Designers Mumbai | Marble Dining & Crockery | Styled Spaces',
     metaDescription: 'Bespoke dining room interiors in Mumbai. Custom Italian marble dining tables, upholstered chairs, statement chandeliers & integrated crockery displays. Plan your dining space.',
     categoryGroup: 'Room Interior',
     description: 'Gathering spaces centering around custom Italian marble tables, statement lighting, and bar credenzas.',
-    longDescription: 'The dining space is where families bond and guests are hosted. In modern Mumbai residences, dining areas require seamless aesthetic continuity with both the living lounge and modular kitchen. Sonu Enterprises designs custom marble and solid wood dining tables, ergonomic upholstered dining chairs, statement pendant lighting, and bespoke crockery consoles with wine chillers.',
+    longDescription: 'The dining space is where families bond and guests are hosted. In modern Mumbai residences, dining areas require seamless aesthetic continuity with both the living lounge and modular kitchen. Styled Spaces designs custom marble and solid wood dining tables, ergonomic upholstered dining chairs, statement pendant lighting, and bespoke crockery consoles with wine chillers.',
     icon: Utensils,
     image: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?w=1200&q=80',
     features: [
@@ -883,11 +832,11 @@ export const SERVICES: Service[] = [
     slug: 'home-office-design',
     title: 'Home Office & Study Design',
     h1: 'Ergonomic Home Office & Study Room Design in Mumbai',
-    seoTitle: 'Home Office Interior Designers Mumbai | Work from Home & Study Spaces | Sonu Enterprises',
+    seoTitle: 'Home Office Interior Designers Mumbai | Work from Home & Study Spaces | Styled Spaces',
     metaDescription: 'Modern home office interiors in Mumbai. Ergonomic desks, acoustic wall panelling, concealed cable docks & bookshelf joinery for productive hybrid work. Book a design consult.',
     categoryGroup: 'Room Interior',
     description: 'Productive work-from-home suites with acoustic isolation, ergonomic desking, and concealed wire docks.',
-    longDescription: 'With hybrid work now a permanent fixture for Mumbai professionals, makeshift dining-table workstations are no longer viable. Sonu Enterprises designs dedicated home office spaces and multi-functional study nooks engineered for focus. We incorporate ergonomic sit-stand desk joinery, acoustic felt wall panelling for echo-free Zoom calls, concealed charging docks, and curated background libraries for a professional video presence.',
+    longDescription: 'With hybrid work now a permanent fixture for Mumbai professionals, makeshift dining-table workstations are no longer viable. Styled Spaces designs dedicated home office spaces and multi-functional study nooks engineered for focus. We incorporate ergonomic sit-stand desk joinery, acoustic felt wall panelling for echo-free Zoom calls, concealed charging docks, and curated background libraries for a professional video presence.',
     icon: Briefcase,
     image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1200&q=80',
     features: [
@@ -932,11 +881,11 @@ export const SERVICES: Service[] = [
     slug: 'staircase-design',
     title: 'Custom Staircase & Railing Design',
     h1: 'Architectural Staircases & Railing Design in Mumbai',
-    seoTitle: 'Custom Staircase Designers Mumbai | Duplex Stairs & Glass Railings | Sonu Enterprises',
+    seoTitle: 'Custom Staircase Designers Mumbai | Duplex Stairs & Glass Railings | Styled Spaces',
     metaDescription: 'Bespoke architectural staircases for duplex penthouses and villas in Mumbai. Floating stairs, cantilevered wooden treads, toughened glass railings & step lighting.',
     categoryGroup: 'Joinery & Architectural',
     description: 'Sculptural staircases and seamless glass balustrades designed for duplex penthouses and villas.',
-    longDescription: 'In duplex apartments and luxury villas across Mumbai, the staircase is the grand architectural spine of the home. Sonu Enterprises designs bespoke floating cantilever staircases, structural steel stair frameworks, solid teak and marble treads, integrated step-lighting profiles, and frameless toughened glass or laser-cut metal railings. We balance breathtaking structural aesthetics with comfortable riser-to-tread step geometry.',
+    longDescription: 'In duplex apartments and luxury villas across Mumbai, the staircase is the grand architectural spine of the home. Styled Spaces designs bespoke floating cantilever staircases, structural steel stair frameworks, solid teak and marble treads, integrated step-lighting profiles, and frameless toughened glass or laser-cut metal railings. We balance breathtaking structural aesthetics with comfortable riser-to-tread step geometry.',
     icon: Layers,
     image: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=1200&q=80',
     features: [
@@ -980,11 +929,11 @@ export const SERVICES: Service[] = [
     slug: 'crockery-unit-design',
     title: 'Crockery Unit & Display Cabinets',
     h1: 'Designer Crockery Units & Display Cabinets in Mumbai',
-    seoTitle: 'Crockery Unit Designers Mumbai | Glass Vitrines & Bar Cabinets | Sonu Enterprises',
+    seoTitle: 'Crockery Unit Designers Mumbai | Glass Vitrines & Bar Cabinets | Styled Spaces',
     metaDescription: 'Custom crockery units and display vitrines in Mumbai. Fluted glass shutters, warm backlighting, velvet-lined cutlery drawers & wine storage. View our designs.',
     categoryGroup: 'Joinery & Architectural',
     description: 'Bespoke glassware and crockery vitrines featuring fluted glass, champagne metal frames, and interior lighting.',
-    longDescription: 'Fine chinaware, crystal glassware, and heirloom dinner sets deserve an exquisite showcase. Sonu Enterprises crafts bespoke crockery units that double as architectural centerpieces between living and dining areas. We combine aluminum profile fluted glass shutters, warm internal spotlights, velvet-lined cutlery dividers, and integrated marble countertop serving surfaces.',
+    longDescription: 'Fine chinaware, crystal glassware, and heirloom dinner sets deserve an exquisite showcase. Styled Spaces crafts bespoke crockery units that double as architectural centerpieces between living and dining areas. We combine aluminum profile fluted glass shutters, warm internal spotlights, velvet-lined cutlery dividers, and integrated marble countertop serving surfaces.',
     icon: Grid,
     image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=1200&q=80',
     features: [
@@ -1028,11 +977,11 @@ export const SERVICES: Service[] = [
     slug: 'home-bar-design',
     title: 'Bespoke Home Bar & Lounge Design',
     h1: 'Luxury Home Bar & Lounge Interior Design in Mumbai',
-    seoTitle: 'Home Bar Designers Mumbai | Modern Cocktail Counters & Cellars | Sonu Enterprises',
+    seoTitle: 'Home Bar Designers Mumbai | Modern Cocktail Counters & Cellars | Styled Spaces',
     metaDescription: 'Custom home bar counters and lounge interiors in Mumbai. Backlit onyx counters, temperature-controlled wine chillers, brass footrests & bespoke cocktail cabinets.',
     categoryGroup: 'Joinery & Architectural',
     description: 'Sophisticated cocktail counters and wine lounges designed for private entertaining and relaxation.',
-    longDescription: 'Entertaining in Mumbai homes has evolved into a bespoke art form. Sonu Enterprises crafts luxury home bars that bring the exclusivity of high-end speakeasies into your living space. We build custom bar counters featuring backlit onyx, brass footrests, hanging stemware racks, wine cooler integration, and mirror-backed bottle display shelves with dimmable theatrical lighting.',
+    longDescription: 'Entertaining in Mumbai homes has evolved into a bespoke art form. Styled Spaces crafts luxury home bars that bring the exclusivity of high-end speakeasies into your living space. We build custom bar counters featuring backlit onyx, brass footrests, hanging stemware racks, wine cooler integration, and mirror-backed bottle display shelves with dimmable theatrical lighting.',
     icon: Wine,
     image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1200&q=80',
     features: [
@@ -1076,11 +1025,11 @@ export const SERVICES: Service[] = [
     slug: 'flooring-design',
     title: 'Flooring & Surface Design',
     h1: 'Premium Flooring & Surface Solutions in Mumbai',
-    seoTitle: 'Flooring Contractors Mumbai | Italian Marble & Engineered Wood | Sonu Enterprises',
+    seoTitle: 'Flooring Contractors Mumbai | Italian Marble & Engineered Wood | Styled Spaces',
     metaDescription: 'Exquisite flooring solutions for Mumbai residences. Italian marble laying & diamond polishing, engineered wooden floors, large vitrified slabs & microtopping. Get a quote.',
     categoryGroup: 'Joinery & Architectural',
     description: 'Master-laid Italian marble, engineered hardwood, and large-format porcelain surfaces.',
-    longDescription: 'Flooring constitutes the expansive canvas of every interior space. Sonu Enterprises delivers master-grade flooring execution—specializing in bookmatched Italian marble laying with zero-air-pocket bedding, mirror-finish diamond polishing, acoustic underlay engineered wooden floors, and seamless microtopping. Our master tile-setters use European laser leveling systems to guarantee millimeter-perfect alignment across your entire home.',
+    longDescription: 'Flooring constitutes the expansive canvas of every interior space. Styled Spaces delivers master-grade flooring execution—specializing in bookmatched Italian marble laying with zero-air-pocket bedding, mirror-finish diamond polishing, acoustic underlay engineered wooden floors, and seamless microtopping. Our master tile-setters use European laser leveling systems to guarantee millimeter-perfect alignment across your entire home.',
     icon: Sparkles,
     image: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=1200&q=80',
     features: [
@@ -1124,11 +1073,11 @@ export const SERVICES: Service[] = [
     slug: 'wallpaper-design',
     title: 'Luxury Wallpaper & Wall Treatments',
     h1: 'Luxury Wallpaper & Designer Wall Coverings in Mumbai',
-    seoTitle: 'Luxury Wallpaper Installers Mumbai | Textured & Custom Wall Murals | Sonu Enterprises',
+    seoTitle: 'Luxury Wallpaper Installers Mumbai | Textured & Custom Wall Murals | Styled Spaces',
     metaDescription: 'High-end wall coverings and designer wallpapers in Mumbai. Textured grasscloth, metallic leafing, acoustic fabric & custom panoramic murals. Professional installation.',
     categoryGroup: 'Joinery & Architectural',
     description: 'Bespoke textured wall coverings, botanical murals, and metallic leafing that elevate room character.',
-    longDescription: 'Walls represent the largest surface area in your home. Rather than flat monochrome paint, Sonu Enterprises breathes personality into spaces through bespoke wall coverings. From textured organic grasscloth and Japanese silk wallpapers to panoramic custom-printed botanical murals, acoustic fabric panelling, and hand-applied Italian lime plasters (Stucco Veneziano), our wall treatments introduce warmth and tactile luxury.',
+    longDescription: 'Walls represent the largest surface area in your home. Rather than flat monochrome paint, Styled Spaces breathes personality into spaces through bespoke wall coverings. From textured organic grasscloth and Japanese silk wallpapers to panoramic custom-printed botanical murals, acoustic fabric panelling, and hand-applied Italian lime plasters (Stucco Veneziano), our wall treatments introduce warmth and tactile luxury.',
     icon: PaintBucket,
     image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&q=80',
     features: [
@@ -1164,6 +1113,54 @@ export const SERVICES: Service[] = [
       { question: 'Will wallpaper peel off during the humid Mumbai monsoon season?', answer: 'We apply a specialized waterproof base primer and commercial-grade anti-fungal adhesive formulated specifically for tropical coastal climates, preventing peeling or mold.' },
       { question: 'Can wallpapers be cleaned if someone stains them?', answer: 'Yes. We recommend vinyl-coated or scrubbable non-woven wallpapers for dining rooms and hallways, which easily wipe clean with a damp microfiber cloth.' }
     ]
+  },
+
+  // 19. Complete Home Renovation
+  {
+    id: 'complete-home-renovation',
+    slug: 'complete-home-renovation',
+    title: 'Complete Home Renovation',
+    h1: 'Complete Home Renovation & Remodeling | Styled Spaces',
+    seoTitle: 'Complete Home Renovation in Mumbai | Structural & Interior Remodeling | Styled Spaces',
+    metaDescription: 'Comprehensive home renovation by Styled Spaces. Civil structural upgrades, waterproofing, rewiring, plumbing, flooring, and modern interior transformation.',
+    categoryGroup: 'Primary',
+    description: 'End-to-end architectural remodeling that transforms aging apartments and homes into modern, luminous sanctuaries.',
+    longDescription: 'Renovating an occupied or older residence demands careful structural engineering, noise-controlled execution, and clean debris management. Styled Spaces handles complete home renovations—from stripping outdated finishes, re-routing electrical and plumbing networks, and waterproofing wet zones to laying Italian marble, crafting bespoke modular joinery, and installing layered architectural lighting.',
+    icon: HardHat,
+    image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80',
+    features: [
+      'Complete civil demolition, structural plastering & layout reconfiguration',
+      '100% electrical rewiring with FRLS cabling & modular distribution boards',
+      'Concealed CPVC plumbing upgrades & 4-layer bathroom waterproofing',
+      'New vitrified or Italian marble flooring & acoustic false ceilings',
+      'Housing society NOC coordination & covered debris disposal'
+    ],
+    suggestions: [
+      'Prioritize concealed plumbing and waterproofing upgrades before any aesthetic carpentry begins.',
+      'Reconfigure non-load-bearing partitions to bring natural daylight deeper into living and dining spaces.'
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80',
+      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80'
+    ],
+    layouts: [
+      { name: 'Heritage Flat Modernization', description: 'Opening enclosed kitchens and brightening dark corridors in 15+ year old buildings.' },
+      { name: 'Full 2BHK / 3BHK Civil + Interior Overhaul', description: 'Strip-to-bare-shell transformation with brand-new MEP, stone, ceiling, and joinery.' }
+    ],
+    materials: ['IS:710 BWP Marine Plywood', 'Astral CPVC Plumbing', 'Polycab FRLS Wiring', 'Saint-Gobain Gyproc'],
+    finishes: ['Royale Play & Luxury Matte Emulsion', 'Natural Wood Veneer', 'Diamond-Polished Stone'],
+    hardwareAndLighting: ['Blum & Hettich Soft-Close Hardware', 'Philips Recessed Architectural COB Lighting'],
+    processSteps: [
+      { step: '01', title: 'Structural & MEP Diagnostic', desc: 'Checking dampness, plumbing lines, electrical load, and society rules.' },
+      { step: '02', title: '3D Remodeling Blueprint', desc: 'Visualizing the transformed layout alongside a transparent itemized BOQ.' },
+      { step: '03', title: 'Civil, Plumbing & Rewiring', desc: 'Controlled stripping, waterproofing pond tests, and fresh plastering.' },
+      { step: '04', title: 'Millwork, Painting & Handover', desc: 'Modular installation, 120-point quality audit, and deep cleaning.' }
+    ],
+    faqs: [
+      { question: 'How long does a complete 2BHK or 3BHK home renovation take?', answer: 'A full civil and interior renovation typically takes 55 to 80 working days depending on structural scope and society working hours.' },
+      { question: 'Do you handle society permissions and debris carting?', answer: 'Yes, Styled Spaces manages all layout drawings, indemnity paperwork, lift protection, and authorized debris removal.' }
+    ]
   }
 ];
 
@@ -1176,11 +1173,11 @@ export const MUMBAI_LOCATIONS: MumbaiLocation[] = [
     slug: 'kalyan-dombivli',
     name: 'Kalyan & Dombivli',
     suburbs: ['Khadakpada', 'Tilak Nagar', 'Dombivli East', 'Dombivli West', 'Gandhinagar', 'Kalyan West', 'Godrej Hill'],
-    seoTitle: 'Interior Designer in Kalyan & Dombivli | Sonu Enterprises',
+    seoTitle: 'Interior Designer in Kalyan & Dombivli | Styled Spaces',
     metaDescription: 'Trusted interior design contractors based in Kalyan & Dombivli. 15+ years experience, turnkey flats, modular kitchens & bespoke wardrobes. Visit our local office.',
     h1: 'Interior Designers in Kalyan & Dombivli',
     heroImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=80',
-    intro: 'Headquartered in the heart of Kalyan-Dombivli, Sonu Enterprises has spent over 15 years delivering turnkey home interiors across the twin cities. From sprawling family flats in Khadakpada to modern high-rises in Dombivli East, we combine immediate local presence with master-craftsmanship, direct factory modular manufacturing, and zero sub-contracting risk.',
+    intro: 'Headquartered in the heart of Kalyan-Dombivli, Styled Spaces has spent over 15 years delivering turnkey home interiors across the twin cities. From sprawling family flats in Khadakpada to modern high-rises in Dombivli East, we combine immediate local presence with master-craftsmanship, direct factory modular manufacturing, and zero sub-contracting risk.',
     propertyTypes: [
       { name: 'Khadakpada Luxury Apartments (3BHK & 4BHK)', desc: 'Large format family residences demanding customized Italian marble layouts, false ceiling acoustic schemes, and grand living-dining zoning.' },
       { name: 'Dombivli East Modern 1BHK & 2BHK High-Rises', desc: 'Compact urban homes requiring maximum storage efficiency, floor-to-ceiling wardrobes, and parallel modular kitchens.' },
@@ -1205,11 +1202,11 @@ export const MUMBAI_LOCATIONS: MumbaiLocation[] = [
     slug: 'palava-city',
     name: 'Palava City',
     suburbs: ['Lakeshore Greens', 'Casa Bella', 'Casa Bella Gold', 'Downton', 'Casa Rio', 'Casa Rio Gold', 'Prime Central'],
-    seoTitle: 'Interior Designer in Palava City Dombivli | Sonu Enterprises',
+    seoTitle: 'Interior Designer in Palava City Dombivli | Styled Spaces',
     metaDescription: 'Premier interior designers for Palava City (Lodha) apartments. Custom modular kitchens, smart wardrobes & space-saving interiors. Located right at Nilje station.',
     h1: 'Interior Designers in Palava City',
     heroImage: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1600&q=80',
-    intro: 'Located right next to Nilje station at the gateway to Palava City, Sonu Enterprises is the most established interior design firm for Lodha Palava homeowners. We understand the specific structural nuances, pipe shaft locations, balcony guidelines, and compact layout optimizations of Casa Bella, Casa Rio, Lakeshore Greens, and Downton towers.',
+    intro: 'Located right next to Nilje station at the gateway to Palava City, Styled Spaces is the most established interior design firm for Lodha Palava homeowners. We understand the specific structural nuances, pipe shaft locations, balcony guidelines, and compact layout optimizations of Casa Bella, Casa Rio, Lakeshore Greens, and Downton towers.',
     propertyTypes: [
       { name: 'Palava 1BHK & 2BHK Smart Homes (450 - 750 sq. ft.)', desc: 'Compact floor plans that require ingenious dual-function joinery, hydraulic storage beds, and open-plan kitchen breakfast bars.' },
       { name: 'Palava 3BHK Family Residences (900 - 1250 sq. ft.)', desc: 'Spacious layouts optimized with full-wall TV consoles, master walk-in wardrobes, and Mandir alcoves.' }
@@ -1233,11 +1230,11 @@ export const MUMBAI_LOCATIONS: MumbaiLocation[] = [
     slug: 'thane',
     name: 'Thane',
     suburbs: ['Majiwada', 'Ghodbunder Road', 'Hiranandani Estate', 'Vasant Vihar', 'Pokhran Road 1 & 2', 'Kolshet Road', 'Panchpakhadi'],
-    seoTitle: 'Interior Designer in Thane | Turnkey Flats & Luxury Homes | Sonu Enterprises',
+    seoTitle: 'Interior Designer in Thane | Turnkey Flats & Luxury Homes | Styled Spaces',
     metaDescription: 'Expert interior designers in Thane West. Luxury turnkey solutions for high-rises in Hiranandani Estate, Majiwada, Ghodbunder Rd & Pokhran. 15+ years experience.',
     h1: 'Interior Designers in Thane',
     heroImage: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=1600&q=80',
-    intro: 'Thane has evolved into one of the most vibrant luxury residential destinations in the Mumbai Metropolitan Region (MMR). From the iconic neoclassical towers of Hiranandani Estate and the sprawling townships of Ghodbunder Road to the upscale developments along Pokhran Road, Sonu Enterprises delivers sophisticated turnkey interiors that match Thane’s elevated lifestyle aspirations.',
+    intro: 'Thane has evolved into one of the most vibrant luxury residential destinations in the Mumbai Metropolitan Region (MMR). From the iconic neoclassical towers of Hiranandani Estate and the sprawling townships of Ghodbunder Road to the upscale developments along Pokhran Road, Styled Spaces delivers sophisticated turnkey interiors that match Thane’s elevated lifestyle aspirations.',
     propertyTypes: [
       { name: 'Luxury High-Rise Condominiums (2BHK, 3BHK & 4BHK)', desc: 'High-ceiling homes in projects by Lodha, Rustomjee, Piramal, and Kalpataru requiring premium finishes and acoustic sound-proofing.' },
       { name: 'Duplexes & Penthouses', desc: 'Double-height ceiling designs, grand custom chandeliers, private terrace lounges, and architectural staircases.' }
@@ -1261,11 +1258,11 @@ export const MUMBAI_LOCATIONS: MumbaiLocation[] = [
     slug: 'navi-mumbai',
     name: 'Navi Mumbai',
     suburbs: ['Vashi', 'Kharghar', 'Nerul', 'Seawoods', 'Belapur', 'Ulwe', 'Sanpada', 'Airoli'],
-    seoTitle: 'Interior Designer in Navi Mumbai | Vashi, Kharghar, Nerul | Sonu Enterprises',
+    seoTitle: 'Interior Designer in Navi Mumbai | Vashi, Kharghar, Nerul | Styled Spaces',
     metaDescription: 'Leading interior design contractors in Navi Mumbai. Turnkey residential flats, commercial offices & modular kitchens in Vashi, Kharghar, Seawoods & Nerul.',
     h1: 'Interior Designers in Navi Mumbai',
     heroImage: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1600&q=80',
-    intro: 'Planned with spacious sectors and modern infrastructure, Navi Mumbai is home to discerning homeowners and booming commercial enterprises. Sonu Enterprises delivers tailored interior architecture across Vashi, Kharghar, Nerul, Seawoods, and Belapur—combining contemporary minimalism with robust coastal moisture protection.',
+    intro: 'Planned with spacious sectors and modern infrastructure, Navi Mumbai is home to discerning homeowners and booming commercial enterprises. Styled Spaces delivers tailored interior architecture across Vashi, Kharghar, Nerul, Seawoods, and Belapur—combining contemporary minimalism with robust coastal moisture protection.',
     propertyTypes: [
       { name: 'Spacious Residential Apartments (CIDCO & Private Towers)', desc: 'Well-ventilated 2BHK and 3BHK flats optimized with custom modular kitchens, Mandir rooms, and bedroom suites.' },
       { name: 'Commercial Corporate Offices & Tech Parks', desc: 'Acoustic glass cabins, open-plan desking, executive boardrooms, and reception lounges in Vashi and Belapur.' },
@@ -1290,11 +1287,11 @@ export const MUMBAI_LOCATIONS: MumbaiLocation[] = [
     slug: 'bandra',
     name: 'Bandra & Khar',
     suburbs: ['Bandra West', 'Pali Hill', 'Carter Road', 'Bandstand', 'Bandra Kurla Complex (BKC)', 'Khar West'],
-    seoTitle: 'Luxury Interior Designer in Bandra & Khar | Sonu Enterprises',
+    seoTitle: 'Luxury Interior Designer in Bandra & Khar | Styled Spaces',
     metaDescription: 'High-end interior design for luxury sea-facing apartments, heritage villas & corporate suites in Bandra West, Pali Hill, Carter Road & BKC. Turnkey execution.',
     h1: 'Luxury Interior Designers in Bandra & Khar',
     heroImage: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=1600&q=80',
-    intro: 'Bandra represents the pinnacle of Mumbai’s creative and cultural luxury. From the iconic sea-facing residences along Carter Road and Bandstand to the tranquil bungalows of Pali Hill and the high-octane corporate suites in BKC, Sonu Enterprises delivers bespoke, discreet, and world-class interior craftsmanship.',
+    intro: 'Bandra represents the pinnacle of Mumbai’s creative and cultural luxury. From the iconic sea-facing residences along Carter Road and Bandstand to the tranquil bungalows of Pali Hill and the high-octane corporate suites in BKC, Styled Spaces delivers bespoke, discreet, and world-class interior craftsmanship.',
     propertyTypes: [
       { name: 'Sea-Facing Luxury Condos', desc: 'Bespoke layouts engineered with corrosion-proof hardware, panoramic picture framing, and Italian marble.' },
       { name: 'Heritage Apartments & Redevelopment Flats', desc: 'Modernizing older colonial footprints into open-concept contemporary residences with high ceilings.' },
@@ -1319,11 +1316,11 @@ export const MUMBAI_LOCATIONS: MumbaiLocation[] = [
     slug: 'andheri',
     name: 'Andheri & Juhu',
     suburbs: ['Lokhandwala', 'Andheri West', 'Versova', 'Juhu', 'Andheri East', 'JB Nagar', 'Chakala'],
-    seoTitle: 'Interior Designer in Andheri & Juhu | Sonu Enterprises',
+    seoTitle: 'Interior Designer in Andheri & Juhu | Styled Spaces',
     metaDescription: 'Premier interior design services in Andheri West, Lokhandwala, Juhu & Andheri East. Bespoke residences, media studios & smart apartments. 15+ years experience.',
     h1: 'Interior Designers in Andheri & Juhu',
     heroImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=80',
-    intro: 'Andheri and Juhu embody the creative pulse of Mumbai’s entertainment, media, and commerce industries. From celebrity residences in Juhu and high-energy luxury flats in Lokhandwala Complex to dynamic media production offices in Andheri East, Sonu Enterprises brings flair, acoustic precision, and speed of execution to every project.',
+    intro: 'Andheri and Juhu embody the creative pulse of Mumbai’s entertainment, media, and commerce industries. From celebrity residences in Juhu and high-energy luxury flats in Lokhandwala Complex to dynamic media production offices in Andheri East, Styled Spaces brings flair, acoustic precision, and speed of execution to every project.',
     propertyTypes: [
       { name: 'Lokhandwala & Versova Residences (2BHK, 3BHK & Duplexes)', desc: 'Trendy, photogenic interiors featuring fluted glass, neon accents, acoustic media units, and luxury walk-in wardrobes.' },
       { name: 'Juhu Sea-Side Luxury Apartments', desc: 'Expansive private sanctuaries using organic textures, Italian marble, and tranquil balcony decks.' },
@@ -1348,11 +1345,11 @@ export const MUMBAI_LOCATIONS: MumbaiLocation[] = [
     slug: 'powai',
     name: 'Powai & Chandivali',
     suburbs: ['Hiranandani Gardens', 'Chandivali', 'Raheja Vihar', 'Saki Vihar Road', 'Kailash Complex', 'Nahur'],
-    seoTitle: 'Interior Designer in Powai & Chandivali | Sonu Enterprises',
+    seoTitle: 'Interior Designer in Powai & Chandivali | Styled Spaces',
     metaDescription: 'Top interior designers in Powai (Hiranandani Gardens & Chandivali). Modern European aesthetic, smart home automation & luxury kitchens for tech & finance leaders.',
     h1: 'Interior Designers in Powai & Chandivali',
     heroImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80',
-    intro: 'Overlooking the serene waters of Powai Lake, Powai is renowned for the grand neoclassical architecture of Hiranandani Gardens and modern high-rises in Chandivali. Serving IIT alumni, tech entrepreneurs, and multinational executives, Sonu Enterprises designs interiors that blend European elegance with smart home automation and ergonomic work-from-home suites.',
+    intro: 'Overlooking the serene waters of Powai Lake, Powai is renowned for the grand neoclassical architecture of Hiranandani Gardens and modern high-rises in Chandivali. Serving IIT alumni, tech entrepreneurs, and multinational executives, Styled Spaces designs interiors that blend European elegance with smart home automation and ergonomic work-from-home suites.',
     propertyTypes: [
       { name: 'Hiranandani Gardens Heritage High-Rises', desc: 'Neoclassical homes enhanced with decorative wall mouldings, coffered ceilings, and classical chandeliers.' },
       { name: 'Chandivali Modern High-Rise Condos', desc: 'Sleek minimalist aesthetics with hidden storage, handleless modular kitchens, and balcony gardens.' }
@@ -1382,14 +1379,14 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'how-to-choose-interior-designer-mumbai',
     title: 'How to Choose an Interior Designer in Mumbai (Checklist, Fees & Red Flags)',
-    seoTitle: 'How to Choose an Interior Designer in Mumbai | 2026 Guide & Fees | Sonu Enterprises',
+    seoTitle: 'How to Choose an Interior Designer in Mumbai | 2026 Guide & Fees | Styled Spaces',
     metaDescription: 'A practical, honest guide to choosing the right interior designer in Mumbai. Compare turnkey vs design-only, understand realistic fee structures, and avoid costly red flags.',
     h1: 'How to Choose an Interior Designer in Mumbai (Checklist, Fees & Red Flags)',
     category: 'Guides & Advice',
     publishedDate: 'January 15, 2026',
     readTime: '8 min read',
     author: {
-      name: 'Sonu Enterprises Design Studio',
+      name: 'Styled Spaces Design Studio',
       role: 'Principal Architectural Team'
     },
     image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80',
@@ -1408,7 +1405,7 @@ export const BLOG_POSTS: BlogPost[] = [
         content: [
           'When embarking on an interior design journey in Mumbai, you will primarily encounter two operating models: Design-Only Consultants and Turnkey Design & Build Contractors.',
           'Design-Only consultants charge a fee (typically ₹100 - ₹300 per sq. ft.) to produce 2D drawings and 3D renders. However, the client is left with the exhausting task of hiring independent carpenters, electricians, plumbers, and painters, while mediating disputes when the drawing doesn’t match site realities.',
-          'Turnkey Contractors (like Sonu Enterprises) take single-point responsibility for everything: initial 3D visualization, material procurement, factory modular manufacturing, on-site civil works, electrical, plumbing, painting, and final deep cleaning. This guarantees that your agreed budget and timeline are honored with zero contractor blame-shifting.'
+          'Turnkey Contractors (like Styled Spaces) take single-point responsibility for everything: initial 3D visualization, material procurement, factory modular manufacturing, on-site civil works, electrical, plumbing, painting, and final deep cleaning. This guarantees that your agreed budget and timeline are honored with zero contractor blame-shifting.'
         ]
       },
       {
@@ -1462,14 +1459,14 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'modern-flat-interior-design-ideas-mumbai',
     title: 'Modern Flat Interior Design Ideas for Mumbai Homes (Maximizing Compact Space)',
-    seoTitle: 'Modern Flat Interior Design Ideas Mumbai | Space-Saving Solutions | Sonu Enterprises',
+    seoTitle: 'Modern Flat Interior Design Ideas Mumbai | Space-Saving Solutions | Styled Spaces',
     metaDescription: '12 innovative flat interior design ideas for modern Mumbai apartments. Clever space planning, concealed storage, floating furniture & lighting tricks to make compact rooms look expansive.',
     h1: 'Modern Flat Interior Design Ideas for Mumbai Homes (Maximizing Compact Space)',
     category: 'Design Ideas',
     publishedDate: 'February 2, 2026',
     readTime: '7 min read',
     author: {
-      name: 'Sonu Enterprises Design Studio',
+      name: 'Styled Spaces Design Studio',
       role: 'Principal Architectural Team'
     },
     image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&q=80',
@@ -1531,14 +1528,14 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'modular-kitchen-design-ideas-mumbai-apartments',
     title: 'Modular Kitchen Design Ideas for Mumbai Apartments (Layouts, Moisture Protection & Storage)',
-    seoTitle: 'Modular Kitchen Design Mumbai | Waterproof Layouts & Storage | Sonu Enterprises',
+    seoTitle: 'Modular Kitchen Design Mumbai | Waterproof Layouts & Storage | Styled Spaces',
     metaDescription: 'Essential guide to designing a modular kitchen in Mumbai flats. BWP marine ply benefits, Work Triangle layouts, anti-moisture sealing & smart corner storage solutions.',
     h1: 'Modular Kitchen Design Ideas for Mumbai Apartments (Layouts, Moisture Protection & Storage)',
     category: 'Kitchens',
     publishedDate: 'February 18, 2026',
     readTime: '9 min read',
     author: {
-      name: 'Sonu Enterprises Design Studio',
+      name: 'Styled Spaces Design Studio',
       role: 'Principal Architectural Team'
     },
     image: 'https://images.unsplash.com/photo-1556912173-3bb406ef7e77?w=1200&q=80',
@@ -1556,7 +1553,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: '1. The Truth About Kitchen Materials: Why Only IS:710 BWP Ply Works',
         content: [
           'Many factory-made branded modular kitchen startups deliver carcasses constructed from particle board, MDF, or Commercial MR plywood. In Mumbai, where relative humidity routinely reaches 85-90% during monsoons, and water leaks around sinks are common, particle board absorbs moisture, swells like a sponge, and begins crumbling within 2 to 3 years.',
-          'At Sonu Enterprises, all kitchen under-counter and sink carcasses are constructed exclusively with IS:710 Boiling Waterproof (BWP) calibrated Marine Plywood. BWP plywood uses synthetic phenolic resins that withstand 72+ hours of continuous boiling water immersion without delamination.'
+          'At Styled Spaces, all kitchen under-counter and sink carcasses are constructed exclusively with IS:710 Boiling Waterproof (BWP) calibrated Marine Plywood. BWP plywood uses synthetic phenolic resins that withstand 72+ hours of continuous boiling water immersion without delamination.'
         ]
       },
       {
@@ -1601,14 +1598,14 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'space-saving-interior-ideas-mumbai-1bhk-2bhk',
     title: 'Space-Saving Interior Design Ideas for Mumbai 1BHK & 2BHK Apartments',
-    seoTitle: 'Space-Saving Interior Design Mumbai | 1BHK & 2BHK Flats | Sonu Enterprises',
+    seoTitle: 'Space-Saving Interior Design Mumbai | 1BHK & 2BHK Flats | Styled Spaces',
     metaDescription: 'Maximize your compact 1BHK or 2BHK flat in Mumbai. Multi-functional furniture, hydraulic storage beds, sliding partitions & custom carpentry ideas that double living space.',
     h1: 'Space-Saving Interior Design Ideas for Mumbai 1BHK & 2BHK Apartments',
     category: 'Space Optimization',
     publishedDate: 'March 1, 2026',
     readTime: '8 min read',
     author: {
-      name: 'Sonu Enterprises Design Studio',
+      name: 'Styled Spaces Design Studio',
       role: 'Principal Architectural Team'
     },
     image: 'https://images.unsplash.com/photo-1556912167-f556f1f39faa?w=1200&q=80',
@@ -1669,14 +1666,14 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: '2bhk-interior-design-guide-mumbai-homeowners',
     title: '2BHK Interior Design Guide for Mumbai Homeowners: Timeline, Process & Key Decisions',
-    seoTitle: '2BHK Interior Design Guide Mumbai | Cost, Timeline & Process | Sonu Enterprises',
+    seoTitle: '2BHK Interior Design Guide Mumbai | Cost, Timeline & Process | Styled Spaces',
     metaDescription: 'Complete 2BHK interior design handbook for Mumbai flat owners. Step-by-step timeline, realistic budgets, key decision milestones & turnkey contractor selection.',
     h1: '2BHK Interior Design Guide for Mumbai Homeowners: Timeline, Process & Key Decisions',
     category: 'Guides & Advice',
     publishedDate: 'March 10, 2026',
     readTime: '10 min read',
     author: {
-      name: 'Sonu Enterprises Design Studio',
+      name: 'Styled Spaces Design Studio',
       role: 'Principal Architectural Team'
     },
     image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80',
@@ -1740,14 +1737,14 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'interior-design-checklist-new-mumbai-flat',
     title: 'Interior Design Checklist for a New Mumbai Flat (Before Handover to After Move-in)',
-    seoTitle: 'New Flat Interior Checklist Mumbai | Snagging to Move-In | Sonu Enterprises',
+    seoTitle: 'New Flat Interior Checklist Mumbai | Snagging to Move-In | Styled Spaces',
     metaDescription: 'The ultimate checklist for new Mumbai flat owners. Essential snag list inspections, society permissions, electrical planning, waterproofing checks & moving day tips.',
     h1: 'Interior Design Checklist for a New Mumbai Flat (Before Handover to After Move-in)',
     category: 'Checklists',
     publishedDate: 'March 18, 2026',
     readTime: '7 min read',
     author: {
-      name: 'Sonu Enterprises Design Studio',
+      name: 'Styled Spaces Design Studio',
       role: 'Principal Architectural Team'
     },
     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80',
@@ -1850,6 +1847,12 @@ export const PROJECTS: Project[] = [
     completionDate: '2024',
     isFeatured: true,
     showOnHome: true,
+    beforeImages: [
+      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80'
+    ],
+    afterImages: [
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80'
+    ],
     gallery: [
       'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80',
       'https://images.unsplash.com/photo-1556912173-3bb406ef7e77?w=1200&q=80',
@@ -1886,6 +1889,12 @@ export const PROJECTS: Project[] = [
     isFeatured: true,
     showOnHome: true,
     luxuryBadge: true,
+    beforeImages: [
+      'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80'
+    ],
+    afterImages: [
+      'https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=1200&q=80'
+    ],
     gallery: [
       'https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=1200&q=80',
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80',
@@ -1918,6 +1927,12 @@ export const PROJECTS: Project[] = [
     completionDate: '2024',
     isFeatured: true,
     showOnHome: true,
+    beforeImages: [
+      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80'
+    ],
+    afterImages: [
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80'
+    ],
     gallery: [
       'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80',
       'https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200&q=80',
@@ -2024,14 +2039,14 @@ export const TESTIMONIALS: Testimonial[] = [
     id: '1',
     name: 'Aashish Bhawnani',
     role: 'Homeowner, Palava City',
-    content: 'We recently got two cupboards and one wall TV unit made in our flat by Sonu Enterprises and our experience has been excellent. The team is extremely soft-spoken, polite, and highly professional. Work was completed exactly within the promised schedule. Their pricing was very genuine and reasonable. They also went the extra mile by installing lights inside the cupboards. Highly recommended for reliable interior work.',
+    content: 'We recently got two cupboards and one wall TV unit made in our flat by Styled Spaces and our experience has been excellent. The team is extremely soft-spoken, polite, and highly professional. Work was completed exactly within the promised schedule. Their pricing was very genuine and reasonable. They also went the extra mile by installing lights inside the cupboards. Highly recommended for reliable interior work.',
     rating: 5,
   },
   {
     id: '2',
     name: 'Vivek Gupta',
     role: 'Homeowner, Flat Renovation',
-    content: 'Before starting the interiors of my flat, I met several interior designers, including Sonu, and finally chose him for my flat renovation and interiors. He met my expectations at every stage. His team is excellent and works with complete dedication and commitment. I truly appreciated his honesty and clarity. I would highly recommend him if you are looking for a reliable professional at an affordable price.',
+    content: 'Before starting the interiors of my flat, I met several interior designers, including our principal designer, and finally chose him for my flat renovation and interiors. He met my expectations at every stage. His team is excellent and works with complete dedication and commitment. I truly appreciated his honesty and clarity. I would highly recommend him if you are looking for a reliable professional at an affordable price.',
     rating: 5,
   },
   {

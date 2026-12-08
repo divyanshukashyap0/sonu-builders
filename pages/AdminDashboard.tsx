@@ -86,7 +86,7 @@ const AdminDashboard: React.FC = () => {
                                     exit={{ opacity: 0, x: -10 }}
                                     className="overflow-hidden whitespace-nowrap"
                                 >
-                                    <h1 className="text-sm font-black uppercase tracking-[0.2em] leading-none">Sonu Enterprises</h1>
+                                    <h1 className="text-sm font-black uppercase tracking-[0.2em] leading-none">Styled Spaces</h1>
                                     <p className="text-[9px] text-luxury-gold font-black uppercase tracking-[0.4em] mt-2">Executive Admin</p>
                                 </motion.div>
                             )}
@@ -215,7 +215,7 @@ const AdminDashboard: React.FC = () => {
                                             <div className="space-y-6">
                                                 <div className="space-y-2">
                                                     <label className="text-[10px] font-black uppercase tracking-widest text-stone-500 ml-1">Platform Identity</label>
-                                                    <input className="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-white" defaultValue="Sonu Enterprises" />
+                                                    <input className="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-white" defaultValue="Styled Spaces" />
                                                 </div>
                                                 <div className="flex items-center justify-between p-6 bg-white/5 rounded-2xl">
                                                     <div>
@@ -236,7 +236,7 @@ const AdminDashboard: React.FC = () => {
 
                     {/* Global Orchestration Footer */}
                     <footer className="p-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 opacity-40 hover:opacity-100 transition-opacity">
-                        <p className="text-[9px] font-black uppercase tracking-[0.4em] text-stone-500">© 2024 Sonu Enterprises | Premium Architectural Control Panel</p>
+                        <p className="text-[9px] font-black uppercase tracking-[0.4em] text-stone-500">© 2024 Styled Spaces | Premium Architectural Control Panel</p>
                         <div className="flex gap-8">
                             <span className="flex items-center gap-2 text-[8px] font-black uppercase tracking-widest text-stone-600"><Zap size={10} /> Latency: 24ms</span>
                             <span className="flex items-center gap-2 text-[8px] font-black uppercase tracking-widest text-stone-600"><Globe size={10} /> Region: Asia-West</span>

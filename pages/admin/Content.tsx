@@ -1,44 +1,188 @@
 import React, { useState } from 'react';
-import { FileText, MessageSquare, Image, Plus, Trash2, Edit, Star, LayoutTemplate, PenTool, BarChart3, ImageIcon, Check } from 'lucide-react';
+import { FileText, MessageSquare, Plus, Trash2, Edit, Star, LayoutTemplate, PenTool, BarChart3, ImageIcon, Check, Save, X } from 'lucide-react';
 import AdminSectionEditor from '../../components/admin/AdminSectionEditor';
 import ServiceManager from '../../components/admin/ServiceManager';
 import ProjectManager from '../../components/admin/ProjectManager';
+import { useTestimonials } from '../../hooks/useTestimonials';
+import { Testimonial } from '../../types';
 
 const Content: React.FC = () => {
     const [activeView, setActiveView] = useState<'testimonials' | 'gallery' | 'blog' | 'page-headers' | 'home-hero' | 'about-page' | 'philosophy' | 'lead-capture' | 'trust-metrics' | 'why-choose-us' | 'services' | 'projects' | 'legal' | null>(null);
 
-    // Mock Data for demonstration
-    const testimonials = [
-        { id: 1, name: "Rajesh Kumar", text: "Exceptional service and build quality.", rating: 5 },
-        { id: 2, name: "Priya Singh", text: "Love the new interior design!", rating: 4 },
-        { id: 3, name: "Amit Patel", text: "Professional team, delivered on time.", rating: 5 },
-    ];
+    const { testimonials, loading: loadingTestimonials, addTestimonial, updateTestimonial, deleteTestimonial } = useTestimonials();
+    const [editingId, setEditingId] = useState<string | null>(null);
+    const [showAddForm, setShowAddForm] = useState(false);
+    const [tForm, setTForm] = useState({ name: '', role: '', content: '', rating: 5 });
+    const [savingT, setSavingT] = useState(false);
+
+    const handleSaveTestimonial = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!tForm.name.trim() || !tForm.content.trim()) return;
+        setSavingT(true);
+        try {
+            if (editingId) {
+                await updateTestimonial(editingId, {
+                    name: tForm.name.trim(),
+                    role: tForm.role.trim() || 'Verified Client',
+                    content: tForm.content.trim(),
+                    rating: Number(tForm.rating) || 5,
+                });
+            } else {
+                await addTestimonial({
+                    name: tForm.name.trim(),
+                    role: tForm.role.trim() || 'Verified Client',
+                    content: tForm.content.trim(),
+                    rating: Number(tForm.rating) || 5,
+                });
+            }
+            setTForm({ name: '', role: '', content: '', rating: 5 });
+            setEditingId(null);
+            setShowAddForm(false);
+        } catch (err) {
+            console.error('Error saving testimonial:', err);
+            alert('Failed to save testimonial. Check your admin permissions.');
+        } finally {
+            setSavingT(false);
+        }
+    };
+
+    const startEditTestimonial = (t: Testimonial) => {
+        setEditingId(t.id);
+        setTForm({ name: t.name, role: t.role, content: t.content, rating: t.rating });
+        setShowAddForm(true);
+    };
+
+    const handleDeleteTestimonial = async (id: string) => {
+        if (!window.confirm('Delete this client review from the website?')) return;
+        try {
+            await deleteTestimonial(id);
+        } catch (err) {
+            console.error('Error deleting testimonial:', err);
+            alert('Failed to delete testimonial.');
+        }
+    };
 
     const renderTestimonials = () => (
         <div className="space-y-6 animate-fadeIn">
-            <div className="flex justify-between items-center">
-                <h3 className="text-xl font-bold text-stone-900 dark:text-white">Testimonials</h3>
-                <button className="bg-luxury-gold text-stone-950 px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-stone-900 hover:text-white dark:hover:bg-white dark:hover:text-stone-950 font-bold transition-all cursor-pointer">
-                    <Plus size={18} /> Add New
+            <div className="flex flex-wrap justify-between items-center gap-4">
+                <div>
+                    <h3 className="text-xl font-bold text-stone-900 dark:text-white">Client Testimonials</h3>
+                    <p className="text-xs text-stone-500 mt-0.5">Manage genuine customer reviews displayed on Styled Spaces.</p>
+                </div>
+                <button
+                    type="button"
+                    onClick={() => {
+                        setEditingId(null);
+                        setTForm({ name: '', role: '', content: '', rating: 5 });
+                        setShowAddForm(true);
+                    }}
+                    className="bg-luxury-gold text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-[#171717] font-bold transition-all cursor-pointer text-xs uppercase tracking-wider"
+                >
+                    <Plus size={16} /> Add Review
                 </button>
             </div>
-            <div className="space-y-4">
-                {testimonials.map((t) => (
-                    <div key={t.id} className="bg-white dark:bg-neutral-800 p-4 rounded-xl shadow-sm border border-stone-200 dark:border-luxury-gold/10 flex justify-between items-center">
-                        <div>
-                            <p className="font-bold text-stone-900 dark:text-white">{t.name}</p>
-                            <p className="text-sm text-stone-500 dark:text-gray-400">"{t.text}"</p>
-                            <div className="flex text-yellow-500 mt-1">
-                                {[...Array(t.rating)].map((_, i) => <Star key={i} size={12} fill="currentColor" />)}
+
+            {showAddForm && (
+                <form onSubmit={handleSaveTestimonial} className="bg-[#FAF8F5] dark:bg-neutral-800 p-5 rounded-xl border border-luxury-gold/30 space-y-4">
+                    <div className="flex justify-between items-center">
+                        <h4 className="font-bold text-sm text-stone-900 dark:text-white">
+                            {editingId ? 'Edit Client Review' : 'Add Genuine Client Review'}
+                        </h4>
+                        <button type="button" onClick={() => setShowAddForm(false)} className="text-stone-400 hover:text-stone-700">
+                            <X size={18} />
+                        </button>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <input
+                            type="text"
+                            required
+                            placeholder="Client Name"
+                            value={tForm.name}
+                            onChange={(e) => setTForm({ ...tForm, name: e.target.value })}
+                            className="px-3.5 py-2.5 bg-white dark:bg-neutral-900 border border-stone-200 rounded-lg text-sm"
+                        />
+                        <input
+                            type="text"
+                            placeholder="Role / Location (e.g. Homeowner, Thane)"
+                            value={tForm.role}
+                            onChange={(e) => setTForm({ ...tForm, role: e.target.value })}
+                            className="px-3.5 py-2.5 bg-white dark:bg-neutral-900 border border-stone-200 rounded-lg text-sm"
+                        />
+                        <select
+                            value={tForm.rating}
+                            onChange={(e) => setTForm({ ...tForm, rating: Number(e.target.value) })}
+                            className="px-3.5 py-2.5 bg-white dark:bg-neutral-900 border border-stone-200 rounded-lg text-sm"
+                        >
+                            {[5, 4, 3, 2, 1].map((r) => (
+                                <option key={r} value={r}>{r} Stars</option>
+                            ))}
+                        </select>
+                    </div>
+                    <textarea
+                        required
+                        rows={3}
+                        placeholder="Verified client review text..."
+                        value={tForm.content}
+                        onChange={(e) => setTForm({ ...tForm, content: e.target.value })}
+                        className="w-full px-3.5 py-2.5 bg-white dark:bg-neutral-900 border border-stone-200 rounded-lg text-sm"
+                    />
+                    <div className="flex justify-end gap-2">
+                        <button
+                            type="button"
+                            onClick={() => setShowAddForm(false)}
+                            className="px-4 py-2 text-xs font-semibold text-stone-600 hover:text-stone-900"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            disabled={savingT}
+                            className="px-5 py-2 bg-[#171717] text-white text-xs font-bold uppercase tracking-wider rounded-lg flex items-center gap-1.5 hover:bg-luxury-gold transition-colors"
+                        >
+                            <Save size={14} /> {savingT ? 'Saving...' : 'Save Review'}
+                        </button>
+                    </div>
+                </form>
+            )}
+
+            {loadingTestimonials ? (
+                <p className="text-sm text-stone-500">Loading reviews...</p>
+            ) : (
+                <div className="space-y-4">
+                    {testimonials.map((t) => (
+                        <div key={t.id} className="bg-white dark:bg-neutral-800 p-5 rounded-xl shadow-sm border border-stone-200 dark:border-luxury-gold/10 flex justify-between items-start gap-4">
+                            <div>
+                                <div className="flex items-center gap-3 flex-wrap">
+                                    <p className="font-bold text-stone-900 dark:text-white">{t.name}</p>
+                                    <span className="text-xs text-[#8C6D23] font-medium">{t.role}</span>
+                                </div>
+                                <p className="text-sm text-stone-600 dark:text-gray-300 mt-1.5 leading-relaxed">&ldquo;{t.content}&rdquo;</p>
+                                <div className="flex text-amber-500 mt-2">
+                                    {[...Array(t.rating || 5)].map((_, i) => <Star key={i} size={13} fill="currentColor" />)}
+                                </div>
+                            </div>
+                            <div className="flex gap-1.5 shrink-0">
+                                <button
+                                    type="button"
+                                    onClick={() => startEditTestimonial(t)}
+                                    className="p-2 hover:bg-stone-100 dark:hover:bg-white/5 rounded-full text-blue-600 dark:text-blue-400 cursor-pointer"
+                                    title="Edit review"
+                                >
+                                    <Edit size={16} />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => handleDeleteTestimonial(t.id)}
+                                    className="p-2 hover:bg-stone-100 dark:hover:bg-white/5 rounded-full text-red-600 dark:text-red-400 cursor-pointer"
+                                    title="Delete review"
+                                >
+                                    <Trash2 size={16} />
+                                </button>
                             </div>
                         </div>
-                        <div className="flex gap-2">
-                            <button className="p-2 hover:bg-stone-100 dark:hover:bg-white/5 rounded-full text-blue-600 dark:text-blue-400 cursor-pointer"><Edit size={18} /></button>
-                            <button className="p-2 hover:bg-stone-100 dark:hover:bg-white/5 rounded-full text-red-650 dark:text-red-400 cursor-pointer"><Trash2 size={18} /></button>
-                        </div>
-                    </div>
-                ))}
-            </div>
+                    ))}
+                </div>
+            )}
         </div>
     );
 
@@ -187,6 +331,17 @@ const Content: React.FC = () => {
                         <p className="text-sm text-stone-500 dark:text-neutral-400">Manage detailed project stories, metadata, and high-res galleries.</p>
                     </div>
 
+                    {/* Testimonials Card */}
+                    <div
+                        onClick={() => setActiveView('testimonials')}
+                        className="group relative bg-white dark:bg-neutral-900/50 backdrop-blur-sm border border-stone-200 dark:border-white/5 rounded-2xl p-6 hover:border-luxury-gold/30 transition-all cursor-pointer overflow-hidden shadow-sm hover:shadow-luxury"
+                    >
+                        <div className="absolute inset-0 bg-gradient-to-br from-luxury-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <Star className="w-8 h-8 text-luxury-gold mb-4" />
+                        <h3 className="text-xl font-serif text-stone-900 dark:text-white mb-2">Testimonials</h3>
+                        <p className="text-sm text-stone-500 dark:text-neutral-400">Add, edit, and manage verified customer reviews.</p>
+                    </div>
+
                     {/* Legal Card */}
                     <div
                         onClick={() => setActiveView('legal')}
@@ -202,6 +357,7 @@ const Content: React.FC = () => {
                 <div className="bg-white dark:bg-neutral-900/50 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-stone-200 dark:border-white/5 shadow-glass text-stone-900 dark:text-white">
                     {activeView === 'services' && <ServiceManager />}
                     {activeView === 'projects' && <ProjectManager />}
+                    {activeView === 'testimonials' && renderTestimonials()}
 
                     {activeView === 'home-hero' && (
                         <AdminSectionEditor

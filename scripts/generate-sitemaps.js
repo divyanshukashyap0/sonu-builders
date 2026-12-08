@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const DOMAIN = 'https://sonu-builders.in';
+const DOMAIN = 'https://styledspaces.in';
 const TODAY = new Date().toISOString().split('T')[0];
 
 function escapeXml(unsafe) {
@@ -28,7 +28,7 @@ const CORE_PAGES = [
     images: [
       {
         url: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=80',
-        title: 'Sonu Enterprises - Premier Interior Designer & Turnkey Contractor Mumbai',
+        title: 'Styled Spaces - Premier Interior Designer & Turnkey Contractor Mumbai',
         caption: 'Over 15 years of master craftsmanship delivering luxury turnkey interiors across Mumbai, Thane, and Kalyan-Dombivli.',
         geo_location: 'Mumbai, Maharashtra, India'
       },
@@ -62,11 +62,32 @@ const CORE_PAGES = [
     images: [
       {
         url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80',
-        title: 'About Sonu Enterprises - 15+ Years of Interior Craftsmanship',
+        title: 'About Styled Spaces - 15+ Years of Interior Craftsmanship',
         caption: 'Our journey, in-house factory, master carpenters, and commitment to transparency and quality.',
         geo_location: 'Kalyan-Dombivli, Maharashtra, India'
       }
     ]
+  },
+  {
+    path: '/projects',
+    priority: '0.95',
+    changefreq: 'weekly',
+    geo_location: 'Mumbai, Maharashtra, India',
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1600&q=80',
+        title: 'Featured Interior Design Projects Portfolio - Styled Spaces',
+        caption: 'Curated residential and commercial turnkey interior projects delivered by Styled Spaces.',
+        geo_location: 'Mumbai, Maharashtra, India'
+      }
+    ]
+  },
+  {
+    path: '/book-consultation',
+    priority: '0.90',
+    changefreq: 'monthly',
+    geo_location: 'Mumbai, Maharashtra, India',
+    images: []
   },
   {
     path: '/services',
@@ -76,7 +97,7 @@ const CORE_PAGES = [
     images: [
       {
         url: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80',
-        title: 'Full Directory of Interior Design Services Mumbai - Sonu Enterprises',
+        title: 'Full Directory of Interior Design Services Mumbai - Styled Spaces',
         caption: 'Explore our 18 specialized interior services: Full home interiors, modular kitchens, bedrooms, bathrooms, and home temples.',
         geo_location: 'Mumbai, Maharashtra, India'
       }
@@ -90,7 +111,7 @@ const CORE_PAGES = [
     images: [
       {
         url: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=80',
-        title: 'Contact Sonu Enterprises Interior Designers Mumbai',
+        title: 'Contact Styled Spaces Interior Designers Mumbai',
         caption: 'Book a free consultation and site measurement at our Kalyan-Dombivli / Palava City office.',
         geo_location: 'Palava City, Dombivli, Maharashtra, India'
       }
@@ -104,7 +125,7 @@ const CORE_PAGES = [
     images: [
       {
         url: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&q=80',
-        title: 'AI Interior Design & Cost Estimator Tools - Sonu Enterprises',
+        title: 'AI Interior Design & Cost Estimator Tools - Styled Spaces',
         caption: 'Instant accurate interior cost calculation for 1BHK, 2BHK, and 3BHK flats in Mumbai.',
         geo_location: 'Mumbai, Maharashtra, India'
       }
@@ -157,7 +178,7 @@ const SERVICES_DATA = [
     images: [
       {
         url: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=80',
-        title: 'Turnkey Luxury Home Interior Design in Mumbai - Sonu Enterprises',
+        title: 'Turnkey Luxury Home Interior Design in Mumbai - Styled Spaces',
         caption: 'Complete residential flat interior design with Italian marble flooring, bespoke false ceiling, and luxury carpentry in Mumbai, Thane, and Kalyan.',
         geo_location: 'Mumbai, Maharashtra, India'
       },
@@ -175,8 +196,22 @@ const SERVICES_DATA = [
       },
       {
         url: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&q=80',
-        title: 'Luxury Home Interior Styling Sonu Enterprises Mumbai',
+        title: 'Luxury Home Interior Styling Styled Spaces Mumbai',
         caption: 'Contemporary interior design with minimalist furniture, veneer panelling, and luxury chandeliers.',
+        geo_location: 'Mumbai, Maharashtra, India'
+      }
+    ]
+  },
+  {
+    path: '/services/complete-home-renovation',
+    priority: '0.95',
+    changefreq: 'weekly',
+    geo_location: 'Mumbai, Maharashtra, India',
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1600&q=80',
+        title: 'Complete Home Renovation - Styled Spaces',
+        caption: 'Full civil, MEP, waterproofing, and interior remodeling by Styled Spaces.',
         geo_location: 'Mumbai, Maharashtra, India'
       }
     ]
@@ -291,7 +326,7 @@ const SERVICES_DATA = [
       },
       {
         url: 'https://images.unsplash.com/photo-1567449303078-57ad995bd301?w=1600&q=80',
-        title: 'Compact Alcove Temple Unit for Mumbai Flats - Sonu Enterprises',
+        title: 'Compact Alcove Temple Unit for Mumbai Flats - Styled Spaces',
         caption: 'Space-efficient wall-hung wooden temple with gold leafing, fire-proof diya surface, and warm golden halo backlighting.',
         geo_location: 'Mumbai, Maharashtra, India'
       }
@@ -420,20 +455,6 @@ const SERVICES_DATA = [
     ]
   },
   {
-    path: '/services/commercial-interior-design',
-    priority: '0.90',
-    changefreq: 'weekly',
-    geo_location: 'Mumbai, Maharashtra, India',
-    images: [
-      {
-        url: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1600&q=80',
-        title: 'Commercial Office Interior Design and Corporate Fit-Outs Mumbai',
-        caption: 'Modern commercial office interior in Mumbai with acoustic glass meeting pods, ergonomic workstations, and executive reception.',
-        geo_location: 'Mumbai, Maharashtra, India'
-      }
-    ]
-  },
-  {
     path: '/services/staircase-design',
     priority: '0.80',
     changefreq: 'monthly',
@@ -498,7 +519,7 @@ const SERVICES_DATA = [
       {
         url: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&q=80',
         title: 'Luxury Textured Wallpapers and Fluted Panelling Mumbai',
-        caption: 'High-end imported wall coverings, metallic foil accents, and acoustic fluted wall panelling by Sonu Enterprises.',
+        caption: 'High-end imported wall coverings, metallic foil accents, and acoustic fluted wall panelling by Styled Spaces.',
         geo_location: 'Mumbai, Maharashtra, India'
       }
     ]
@@ -516,7 +537,7 @@ const LOCATIONS_DATA = [
     images: [
       {
         url: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=80',
-        title: 'Interior Designers in Kalyan & Dombivli - Sonu Enterprises',
+        title: 'Interior Designers in Kalyan & Dombivli - Styled Spaces',
         caption: 'Headquarters and turnkey interior execution across Khadakpada, Tilak Nagar, Dombivli East, Dombivli West, and Gandhinagar.',
         geo_location: 'Kalyan-Dombivli, Maharashtra, India'
       },
@@ -810,7 +831,7 @@ const GALLERY_DATA = [
     images: [
       {
         url: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1600&q=80',
-        title: 'Modular Kitchen Photo Gallery Sonu Enterprises Mumbai',
+        title: 'Modular Kitchen Photo Gallery Styled Spaces Mumbai',
         caption: 'Inspirations for modern acrylic, PU, and quartz modular kitchens in Mumbai, Thane, and Kalyan residences.',
         geo_location: 'Mumbai, Maharashtra, India'
       }

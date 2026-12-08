@@ -120,7 +120,7 @@ const MediaRenderer: React.FC<MediaRendererProps> = ({
         <div className="absolute bottom-3 right-3 pointer-events-none opacity-80 select-none z-10 w-12 md:w-20">
           <img
             src={logo}
-            alt="Sonu Enterprises"
+            alt="Styled Spaces"
             className="w-full h-auto"
           />
         </div>

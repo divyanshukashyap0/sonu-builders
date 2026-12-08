@@ -176,7 +176,7 @@ const AIAssistant: React.FC = () => {
                                     <MessageSquare className="w-5 h-5 text-luxury-gold" />
                                 </div>
                                 <div>
-                                    <h3 className="font-serif font-bold text-[#171717] text-lg">Sonu Assistant</h3>
+                                    <h3 className="font-serif font-bold text-[#171717] text-lg">Styled Spaces Concierge</h3>
                                     <p className="text-[10px] text-luxury-gold font-bold uppercase tracking-widest">Online Concierge</p>
                                 </div>
                             </div>

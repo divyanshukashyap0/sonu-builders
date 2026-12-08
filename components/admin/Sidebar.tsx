@@ -112,7 +112,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onCollapse }) => {
         { icon: Calendar, label: 'Attendance', path: '/admin/staff/attendance', desc: 'Shift Matrix' },
         { icon: IndianRupee, label: 'Salary Slips', path: '/admin/staff/salary', desc: 'Payroll Matrix' },
         { icon: CreditCard, label: 'Advances', path: '/admin/staff/advances', desc: 'Economic Ledger' },
-        { icon: Layers, label: 'Expenses', path: '/admin/staff/expenses', desc: 'sonu Ledger' },
+        { icon: Layers, label: 'Expenses', path: '/admin/staff/expenses', desc: 'Site Ledger' },
         { icon: MapPin, label: 'Site Allocations', path: '/admin/staff/site-allocation', desc: 'Labor Distribution' },
         { icon: ClipboardList, label: 'Reports Hub', path: '/admin/staff/reports', desc: 'Intelligence Summary' },
         { icon: Zap, label: 'Bulk Import', path: '/admin/staff/import', desc: 'Excel Seeder' },
@@ -158,7 +158,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onCollapse }) => {
                     <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[var(--theme-accent)]/5 to-transparent pointer-events-none" />
                     <div className="flex items-center gap-4 relative z-10">
                         <div className="w-35 h-35 bg-theme-background rounded-2xl flex items-center justify-center flex-shrink-0 overflow-hidden border border-theme-border">
-                            <img src="/logo.png" alt="Sonu Enterprises" className="w-full h-full object-contain p-1 filter brightness-110" />
+                            <img src="/logo.png" alt="Styled Spaces" className="w-full h-full object-contain p-1 filter brightness-110" />
                         </div>
                         <AnimatePresence>
                             {!collapsed && (

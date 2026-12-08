@@ -14,6 +14,17 @@ import {
 import { db } from '../lib/firebase';
 import { Project, ProjectCategory } from '../types';
 import { PROJECTS } from '../constants';
+import { normalizeBrandText } from './useCompanyData';
+
+const sanitizeProject = (id: string, raw: any): Project => ({
+    ...raw,
+    id,
+    title: normalizeBrandText(raw.title, raw.title),
+    description: normalizeBrandText(raw.description, raw.description),
+    shortDescription: raw.shortDescription ? normalizeBrandText(raw.shortDescription, raw.shortDescription) : raw.shortDescription,
+    seoTitle: raw.seoTitle ? normalizeBrandText(raw.seoTitle, raw.seoTitle) : raw.seoTitle,
+    metaDescription: raw.metaDescription ? normalizeBrandText(raw.metaDescription, raw.metaDescription) : raw.metaDescription,
+});
 
 export const useProjects = () => {
     const [projects, setProjects] = useState<Project[]>(PROJECTS);
@@ -26,10 +37,9 @@ export const useProjects = () => {
 
         const unsubscribe = onSnapshot(q,
             (snapshot) => {
-                const projectsData: Project[] = snapshot.docs.map(doc => ({
-                    id: doc.id,
-                    ...doc.data()
-                } as Project));
+                const projectsData: Project[] = snapshot.docs.map(doc =>
+                    sanitizeProject(doc.id, doc.data())
+                );
 
                 if (projectsData.length > 0) {
                     setProjects(projectsData);
@@ -144,7 +154,7 @@ export const useProject = (idOrSlug: string | undefined) => {
         // First try fetching by ID
         const unsubscribe = onSnapshot(doc(db, 'projects', idOrSlug), (docSnap) => {
             if (docSnap.exists()) {
-                setProject({ id: docSnap.id, ...docSnap.data() } as Project);
+                setProject(sanitizeProject(docSnap.id, docSnap.data()));
                 setLoading(false);
             } else {
                 // If ID lookup fails, try fetching by slug
@@ -152,7 +162,7 @@ export const useProject = (idOrSlug: string | undefined) => {
                 const unsubSlug = onSnapshot(q, (snapshot) => {
                     if (!snapshot.empty) {
                         const docData = snapshot.docs[0];
-                        setProject({ id: docData.id, ...docData.data() } as Project);
+                        setProject(sanitizeProject(docData.id, docData.data()));
                     } else {
                         setProject(fallback);
                     }

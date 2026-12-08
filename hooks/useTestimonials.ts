@@ -3,6 +3,7 @@ import { collection, onSnapshot, query, addDoc, updateDoc, deleteDoc, doc } from
 import { db } from '../lib/firebase';
 import { Testimonial } from '../types';
 import { TESTIMONIALS as DEFAULT_TESTIMONIALS } from '../constants';
+import { normalizeBrandText } from './useCompanyData';
 
 export const useTestimonials = () => {
     const [testimonials, setTestimonials] = useState<Testimonial[]>(DEFAULT_TESTIMONIALS);
@@ -16,10 +17,16 @@ export const useTestimonials = () => {
         const q = query(collection(db, 'testimonials'));
         const unsubscribe = onSnapshot(q, (snapshot) => {
             if (!snapshot.empty) {
-                const fetchedTestimonials = snapshot.docs.map(doc => ({
-                    id: doc.id,
-                    ...doc.data()
-                })) as Testimonial[];
+                const fetchedTestimonials = snapshot.docs.map(doc => {
+                    const data = doc.data();
+                    return {
+                        id: doc.id,
+                        ...data,
+                        name: normalizeBrandText(data.name, data.name),
+                        role: normalizeBrandText(data.role, data.role),
+                        content: normalizeBrandText(data.content, data.content),
+                    };
+                }) as Testimonial[];
                 setTestimonials(fetchedTestimonials);
             }
             setLoading(false);
