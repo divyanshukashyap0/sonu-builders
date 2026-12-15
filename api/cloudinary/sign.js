@@ -28,7 +28,7 @@ export default async function handler(req, res) {
   } else if (folder) {
     paramsToSign.folder = folder;
   } else {
-    paramsToSign.folder = 'sonu_builders_media';
+    paramsToSign.folder = 'styled_spaces_media';
   }
 
   const signature = cloudinary.utils.api_sign_request(paramsToSign, api_secret);

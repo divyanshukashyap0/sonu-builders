@@ -131,10 +131,21 @@ const LazyImage: React.FC<LazyImageProps> = ({
     ? src.replace('/upload/', '/upload/w_40,q_auto:low,e_blur:1000/')
     : null);
 
+  const isAutoHeight = /\bh-auto\b/.test(className) || /\bh-auto\b/.test(containerClassName);
+  const fitClass =
+    objectFit === 'contain'
+      ? 'object-contain'
+      : objectFit === 'fill'
+      ? 'object-fill'
+      : 'object-cover';
+  const hasExplicitFit = /\bobject-(cover|contain|fill|none|scale-down)\b/.test(className);
+
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden ${aspectRatio || ''} ${containerClassName}`}
+      className={`relative overflow-hidden ${aspectRatio || ''} ${
+        isAutoHeight && !aspectRatio && !isLoaded && !hasError ? 'min-h-[220px]' : ''
+      } ${containerClassName}`}
       style={style}
     >
       {/* Skeleton / Placeholder (Prevents Cumulative Layout Shift) */}
@@ -155,7 +166,7 @@ const LazyImage: React.FC<LazyImageProps> = ({
           src={placeholder}
           alt=""
           aria-hidden="true"
-          className={`absolute inset-0 w-full h-full object-${objectFit} blur-md scale-105 pointer-events-none transition-opacity duration-300 ${
+          className={`absolute inset-0 w-full h-full ${fitClass} blur-md scale-105 pointer-events-none transition-opacity duration-300 ${
             isLoaded ? 'opacity-0' : 'opacity-100'
           }`}
         />
@@ -169,7 +180,9 @@ const LazyImage: React.FC<LazyImageProps> = ({
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           fetchPriority={priority ? 'high' : 'auto'}
-          className={`w-full h-full object-${objectFit} transition-opacity duration-500 ease-out will-change-opacity ${
+          className={`w-full ${isAutoHeight ? 'h-auto block' : 'h-full'} ${
+            hasExplicitFit ? '' : fitClass
+          } transition-opacity duration-500 ease-out will-change-opacity ${
             isLoaded ? 'opacity-100' : 'opacity-0'
           } ${className}`}
           onError={() => {

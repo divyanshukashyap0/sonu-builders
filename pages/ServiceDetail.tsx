@@ -361,18 +361,19 @@ const ServiceDetail: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="columns-1 sm:columns-2 lg:columns-3 gap-6">
               {serviceGalleryImages.map((imgUrl, idx) => (
                 <div
                   key={idx}
                   onClick={() => navigate(`/gallery/media?url=${encodeURIComponent(imgUrl)}&title=${encodeURIComponent(service.title + ' Perspective ' + (idx + 1))}&desc=${encodeURIComponent(service.description)}`)}
-                  className="group relative rounded-xs overflow-hidden bg-stone-100 border border-stone-200 aspect-[4/3] shadow-2xs hover:shadow-md transition-all duration-400 cursor-pointer"
+                  className="break-inside-avoid mb-6 group relative rounded-xs overflow-hidden bg-stone-100 border border-stone-200 shadow-2xs hover:shadow-md hover:border-[#8C6D23]/50 transition-all duration-400 cursor-pointer"
                 >
                   <LazyImage
-                    src={getOptimizedImageUrl(imgUrl, 800)}
+                    src={getOptimizedImageUrl(imgUrl, 900)}
                     alt={`${service.title} detail ${idx + 1}`}
                     rootMargin="800px 0px"
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-104"
+                    objectFit="contain"
+                    className="w-full h-auto block"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-5">
                     <span className="text-white text-xs font-serif font-bold">

@@ -19,7 +19,7 @@ const EXPENSE_TYPES = [
 const SITE_OPTIONS = [
     'Jubilee Hills Villa',
     'Gachibowli Flat',
-    'Sonu Headquarters',
+    'Styled Spaces Headquarters',
     'Kallan Site',
     'Palava City Project',
     'Kalyan Commercial Wing'
@@ -75,7 +75,7 @@ export default function ExpenseLedger({ onBack, adminEmail }: ExpenseLedgerProps
         e.preventDefault();
         setSubmitting(true);
 
-        const email = adminEmail || 'admin@sonu-builders.in';
+        const email = adminEmail || 'teamstyled.spaces@gmail.com';
 
         const payload = {
             date,
@@ -136,7 +136,7 @@ export default function ExpenseLedger({ onBack, adminEmail }: ExpenseLedgerProps
                     </button>
                     <div>
                         <h2 className="text-base font-bold text-white leading-none">Expense Ledger</h2>
-                        <span className="text-[9px] text-[#c5a059] uppercase tracking-wider font-semibold">sonu Cash Flow Ledger</span>
+                        <span className="text-[9px] text-[#c5a059] uppercase tracking-wider font-semibold">Styled Spaces Cash Flow Ledger</span>
                     </div>
                 </div>
                 <button

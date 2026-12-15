@@ -198,9 +198,17 @@ const AppContent: React.FC = () => {
     }
   }, [location.pathname, location.search, isAdminRoute]);
 
-  // Track the last opened service page so the image viewer back button always returns to it
+  // Track the last opened gallery, service, or project page so the image viewer back button returns to it
   useEffect(() => {
-    if (location.pathname.startsWith('/services')) {
+    const isMediaViewer =
+      location.pathname.startsWith('/gallery/item') ||
+      location.pathname.startsWith('/gallery/media');
+    if (
+      !isMediaViewer &&
+      (location.pathname.startsWith('/services') ||
+        location.pathname.startsWith('/gallery') ||
+        location.pathname.startsWith('/projects'))
+    ) {
       sessionStorage.setItem('last_opened_service_page', location.pathname + location.search);
     }
   }, [location.pathname, location.search]);

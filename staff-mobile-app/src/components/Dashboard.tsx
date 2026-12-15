@@ -39,7 +39,7 @@ export default function Dashboard({ onNavigate, adminName }: DashboardProps) {
         { id: 'attendance' as const, label: 'Daily Attendance', icon: Clock, desc: 'Daily logs, monthly grids, & locking', color: 'from-amber-500/10 to-amber-600/5 hover:border-amber-500/30' },
         { id: 'advances' as const, label: 'Advances Board', icon: DollarSign, desc: 'Approve loans & onsite payouts', color: 'from-red-500/10 to-red-600/5 hover:border-red-500/30' },
         { id: 'allocations' as const, label: 'Site Assignments', icon: MapPin, desc: 'Allocate crew members to sites', color: 'from-emerald-500/10 to-emerald-600/5 hover:border-emerald-500/30' },
-        { id: 'expenses' as const, label: 'Expense Ledger', icon: Layers, desc: 'Cash flow widgets & sonu ledgers', color: 'from-indigo-500/10 to-indigo-600/5 hover:border-indigo-500/30' },
+        { id: 'expenses' as const, label: 'Expense Ledger', icon: Layers, desc: 'Cash flow widgets & Styled Spaces ledgers', color: 'from-indigo-500/10 to-indigo-600/5 hover:border-indigo-500/30' },
         { id: 'salary' as const, label: 'Salary/Payroll', icon: FileText, desc: 'Lock payroll & export bank sheets', color: 'from-purple-500/10 to-purple-600/5 hover:border-purple-500/30' },
         { id: 'reports' as const, label: 'Reports Hub', icon: TrendingUp, desc: 'Export PDF summaries & XLSX logs', color: 'from-pink-500/10 to-pink-600/5 hover:border-pink-500/30' },
         { id: 'import' as const, label: 'Bulk Import', icon: Upload, desc: 'Upload spreadsheets & parse names', color: 'from-cyan-500/10 to-cyan-600/5 hover:border-cyan-500/30' },

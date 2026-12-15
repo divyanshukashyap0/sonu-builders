@@ -87,7 +87,7 @@ const Gallery: React.FC = () => {
           ))}
         </div>
 
-        <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+        <div className="columns-1 md:columns-2 lg:columns-3 gap-6">
           {visible.map((item) => (
             <GalleryCard
               key={item.id}
@@ -109,7 +109,6 @@ const Gallery: React.FC = () => {
 };
 
 const GalleryCard: React.FC<{ item: any; onOpen: () => void }> = ({ item, onOpen }) => {
-  const [loaded, setLoaded] = useState(false);
   return (
     <div
       className="group relative overflow-hidden rounded-lg shadow-lg border border-transparent hover:border-brand-gold/40 cursor-pointer break-inside-avoid mb-6"
@@ -119,7 +118,7 @@ const GalleryCard: React.FC<{ item: any; onOpen: () => void }> = ({ item, onOpen
         <MediaRenderer
           src={item.url}
           alt={item.title || 'Gallery image'}
-          className={`w-full h-auto transition-all duration-[2000ms] cubic-bezier-[0.2,0,0,1] group-hover:scale-110`}
+          className="w-full h-auto block"
           loading="lazy"
           objectFit="contain"
         />

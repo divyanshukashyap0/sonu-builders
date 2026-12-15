@@ -303,9 +303,9 @@ const DesignInspirations: React.FC<DesignInspirationsProps> = ({
                 </div>
             )}
 
-            {/* Gallery Grid */}
+            {/* Gallery Grid — organic natural-aspect masonry with zero cropping */}
             <div className="max-w-7xl mx-auto px-6">
-                <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+                <div className="columns-1 sm:columns-2 lg:columns-3 gap-6">
                     <AnimatePresence mode="popLayout">
                         {filteredItems.slice(0, visibleCount).map((item) => (
                             <motion.div
@@ -314,15 +314,16 @@ const DesignInspirations: React.FC<DesignInspirationsProps> = ({
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0 }}
                                 transition={{ duration: 0.35 }}
-                                className="break-inside-avoid relative group cursor-pointer"
+                                className="break-inside-avoid mb-6 relative group cursor-pointer"
                                 onClick={() => handleItemClick(item)}
                             >
-                                <div className="relative overflow-hidden rounded-xs bg-stone-100 border border-stone-200/90 shadow-2xs aspect-[4/3] sm:aspect-[16/11] hover:shadow-md hover:border-[#8C6D23]/50 transition-all duration-500">
+                                <div className="relative overflow-hidden rounded-xs bg-stone-100 border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-[#8C6D23]/50 transition-all duration-500">
                                     <MediaRenderer 
                                         src={item.image} 
                                         alt={item.title} 
-                                        width={600}
-                                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-103"
+                                        width={800}
+                                        objectFit="contain"
+                                        className="w-full h-auto block"
                                         loading="lazy"
                                     />
                                     

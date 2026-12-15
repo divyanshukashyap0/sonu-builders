@@ -11,12 +11,16 @@ export const normalizeBrandText = (value?: string, fallback: string = COMPANY_NA
     if (!value || typeof value !== 'string') return fallback;
     const trimmed = value.trim();
     if (!trimmed) return fallback;
-    if (/sonu\s*(enterprises|builders|interiors)?/i.test(trimmed)) {
+    if (/sonu/i.test(trimmed)) {
         return trimmed
+            .replace(/https?:\/\/(www\.)?sonu-builders\.in/gi, 'https://styledspaces.in')
+            .replace(/sonu-builders\.in/gi, 'styledspaces.in')
+            .replace(/Sonu\s+Enterprises\s*(and|&)\s*Building\s*Developers/gi, 'Styled Spaces')
             .replace(/Sonu\s+Enterprises\s*[–-]?\s*Interior\s+Construction\s*&?\s*Design/gi, 'Styled Spaces')
             .replace(/Sonu\s+Enterprises/gi, 'Styled Spaces')
             .replace(/Sonu\s+Builders/gi, 'Styled Spaces')
-            .replace(/Sonu\s+Interiors/gi, 'Styled Spaces');
+            .replace(/Sonu\s+Interiors/gi, 'Styled Spaces')
+            .replace(/\bSonu\b/gi, 'Styled Spaces');
     }
     return trimmed;
 };
@@ -28,7 +32,8 @@ export const useCompanyData = () => {
         email: COMPANY_EMAIL,
         address: COMPANY_ADDRESS,
         footerDescription: 'Styled Spaces is a premier interior design, architecture, home renovation, and turnkey interior solutions studio transforming spaces across Mumbai MMR.',
-        projectsMaintenance: false
+        projectsMaintenance: false,
+        watermarkLogo: ''
     });
     const [social, setSocial] = useState({
         facebook: '',
@@ -51,6 +56,7 @@ export const useCompanyData = () => {
                     name: normalizeBrandText(fetchedData.name, COMPANY_NAME),
                     email: /sonu15enterprises@gmail\.com/i.test(fetchedData.email || '') ? COMPANY_EMAIL : (fetchedData.email || COMPANY_EMAIL),
                     footerDescription: normalizeBrandText(fetchedData.footerDescription, prev.footerDescription),
+                    watermarkLogo: /sonu|builders/i.test(fetchedData.watermarkLogo || '') ? '' : fetchedData.watermarkLogo,
                 }));
             }
             setLoading(false);

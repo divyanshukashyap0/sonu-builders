@@ -128,7 +128,7 @@ export default function Expenses() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h1 className="text-3xl font-serif text-stone-900 dark:text-white tracking-wide">Expense Ledger</h1>
-                    <p className="text-xs uppercase tracking-widest text-luxury-gold opacity-80 mt-1">sonu Expenses & Cash Flow Calculation</p>
+                    <p className="text-xs uppercase tracking-widest text-luxury-gold opacity-80 mt-1">Styled Spaces Expenses &amp; Cash Flow Calculation</p>
                 </div>
                 <button
                     onClick={openAddModal}

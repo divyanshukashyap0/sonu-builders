@@ -98,7 +98,7 @@ const CloudinaryUploader: React.FC<CloudinaryUploaderProps> = ({
       }));
 
       try {
-        await uploadToCloudinary(file, 'sonu_builders_media', (progress) => {
+        await uploadToCloudinary(file, 'styled_spaces_media', (progress) => {
           setUploadingFiles(prev => ({
             ...prev,
             [fileId]: { ...prev[fileId], progress }

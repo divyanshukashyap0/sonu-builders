@@ -126,33 +126,35 @@ const ProjectDetail: React.FC = () => {
           
           {/* Main Gallery Slider */}
           <div className="space-y-6">
-            <div className="relative aspect-video md:aspect-[16/10] rounded-[2rem] overflow-hidden border border-stone-200 shadow-xl group bg-stone-100">
+            <div className="relative h-[52vh] sm:h-[65vh] max-h-[760px] rounded-[2rem] overflow-hidden border border-stone-200 shadow-xl group bg-[#F2EFE9] flex items-center justify-center">
                 <AnimatePresence mode="wait">
                 <motion.div
                     key={activeImageIndex}
-                    initial={{ opacity: 0, scale: 1.05 }}
+                    initial={{ opacity: 0, scale: 0.99 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.6 }}
-                    className="w-full h-full"
+                    transition={{ duration: 0.5 }}
+                    className="w-full h-full flex items-center justify-center cursor-pointer"
+                    onClick={() => navigate(`/gallery/media?url=${encodeURIComponent(gallery[activeImageIndex])}&title=${encodeURIComponent(`${project.title} - Perspective ${activeImageIndex + 1}`)}&desc=${encodeURIComponent(project.description || '')}`)}
                 >
                     <MediaRenderer 
                     src={gallery[activeImageIndex]} 
                     alt={`${project.title} - ${project.category} interior designed by Styled Spaces in ${project.location} (Perspective ${activeImageIndex + 1})`}
-                    className="w-full h-full object-cover"
-                    width={1200}
+                    objectFit="contain"
+                    className="w-full h-full object-contain"
+                    width={1400}
                     />
                 </motion.div>
                 </AnimatePresence>
 
-                <div className="absolute inset-y-0 left-0 flex items-center pl-6 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button onClick={handlePrev} className="p-4 bg-white/80 backdrop-blur-md border border-stone-200 shadow-md rounded-full hover:bg-luxury-gold hover:text-white transition-all text-stone-800"><ChevronLeft size={28} /></button>
+                <div className="absolute inset-y-0 left-0 flex items-center pl-4 sm:pl-6 opacity-80 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button onClick={handlePrev} className="p-3 sm:p-4 bg-white/85 backdrop-blur-md border border-stone-200 shadow-md rounded-full hover:bg-luxury-gold hover:text-white transition-all text-stone-800"><ChevronLeft size={24} /></button>
                 </div>
-                <div className="absolute inset-y-0 right-0 flex items-center pr-6 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button onClick={handleNext} className="p-4 bg-white/80 backdrop-blur-md border border-stone-200 shadow-md rounded-full hover:bg-luxury-gold hover:text-white transition-all text-stone-800"><ChevronRight size={28} /></button>
+                <div className="absolute inset-y-0 right-0 flex items-center pr-4 sm:pr-6 opacity-80 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button onClick={handleNext} className="p-3 sm:p-4 bg-white/85 backdrop-blur-md border border-stone-200 shadow-md rounded-full hover:bg-luxury-gold hover:text-white transition-all text-stone-800"><ChevronRight size={24} /></button>
                 </div>
 
-                <div className="absolute bottom-10 left-1/2 -translate-x-1/2 px-6 py-2 bg-white/90 backdrop-blur-md border border-stone-200 shadow-sm rounded-full text-xs font-bold tracking-[0.3em] uppercase text-stone-800">
+                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 px-5 py-1.5 bg-white/90 backdrop-blur-md border border-stone-200 shadow-sm rounded-full text-xs font-bold tracking-[0.25em] uppercase text-stone-800 pointer-events-none">
                 Perspective {activeImageIndex + 1} / {gallery.length}
                 </div>
             </div>
@@ -162,11 +164,11 @@ const ProjectDetail: React.FC = () => {
                 <button
                     key={idx}
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`relative shrink-0 w-32 md:w-48 aspect-video rounded-xl overflow-hidden border-2 transition-all duration-300 shadow-sm ${
-                    activeImageIndex === idx ? 'border-luxury-gold scale-105 shadow-md' : 'border-stone-200 opacity-60 hover:opacity-100'
+                    className={`relative shrink-0 h-20 sm:h-24 w-auto bg-white p-1 rounded-xl overflow-hidden border-2 transition-all duration-300 shadow-sm ${
+                    activeImageIndex === idx ? 'border-luxury-gold scale-105 shadow-md' : 'border-stone-200 opacity-70 hover:opacity-100'
                     }`}
                 >
-                    <img src={getOptimizedImageUrl(url, 300)} alt={`Thumbnail ${idx}`} className="w-full h-full object-cover" />
+                    <img src={getOptimizedImageUrl(url, 400)} alt={`Thumbnail ${idx + 1}`} className="h-full w-auto max-w-[180px] object-contain rounded-lg" />
                 </button>
                 ))}
             </div>

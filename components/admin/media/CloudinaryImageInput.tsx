@@ -25,7 +25,7 @@ const CloudinaryImageInput: React.FC<CloudinaryImageInputProps> = ({
   value,
   onChange,
   required = false,
-  folder = 'sonu_builders_media',
+  folder = 'styled_spaces_media',
   placeholder = 'https://...',
   publicId, // Destructure this
   usageContext

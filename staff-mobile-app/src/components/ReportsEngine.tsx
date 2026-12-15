@@ -154,7 +154,7 @@ export default function ReportsEngine({ onBack }: ReportsEngineProps) {
                     "Amount Paid (INR)": ex.amountPaid,
                     "Balance (INR)": ex.balance,
                     "Description": ex.description || '',
-                    "Created By": ex.createdBy || 'sonu'
+                    "Created By": ex.createdBy || 'Styled Spaces'
                 }));
             } else if (reportType === 'site') {
                 sheetName = "Site Expenses Summary";
@@ -203,7 +203,7 @@ export default function ReportsEngine({ onBack }: ReportsEngineProps) {
             }
 
             const header_aoa = [
-                ["SONU ENTERPRISES - Luxury Interior & Construction"],
+                ["STYLED SPACES - Luxury Interior Design & Architecture"],
                 [`Report: ${sheetName} | Month: ${getMonthName(currentMonth)} ${currentYear}`],
                 []
             ];
@@ -211,7 +211,7 @@ export default function ReportsEngine({ onBack }: ReportsEngineProps) {
             XLSX.utils.sheet_add_json(ws, ws_data, { origin: "A4" });
 
             XLSX.utils.book_append_sheet(wb, ws, sheetName);
-            XLSX.writeFile(wb, `Sonu_Builders_${sheetName.replace(/\s+/g, '_')}_${monthId}.xlsx`);
+            XLSX.writeFile(wb, `Styled_Spaces_${sheetName.replace(/\s+/g, '_')}_${monthId}.xlsx`);
         } catch (err) {
             console.error(err);
             alert("Excel generation failed.");
@@ -247,7 +247,7 @@ export default function ReportsEngine({ onBack }: ReportsEngineProps) {
             doc.setTextColor(212, 175, 55);
             doc.setFont('times', 'bold');
             doc.setFontSize(20);
-            doc.text("SONU ENTERPRISES", 42, 18);
+            doc.text("STYLED SPACES", 42, 18);
 
             doc.setFontSize(8);
             doc.setTextColor(150, 150, 150);
@@ -268,7 +268,7 @@ export default function ReportsEngine({ onBack }: ReportsEngineProps) {
             doc.setTextColor(15, 15, 15);
             doc.setFontSize(12);
             doc.setFont('helvetica', 'bold');
-            doc.text(`Sonu Builders - ${reportType.charAt(0).toUpperCase() + reportType.slice(1)} Summary`, 14, 52);
+            doc.text(`Styled Spaces - ${reportType.charAt(0).toUpperCase() + reportType.slice(1)} Summary`, 14, 52);
 
             let tableHead: string[][] = [];
             let tableBody: any[][] = [];
@@ -347,7 +347,7 @@ export default function ReportsEngine({ onBack }: ReportsEngineProps) {
                     `Rs. ${ex.amountReceived.toFixed(2)}`,
                     `Rs. ${ex.amountPaid.toFixed(2)}`,
                     `Rs. ${ex.balance.toFixed(2)}`,
-                    ex.createdBy || 'sonu'
+                    ex.createdBy || 'Styled Spaces'
                 ]);
             } else if (reportType === 'site') {
                 tableHead = [["Site Location", "Total Received", "Total Paid", "Net Balance", "Active Crew"]];
@@ -402,7 +402,7 @@ export default function ReportsEngine({ onBack }: ReportsEngineProps) {
                 styles: { fontSize: 8.5, cellPadding: 3.5 }
             });
 
-            doc.save(`Sonu_Builders_${reportType}_report_${monthId}.pdf`);
+            doc.save(`Styled_Spaces_${reportType}_report_${monthId}.pdf`);
         } catch (err) {
             console.error(err);
             alert("PDF generation failed.");

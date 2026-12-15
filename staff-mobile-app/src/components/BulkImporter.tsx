@@ -257,7 +257,7 @@ export default function BulkImporter({ onBack }: BulkImporterProps) {
                 const staffSheetKey = sheetNames.find(n => n.toUpperCase().includes('STAFF'));
                 const attendanceSheetKey = sheetNames.find(n => n.toUpperCase().includes('ATTENDANCE'));
                 const advanceSheetKey = sheetNames.find(n => n.toUpperCase().includes('ADVANCE'));
-                const expenseSheetKey = sheetNames.find(n => n.toUpperCase().includes('EXPENSE') || n.toUpperCase().includes('sonu'));
+                const expenseSheetKey = sheetNames.find(n => n.toUpperCase().includes('EXPENSE') || n.toUpperCase().includes('STYLED'));
 
                 let detectedMonth = '2026-06';
 

@@ -67,10 +67,12 @@ const MediaRenderer: React.FC<MediaRendererProps> = ({
 
   const optimizedSrc = isYoutube ? src : getOptimizedImageUrl(src, width || 800);
   const finalSrc = isYoutube ? src : getWatermarkedUrl(optimizedSrc);
+  const isAutoHeight = /\bh-auto\b/.test(className);
+  const fitClass = objectFit === 'contain' ? 'object-contain' : 'object-cover';
 
   if (isYoutube) {
     return (
-      <div className={`relative ${className} overflow-hidden bg-black`}>
+      <div className={`relative ${className} ${isAutoHeight ? 'aspect-video' : ''} overflow-hidden bg-black`}>
         <YouTubeBackground videoUrl={src} overlayOpacity={0} />
         {showPlayIcon && (
           <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
@@ -90,7 +92,7 @@ const MediaRenderer: React.FC<MediaRendererProps> = ({
       {isActuallyVideo ? (
         <video
           src={src}
-          className={`w-full h-full object-${objectFit}`}
+          className={`w-full ${isAutoHeight ? 'h-auto block' : 'h-full'} ${fitClass}`}
           autoPlay
           muted
           loop
@@ -103,7 +105,7 @@ const MediaRenderer: React.FC<MediaRendererProps> = ({
           priority={loading === 'eager'}
           objectFit={objectFit}
           rootMargin="800px 0px"
-          className={`w-full ${className.includes('h-auto') ? 'h-auto' : 'h-full'}`}
+          className={`w-full ${isAutoHeight ? 'h-auto block' : 'h-full'}`}
           onError={() => {
             if (finalSrc.includes('/upload/l_')) {
               setFallbackSrc(finalSrc.replace(/\/upload\/l_[^/]+\//, '/upload/'));

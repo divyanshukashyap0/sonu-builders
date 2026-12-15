@@ -150,7 +150,7 @@ export default function Reports() {
                     "Amount Paid (INR)": ex.amountPaid,
                     "Balance (INR)": ex.balance,
                     "Description": ex.description || '',
-                    "Created By": ex.createdBy || 'sonu'
+                    "Created By": ex.createdBy || 'Styled Spaces'
                 }));
             } else if (reportType === 'site') {
                 sheetName = "Site Expenses Summary";
@@ -343,7 +343,7 @@ export default function Reports() {
                     `Rs. ${ex.amountReceived.toFixed(2)}`,
                     `Rs. ${ex.amountPaid.toFixed(2)}`,
                     `Rs. ${ex.balance.toFixed(2)}`,
-                    ex.createdBy || 'sonu'
+                    ex.createdBy || 'Styled Spaces'
                 ]);
             } else if (reportType === 'site') {
                 tableHead = [["Site Location", "Total Received", "Total Paid", "Net Balance", "Active Crew"]];

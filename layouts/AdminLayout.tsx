@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import Sidebar from '../components/admin/Sidebar';
 import NotificationPanel from '../components/admin/NotificationPanel';
 import { Outlet } from 'react-router-dom';
@@ -7,6 +7,7 @@ import { useCompanyData } from '../hooks/useCompanyData';
 import { useNotifications } from '../hooks/useNotifications';
 import { useTheme } from '../context/ThemeContext';
 import { useSiteSettings } from '../hooks/useSiteSettings';
+import { useContainerSmoothScroll } from '../components/luxury/SmoothScroll';
 
 const AdminLayout: React.FC = () => {
     const { name } = useCompanyData();
@@ -16,6 +17,8 @@ const AdminLayout: React.FC = () => {
     const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
     const { theme } = useTheme();
     const { settings, updateSettings } = useSiteSettings();
+    const mainScrollRef = useRef<HTMLElement>(null);
+    useContainerSmoothScroll(mainScrollRef, true);
 
     React.useEffect(() => {
         const handleResize = () => setWindowWidth(window.innerWidth);
@@ -136,7 +139,7 @@ const AdminLayout: React.FC = () => {
                 </header>
 
                 {/* Page Content */}
-                <main className="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto w-full min-w-0">
+                <main ref={mainScrollRef} data-lenis-prevent className="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto w-full min-w-0">
                     <div className="max-w-[1600px] mx-auto">
                         <Outlet />
                     </div>

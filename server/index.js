@@ -41,7 +41,7 @@ app.post('/api/cloudinary/sign', (req, res) => {
   } else if (folder) {
     paramsToSign.folder = folder;
   } else {
-    paramsToSign.folder = 'sonu_builders_media';
+    paramsToSign.folder = 'styled_spaces_media';
   }
 
   // Generate signature using explicit secret

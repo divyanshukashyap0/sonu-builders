@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { doc, onSnapshot, setDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
+import { normalizeBrandText } from './useCompanyData';
 
 export interface PageHeader {
     title: string;
@@ -54,6 +55,8 @@ export function usePageHeaders() {
                         mergedHeaders[page] = {
                             ...defaultHeaders[page],
                             ...data[page],
+                            title: normalizeBrandText(data[page].title, defaultHeaders[page].title),
+                            subtitle: normalizeBrandText(data[page].subtitle, defaultHeaders[page].subtitle),
                             backgroundImage: data[page].backgroundImage || defaultHeaders[page].backgroundImage
                         };
                     }

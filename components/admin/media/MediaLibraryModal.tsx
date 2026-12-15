@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Library, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import CloudinaryUploader from './CloudinaryUploader';
 import { MediaUsage } from '../../../types';
+import { useContainerSmoothScroll } from '../../luxury/SmoothScroll';
 
 interface MediaLibraryModalProps {
   isOpen: boolean;
@@ -25,6 +26,9 @@ const MediaLibraryModal: React.FC<MediaLibraryModalProps> = ({
   subtitle = "Choose an existing high-resolution render from your library.",
   usageContext
 }) => {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  useContainerSmoothScroll(scrollContainerRef, isOpen);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -50,19 +54,21 @@ const MediaLibraryModal: React.FC<MediaLibraryModalProps> = ({
               </button>
             </div>
             
-            <div className="flex-1 overflow-y-auto">
-              <CloudinaryUploader 
-                multiple={multiple}
-                usageContext={usageContext}
-                onSelect={(url) => {
-                  if (onSelect) onSelect(url);
-                  onClose();
-                }} 
-                onSelectMultiple={(urls) => {
-                  if (onSelectMultiple) onSelectMultiple(urls);
-                  onClose();
-                }}
-              />
+            <div ref={scrollContainerRef} data-lenis-prevent className="flex-1 overflow-y-auto">
+              <div>
+                <CloudinaryUploader 
+                  multiple={multiple}
+                  usageContext={usageContext}
+                  onSelect={(url) => {
+                    if (onSelect) onSelect(url);
+                    onClose();
+                  }} 
+                  onSelectMultiple={(urls) => {
+                    if (onSelectMultiple) onSelectMultiple(urls);
+                    onClose();
+                  }}
+                />
+              </div>
             </div>
 
             <div className="p-4 bg-black/40 border-t border-luxury-gold/10 text-center">

@@ -11,6 +11,7 @@ import {
   serverTimestamp 
 } from 'firebase/firestore';
 import { db } from '../lib/firebase';
+import { normalizeBrandText } from './useCompanyData';
 
 export interface DesignInspiration {
   id: string;
@@ -34,10 +35,15 @@ export const useDesignInspirations = () => {
     
     const unsubscribe = onSnapshot(q, 
       (snapshot) => {
-        const data = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        })) as DesignInspiration[];
+        const data = snapshot.docs.map(doc => {
+          const raw = doc.data() as Record<string, any>;
+          return {
+            id: doc.id,
+            ...raw,
+            title: normalizeBrandText(raw.title, raw.title || ''),
+            description: normalizeBrandText(raw.description, raw.description || ''),
+          };
+        }) as DesignInspiration[];
         setInspirations(data);
         setLoading(false);
       },
